@@ -1,5 +1,5 @@
-// Conditional solution census on 25-vertex, 12-leaf trees.
-// Fix 12 of the 13 interior labels uniformly without replacement.
+// Conditional solution census on 25-vertex trees with 10 to 14 leaves.
+// Fix all but one interior label uniformly without replacement.
 // Enumerate every way to finish, including every value of the omitted label.
 #include <algorithm>
 #include <iostream>
@@ -16,7 +16,7 @@ struct Probe {
     int pivot, W;
     vector<int> core, hubs;
     vector<pair<int,int>> inner;
-    U integral=0, distinct=0, viable=0, completions=0, factor=1;
+    U integral=0, distinct=0, viable=0, completions=0, factor=1,shortage=0;
 
     explicit Probe(const string &line){
         if(line.substr(0,3)!="25;") throw invalid_argument("order");
@@ -32,7 +32,7 @@ struct Probe {
             if(sep!=',') throw invalid_argument("separator");
         }
         for(int v=0;v<25;v++) if(d[v]>1) core.push_back(v);
-        if(core.size()!=13 || edges.size()!=24) throw invalid_argument("wrong shape");
+        if(core.size()<11 || core.size()>15 || edges.size()!=24) throw invalid_argument("wrong shape");
         for(auto [a,b]:edges){
             if(d[a]==1) swap(a,b);
             if(d[b]==1) factor*=++left[a];
@@ -85,7 +85,16 @@ struct Probe {
             }
             if(!sums) continue;
             ++distinct;
-            U z=ways(labels^(1u<<bit),sums);
+            unsigned available=labels^(1u<<bit);
+            bool impossible=false;
+            for(int h:hubs){
+                int offset=f[h]+1-W;
+                unsigned fit=available & (offset>=0?sums>>offset:sums<<(-offset));
+                if(__builtin_popcount(fit)<left[h]) impossible=true;
+            }
+            shortage+=impossible;
+            U z=ways(available,sums);
+            if(impossible && z) abort();
             viable+=z>0;
             completions+=z;
         }
@@ -93,7 +102,8 @@ struct Probe {
 };
 
 int main(int argc, char **argv){
-    unsigned seed=argc==2 ? stoul(argv[1]) : 20261213;
+    unsigned seed=argc>=2 ? stoul(argv[1]) : 20261213;
+    bool fans=argc==3 && string(argv[2])=="--fans";
     vector<string> lines;
     string line;
     while(getline(cin,line)) lines.push_back(line);
@@ -102,12 +112,13 @@ int main(int argc, char **argv){
     #pragma omp parallel for
     for(size_t i=0;i<lines.size();i+=2){
         Probe a(lines[i]),b(lines[i+1]);
-        if(a.core!=b.core || a.pivot!=b.pivot || 3*a.factor!=2*b.factor) abort();
+        if(a.core!=b.core || a.pivot!=b.pivot || (!fans && 3*a.factor!=2*b.factor)) abort();
         for(auto *p:{&a,&b}){
             mt19937 gen(seed+i/2);
             for(int j=0;j<16384;j++) p->sample(gen);
             ostringstream row;
             row<<p->integral<<" "<<p->distinct<<" "<<p->viable<<" "<<p->completions<<" "<<p->factor;
+            if(fans) row<<" "<<p->shortage;
             out[i+(p==&b)]=row.str();
         }
     }

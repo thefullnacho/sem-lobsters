@@ -109,6 +109,7 @@ static constexpr Bits labels=(1u<<N)-1, sums=(1u<<Q)-1;
         return false;
     }
 };
+#ifndef SEM_CORE_LIBRARY
 template<int N>
 void solve(const string& edges, unsigned seed, int cap, unsigned limit){
     Tree<N> g(edges);
@@ -143,3 +144,4 @@ int main(int argc,char**argv){
         else return 2;
     }
 }
+#endif

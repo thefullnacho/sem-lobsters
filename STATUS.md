@@ -43,3 +43,9 @@ Next, test end-to-end throughput on a separate worker chunk including generation
 [Shape study](notes/shape-study.md) completed across the full matched order-25 archive, two 100,000-tree samples and 10,907 one-leaf moves. The two searches showed weak overall rank agreement but excess overlap in the difficult cases after grouping by structure. Moving from 2 + 2 to 3 + 1 leaves produced fewer sampled completions after collapsing sibling swaps even though named counts rose. No worker changes.
 
 Next experiment, use the number of remaining labels available to each leaf parent to guide interior label choice, then test on fresh shapes and seeds.
+
+## 2026-12-13 leaf concentration and guided proposals
+
+[Experiment](notes/fan-study.md) covers 3,000 new pairs, a 12,000-tree pilot and 25,000 unrestricted confirmation trees. Parent shortages increased in all 15 groups. Guiding by unused sums and leaf room solved 74,781 of 75,000 confirmation trials. Direct search handled the eight shapes left after three seeds. The live worker is unchanged.
+
+Next, benchmark guided proposals with archived worker edge order and full handoff costs. An ordinary graceful run could isolate the effect of the odd-difference constraint on the same trees.
