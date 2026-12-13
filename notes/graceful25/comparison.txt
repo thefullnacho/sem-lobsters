@@ -1,0 +1,28 @@
+cross.csv total,first,reroot,random,calls 104636890 103223037 1413852 1 36003533105
+nodes >= 1000 trees 6578112
+odd actual 73455 expected 62521.96 within leaves 60266.643
+sem actual 77191 expected 18583.593 within leaves 55148.689
+both actual 678 expected 174.076 within leaves 363.895
+nodes >= 10000 trees 65222
+odd actual 1088 expected 619.905 within leaves 427.692
+sem actual 2525 expected 184.256 within leaves 2218.874
+both actual 22 expected 1.726 within leaves 10.711
+nodes >= 100000 trees 2
+odd actual 0 expected 0.019 within leaves 0.006
+sem actual 0 expected 0.006 within leaves 0.018
+both actual 0 expected 0.0 within leaves 0.0
+reverse.csv total,first,reroot,random,calls 104636890 102433251 2203623 16 61095490365
+nodes >= 1000 trees 13957749
+odd actual 172977 expected 132662.05 within leaves 124659.369
+sem actual 79153 expected 39431.546 within leaves 91861.169
+both actual 918 expected 369.363 within leaves 617.35
+nodes >= 10000 trees 338589
+odd actual 3759 expected 3218.134 within leaves 2277.508
+sem actual 10622 expected 956.536 within leaves 11119.505
+both actual 91 expected 8.96 within leaves 54.157
+nodes >= 100000 trees 126
+odd actual 0 expected 1.198 within leaves 0.368
+sem actual 29 expected 0.356 within leaves 21.4
+both actual 0 expected 0.003 within leaves 0.182
+10k both orders 9637
+three-way union 104 stable 9

@@ -55,3 +55,9 @@ Next, benchmark guided proposals with archived worker edge order and full handof
 [Source notes and exact counts](notes/graceful-sources.md) distinguish Fang's search outcomes from Anick's solution counts. Two exact traversals agreed on three 17-vertex trees. The two asymmetric leaf moves give equal five-variable inputs but different graceful counts. No order-25 graceful dataset was imported.
 
 Next, test whether adjacency of high-degree parents adds predictive value on a broader exact-count sample.
+
+## 2026-12-13 ordinary graceful dataset
+
+Generated and independently verified both ordinary graceful traversal orders for all 104,636,890 paired order-25 trees. [Results and format](notes/graceful25/README.md). Archives and per-tree extracts are local in ~/graceful25. The nine shared threshold cases all had a start solving them in at most 44 calls. The small exact-count study now covers 12 shapes.
+
+Next, test a prespecified root selection rule on a separate sample before treating the best starts as a solver improvement. No worker or deployment changes.

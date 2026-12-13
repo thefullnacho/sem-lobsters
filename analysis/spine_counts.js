@@ -118,11 +118,13 @@ function check(fans, sem) {
   return count;
 }
 
-for (const fans of [
-  [2, 2, 2, 7],
-  [2, 1, 3, 7],
-  [2, 3, 1, 7],
-]) {
+// With four spine vertices, fixing four middle leaves leaves nine for
+// the two nonempty end fans. Order the ends to remove reflected duplicates.
+const cases = [];
+for (const a of process.argv.includes("--moves") ? [1, 2, 3, 4] : [2]) {
+  for (const b of [2, 1, 3]) cases.push([a, b, 4 - b, 9 - a]);
+}
+for (const fans of cases) {
   const results = [false, true].map((sem) => {
     const first = count(fans, sem).res;
     if (first !== check(fans, sem)) throw Error("Counts disagree");
