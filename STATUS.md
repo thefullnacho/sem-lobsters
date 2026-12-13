@@ -7,3 +7,9 @@ The broader two-hub classification remains open. Next, vary the four-leaf hub si
 ## 2026-12-13 independent check
 
 Run `python3 analysis/check_t_a.py` to check the published seed table against a tree rooted at x. Both constructions passed for a = 2 through 1000, including the full super edge-magic edge permutation and constant total. Swapping x and B failed in both rows as expected. This covers the two constructions only. The alpha-deficit result uses the separate checks in first-look.md.
+
+## 2026-12-13 odd-graceful comparison
+
+The December 11 merge log reports 104,636,890 distinct order-25 trees passing. The separate audit covered six of 105 chunks. Full certificate verification is pending transfer.
+
+Checked all 11 final c104 retry labelings directly. All passed. Nine have a degree sequence present among the 23,458 order-25 SEM leftovers, but none matched as trees. Compared canonical rooted encodings and cross-checked with NetworkX isomorphism. This small sample comes from one chunk and cannot establish how search costs correlate. Next, check the 105 chunk hashes and compare effort on matched trees across the full order.
