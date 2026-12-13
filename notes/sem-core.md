@@ -35,3 +35,15 @@ The optional anchor experiment needs NetworkX, GCC, the original worker source a
 ```bash
 python3 analysis/compare_anchor.py "$SEM_DIRECT_C" "$C104_GZ"
 ```
+
+## Historical timing for the order-25 retry set
+
+The November 10 worker records give these local times (EST). The first start comes from the creation of retry/out_part_00.txt and out_part_15.txt immediately after n25.log reported the residue. The other boundaries come from finish25.log.
+
+| Phase | Start | End | Elapsed |
+|---|---|---|---|
+| First retry, 21,987 solved | 06:40:06 | 09:40:33 | 3 h 00 min 27 s |
+| Second retry and local checks, remaining 1,471 solved | 09:40:33 | 10:08:11 | 27 min 38 s |
+| Merge and two full coverage checks | 10:08:11 | 12:16:59 | 2 h 08 min 48 s |
+
+The dedicated retry interval was 3 h 28 min 05 s. It includes orchestration and local checks, excludes earlier attempts in mixed chunks and excludes final merge and coverage checks. The earlier per-tree wall time cannot be reconstructed from chunk totals. Compare with caution because the new solver timing excludes verification and uses a single process.

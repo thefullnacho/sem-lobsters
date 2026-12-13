@@ -29,3 +29,5 @@ Next, replay the four largest SEM retries with fixed seeds and count all failed 
 Replayed the four odd-graceful searches. The starting-edge test and original SEM search each solved 0/40 under the short budget. A new standalone solver using interior labels and interchangeable leaves solved all 24,771 retry trees in each of ten seeds. Python checked every output. [Method, results and limits](notes/sem-core.md).
 
 Next, measure routing cost and hit rate on an unselected sample before changing the worker. No deployment changes.
+
+Historical baseline from the November 10 logs: the two dedicated order-25 retry passes took 3 h 28 min 05 s. Earlier attempts in mixed chunks cannot be isolated. See the timing table in the SEM retry notes.
