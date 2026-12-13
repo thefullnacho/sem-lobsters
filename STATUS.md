@@ -17,3 +17,9 @@ Checked all 11 final c104 retry labelings directly. All passed. Nine have a degr
 ## 2026-12-13 certificate intake
 
 The final manifest lists all 105 order-25 chunks, c000 through c104. Certificate contents remain unchecked. [non-production] Waiting for transfer completion and a local copy with read access. Next, verify the received files against the final manifest before analysis.
+
+## 2026-12-13 full certificate check
+
+Transfer complete. Verified 167,878,159 odd-graceful records at orders 13 through 25. At order 25 all 104,636,890 SEM and odd-graceful tree codes matched one-to-one. [Comparison and reproduction](notes/certificate-comparison.md).
+
+Next, replay the four largest SEM retries with fixed seeds and count all failed attempts before timing any change in edge order.
