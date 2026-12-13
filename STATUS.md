@@ -31,3 +31,9 @@ Replayed the four odd-graceful searches. The starting-edge test and original SEM
 Next, measure routing cost and hit rate on an unselected sample before changing the worker. No deployment changes.
 
 Historical baseline from the November 10 logs: the two dedicated order-25 retry passes took 3 h 28 min 05 s. Earlier attempts in mixed chunks cannot be isolated. See the timing table in the SEM retry notes.
+
+## 2026-12-13 order-25 routing benchmark
+
+On 100,000 held-out trees, trying the interior solver for trees with at least 10 leaves (65,536 draws, seed 1) before alpha and direct reduced measured search CPU by 83.47%. The initial stages left zero unresolved versus 278 before. [Method and replay](notes/sem-routing.md). The live worker is unchanged.
+
+Next, test end-to-end throughput on a separate worker chunk including generation, handoff, verification and compression before rollout.

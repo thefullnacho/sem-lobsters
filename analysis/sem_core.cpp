@@ -1,6 +1,6 @@
 // Bounded SEM search for leafy trees of orders 23..25. Input: n;u-v,... (extra fields ignored).
 // g++ -O3 -std=c++17 sem_core.cpp -o sem_core
-// sem_core SEED MAX_DRAWS. Output: n;edges;labels;draws;leaf_calls;microseconds.
+// sem_core SEED MAX_DRAWS [MAX_INTERIOR]. Skipped trees have zero draws. Output: n;edges;labels;draws;leaf_calls;microseconds.
 #include <algorithm>
 #include <cstdint>
 #include <chrono>
@@ -110,8 +110,12 @@ static constexpr Bits labels=(1u<<N)-1, sums=(1u<<Q)-1;
     }
 };
 template<int N>
-void solve(const string& edges, unsigned seed, int cap){
+void solve(const string& edges, unsigned seed, int cap, unsigned limit){
     Tree<N> g(edges);
+    if(g.core.size()>limit){
+        cout<<N<<";"<<edges<<";;0;0;0\n";
+        return;
+    }
     mt19937 rng(seed);
     auto start=chrono::steady_clock::now();
     int tries=0;
@@ -123,7 +127,9 @@ void solve(const string& edges, unsigned seed, int cap){
     cout<<";"<<tries<<";"<<g.calls<<";"<<us.count()<<"\n";
 }
 int main(int argc,char**argv){
-    if(argc!=3) return 2;
+    if(argc!=3 && argc!=4) return 2;
+    int limit=argc==4?stoi(argv[3]):25;
+    if(limit<0 || limit>25) return 2;
     unsigned seed=stoul(argv[1]);
     int cap=stoi(argv[2]);
     if(cap<1) return 2;
@@ -131,9 +137,9 @@ int main(int argc,char**argv){
     while(getline(cin,line)){
         if(line.size()<4 || line[2]!=';') return 2;
         string edges=line.substr(3,line.find(';',3)-3);
-        if(line.substr(0,2)=="25") solve<25>(edges,seed,cap);
-        else if(line.substr(0,2)=="24") solve<24>(edges,seed,cap);
-        else if(line.substr(0,2)=="23") solve<23>(edges,seed,cap);
+        if(line.substr(0,2)=="25") solve<25>(edges,seed,cap,limit);
+        else if(line.substr(0,2)=="24") solve<24>(edges,seed,cap,limit);
+        else if(line.substr(0,2)=="23") solve<23>(edges,seed,cap,limit);
         else return 2;
     }
 }
