@@ -49,3 +49,9 @@ Next experiment, use the number of remaining labels available to each leaf paren
 [Experiment](notes/fan-study.md) covers 3,000 new pairs, a 12,000-tree pilot and 25,000 unrestricted confirmation trees. Parent shortages increased in all 15 groups. Guiding by unused sums and leaf room solved 74,781 of 75,000 confirmation trials. Direct search handled the eight shapes left after three seeds. The live worker is unchanged.
 
 Next, benchmark guided proposals with archived worker edge order and full handoff costs. An ordinary graceful run could isolate the effect of the odd-difference constraint on the same trees.
+
+## 2026-12-13 graceful literature and exact example
+
+[Source notes and exact counts](notes/graceful-sources.md) distinguish Fang's search outcomes from Anick's solution counts. Two exact traversals agreed on three 17-vertex trees. The two asymmetric leaf moves give equal five-variable inputs but different graceful counts. No order-25 graceful dataset was imported.
+
+Next, test whether adjacency of high-degree parents adds predictive value on a broader exact-count sample.
