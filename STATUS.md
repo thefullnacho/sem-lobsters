@@ -61,3 +61,11 @@ Next, test whether adjacency of high-degree parents adds predictive value on a b
 Generated and independently verified both ordinary graceful traversal orders for all 104,636,890 paired order-25 trees. [Results and format](notes/graceful25/README.md). Archives and per-tree extracts are local in ~/graceful25. The nine shared threshold cases all had a start solving them in at most 44 calls. The small exact-count study now covers 12 shapes.
 
 Next, test a prespecified root selection rule on a separate sample before treating the best starts as a solver improvement. No worker or deployment changes.
+
+## 2026-12-13 graceful start rules
+
+On 100,000 held-out order-25 trees, a twelve-start list with 256 calls per start cut ordinary graceful search CPU by 35.1% and solved 99.98% before fallback, against 98.70%. It was chosen on training and validation splits before the test run. [Method and results](notes/start-rules.md). Single starts chosen per tree by learned features barely beat always rooting at a fixed leaf. Short capped tries from different roots fail on different trees, and the best start per tree would average 33.7 calls against 195.8, so most of the gain is still unclaimed. No worker changes.
+
+The odd-graceful run bundle is now in notes/odd-graceful-docs.zip. Zenodo 23918678 (SEM certificates, orders 18 to 25) is this project's own earlier brute-force release.
+
+Next, test whether the complementary-start effect carries over to the odd-graceful and SEM searches on the same trees.
