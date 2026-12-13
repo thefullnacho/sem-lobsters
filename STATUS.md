@@ -23,3 +23,9 @@ The final manifest lists all 105 order-25 chunks, c000 through c104. Certificate
 Transfer complete. Verified 167,878,159 odd-graceful records at orders 13 through 25. At order 25 all 104,636,890 SEM and odd-graceful tree codes matched one-to-one. [Comparison and reproduction](notes/certificate-comparison.md).
 
 Next, replay the four largest SEM retries with fixed seeds and count all failed attempts before timing any change in edge order.
+
+## 2026-12-13 SEM retry experiment
+
+Replayed the four odd-graceful searches. The starting-edge test and original SEM search each solved 0/40 under the short budget. A new standalone solver using interior labels and interchangeable leaves solved all 24,771 retry trees in each of ten seeds. Python checked every output. [Method, results and limits](notes/sem-core.md).
+
+Next, measure routing cost and hit rate on an unselected sample before changing the worker. No deployment changes.
