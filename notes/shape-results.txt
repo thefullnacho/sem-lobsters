@@ -1,0 +1,53 @@
+census.csv total, SEM, odd, both, retry 104636890 295606 994526 2769 23458
+group by first 0 columns: expected 2809.60, observed / expected 0.986
+group by first 1 columns: expected 551.52, observed / expected 5.021
+group by first 2 columns: expected 815.11, observed / expected 3.397
+group by first 3 columns: expected 872.56, observed / expected 3.173
+deep.csv total, SEM, odd, both, retry 104636890 267130 994526 1559 23458
+group by first 0 columns: expected 2538.95, observed / expected 0.614
+group by first 1 columns: expected 477.51, observed / expected 3.265
+group by first 2 columns: expected 725.44, observed / expected 2.149
+group by first 3 columns: expected 774.49, observed / expected 2.013
+density.txt integral, distinct, viable, completions ignoring leaf swaps, named completions
+[[96800491   203523    39143   140156  2222188]
+ [96801704   201489    31632   101748  2452254]]
+density2.txt integral, distinct, viable, completions ignoring leaf swaps, named completions
+[[96789537   204293    39350   139276  2259728]
+ [96795907   200870    31411   101787  2413260]]
+pooled [[193590028    407816     78493    279432   4481916]
+ [193597611    402359     63043    203535   4865514]] ratio [1.00003917 0.98661897 0.80316716 0.7283883  1.08558795] viable fractions [0.1924716  0.15668346]
+pairs 10907
+total solved [95029 90202]
+success percentages [87.12661593 82.7010177 ]
+mean capped draws [5916.9366737  6854.87678555]
+median capped draws [3874. 4939.]
+mean increase by seed [ 955.7  899.2  877.9  904.6  911.9 1055.6  938.5  932.4  968.4  935.1]
+pairs slower, tied, faster by mean [7464, 11, 3432]
+SEM_cpu_ns leaves log R2 0.1298 rank 0.3252
+SEM_cpu_ns with_symmetry log R2 0.1878 rank 0.4116
+SEM_cpu_ns geometry log R2 0.2141 rank 0.4283
+SEM_cpu_ns all log R2 0.2228 rank 0.4417
+odd_nodes leaves log R2 0.0042 rank -0.0379
+odd_nodes with_symmetry log R2 0.0277 rank 0.0689
+odd_nodes geometry log R2 0.0577 rank 0.1521
+odd_nodes all log R2 0.0626 rank 0.1552
+capped_draws leaves log R2 0.6780 rank 0.8379
+capped_draws with_symmetry log R2 0.7405 rank 0.8691
+capped_draws geometry log R2 0.7632 rank 0.8814
+capped_draws all log R2 0.7648 rank 0.8820
+Within-leaf ranks, test set only. Columns: leaves, symmetry, original SEM, odd, capped draws
+10 low 4286 bits 0.0 2.0 medians (ms,nodes,draws) 17.164 26.0 16384.0 hit pct 16.61
+10 high 3680 bits 4.585 15.299 medians (ms,nodes,draws) 35.468 28.0 16384.0 hit pct 5.33
+11 low 5667 bits 0.0 3.0 medians (ms,nodes,draws) 19.337 26.0 10404.0 hit pct 64.32
+11 high 5240 bits 5.585 16.299 medians (ms,nodes,draws) 39.823 26.0 16384.0 hit pct 22.67
+12 low 7604 bits 1.0 4.585 medians (ms,nodes,draws) 24.403 25.0 2370.0 hit pct 97.7
+12 high 6442 bits 6.585 16.299 medians (ms,nodes,draws) 45.078 26.0 10621.0 hit pct 62.56
+13 low 4781 bits 2.0 5.585 medians (ms,nodes,draws) 30.487 25.0 559.0 hit pct 100.0
+13 high 5313 bits 8.17 19.884 medians (ms,nodes,draws) 61.476 26.0 2795.0 hit pct 90.76
+14 low 2568 bits 3.0 7.17 medians (ms,nodes,draws) 43.261 24.0 170.0 hit pct 100.0
+14 high 2725 bits 10.492 26.25 medians (ms,nodes,draws) 76.578 26.0 926.0 hit pct 97.87
+correlations within leaf counts: symmetry, original SEM, odd, capped draws
+[[1.     0.2323 0.0855 0.3803]
+ [0.2323 1.     0.0285 0.1052]
+ [0.0855 0.0285 1.     0.0625]
+ [0.3803 0.1052 0.0625 1.    ]]

@@ -37,3 +37,9 @@ Historical baseline from the November 10 logs: the two dedicated order-25 retry 
 On 100,000 held-out trees, trying the interior solver for trees with at least 10 leaves (65,536 draws, seed 1) before alpha and direct reduced measured search CPU by 83.47%. The initial stages left zero unresolved versus 278 before. [Method and replay](notes/sem-routing.md). The live worker is unchanged.
 
 Next, test end-to-end throughput on a separate worker chunk including generation, handoff, verification and compression before rollout.
+
+## 2026-12-13 structural comparison
+
+[Shape study](notes/shape-study.md) completed across the full matched order-25 archive, two 100,000-tree samples and 10,907 one-leaf moves. The two searches showed weak overall rank agreement but excess overlap in the difficult cases after grouping by structure. Moving from 2 + 2 to 3 + 1 leaves produced fewer sampled completions after collapsing sibling swaps even though named counts rose. No worker changes.
+
+Next experiment, use the number of remaining labels available to each leaf parent to guide interior label choice, then test on fresh shapes and seeds.
