@@ -13,3 +13,7 @@ Run `python3 analysis/check_t_a.py` to check the published seed table against a 
 The December 11 merge log reports 104,636,890 distinct order-25 trees passing. The separate audit covered six of 105 chunks. Full certificate verification is pending transfer.
 
 Checked all 11 final c104 retry labelings directly. All passed. Nine have a degree sequence present among the 23,458 order-25 SEM leftovers, but none matched as trees. Compared canonical rooted encodings and cross-checked with NetworkX isomorphism. This small sample comes from one chunk and cannot establish how search costs correlate. Next, check the 105 chunk hashes and compare effort on matched trees across the full order.
+
+## 2026-12-13 certificate intake
+
+The final manifest lists all 105 order-25 chunks, c000 through c104. Certificate contents remain unchecked. [non-production] Waiting for transfer completion and a local copy with read access. Next, verify the received files against the final manifest before analysis.
