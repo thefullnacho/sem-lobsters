@@ -83,7 +83,7 @@ On the 194 unresolved trees (600 s cap, 30 workers, about 7 minutes wall):
 | SAT (alpha, labeling checked) | 32 | 2.2 | 9.2 |
 | UNSAT (no alpha) | 162 | 14.8 | 158.0 |
 
-By legs at the top hub, the alpha ones are 3 of 14 at k = 4, 5 of 39 at k = 5, 16 of 62 at k = 6, 8 of 51 at k = 7 and none of 18 at k = 8 or 9. Trees Brinkmann could not decide in 300 s fall in seconds to SAT, because clause learning reuses the forced-extreme reasoning the claim above uses, instead of rediscovering it in each branch.
+By legs at the top hub, the alpha ones are 3 of 14 at k = 4, 5 of 39 at k = 5, 16 of 62 at k = 6, 8 of 51 at k = 7 and none of 18 at k = 8 or 9. Trees Brinkmann could not decide in 300 s fall to SAT in 15 s on average, because clause learning reuses the forced-extreme reasoning the claim above uses, instead of rediscovering it in each branch.
 
 The UNSAT results are proofs only as far as the encoding is right. No DRAT proof was logged. The 45 known non-alpha cases agreeing is the check so far.
 
