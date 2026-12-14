@@ -69,3 +69,9 @@ On 100,000 held-out order-25 trees, a twelve-start list with 256 calls per start
 The odd-graceful run bundle is now in notes/odd-graceful-docs.zip. Zenodo 23918678 (SEM certificates, orders 18 to 25) is this project's own earlier brute-force release.
 
 Next, test whether the complementary-start effect carries over to the odd-graceful and SEM searches on the same trees.
+
+## 2026-12-13 alpha route
+
+[Alpha route](notes/alpha-route.md): 103 of the 104 trees that were hard for all three searches have an alpha-labeling (matched controls 513 of 520, p = 0.77), so the prespecified hypothesis that hardness comes from missing alpha structure failed. An alpha-labeling converts into graceful, odd-graceful and SEM labelings at once. Brinkmann's edge-first search found one in milliseconds for every alpha tree tested, including 22,819 of the 23,458 November SEM retry trees, and all derived labelings passed. Per problem it is slower than the tuned solvers, and non-alpha trees need a cap it lacks. No worker changes.
+
+Next, write a capped edge-first search (extreme edge values first, both endpoints at once) in our own code. Use it as a single first stage that emits all three labelings, then measure the non-alpha residue and full-order throughput at order 25 before going to order 26.
