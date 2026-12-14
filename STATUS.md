@@ -121,3 +121,7 @@ SAT on the last 72,151 open trees (2 h 46 min, 30 workers): 13,910 alpha, 58,241
 ## 2026-12-14 order-26 eight-leg family
 
 [Full family check](notes/alpha26.md#eight-or-more-legs-across-the-full-order) found 719 distinct shapes. All 19 verified α witnesses have eight legs and a single additional branch. SAT reports UNSAT for the other 700. Next, prioritize independent proof checking for the 433 cases where at least two branches remain after eight legs are removed. No worker changes.
+
+## 2026-12-14: literature check (notes/literature.md)
+
+The order-26 non-alpha count 58,241 matches Brinkmann et al. (DMTCS 2012) exactly, in total and in every max-degree class: a reproduction, and an independent check of the SAT run. The comet deficit floor(m/3) is Rosa-Širáň (1995). Per Gallian's survey (29th ed., Nov 2026), odd-graceful is verified only to order 12 and SEM to 17, so this project's odd-graceful 13-26 and SEM 18-26 are the parts beyond published records. Graceful's record is 35 (Fang 2010). No all-trees alpha computation past order 26 found: order 27 would be new.

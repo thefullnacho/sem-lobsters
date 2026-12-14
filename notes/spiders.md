@@ -31,7 +31,7 @@ From k = 6 up, unresolved is the majority outcome. A typical unresolved tree is 
 - a >= 2: value m needs labels 0 and m, so end 0 and middle m. Value m-1 then needs end 0 with middle m-1, or end 1 with middle m. Both are used up: an end has one edge, and middle m has only its hub edge left, which carries m - a, not m - 1. Contradiction.
 - a = 1: end 0 with middle m gives value m, and the remaining values 1..k-1 are made by ends 2..k and middles k+1..m-1. Value 1 forces end k and middle k+1. Value 2 forces end k-1 and middle k+1 again, which needs k-1 >= 2. Contradiction for k >= 3.
 
-For k = 2 the a = 1 case goes through, and these trees are alpha. Brinkmann's exact search agrees on every case run (k = 2..8, l = 0..5, and every tail row below). This is short and classical in flavour, so it is probably in the literature (Gallian's survey, spiders and subdivided stars). Check before claiming it.
+For k = 2 the a = 1 case goes through, and these trees are alpha. Brinkmann's exact search agrees on every case run (k = 2..8, l = 0..5, and every tail row below). The pure case (no leaves) follows from the Rosa-Širáň comet theorem, and k = 3 is Huang, Kotzig and Rosa (1982). The version with leaves was not found stated in the sources read (notes/literature.md).
 
 Exact alpha-deficits with no tail (l = 0..5 all give the same value):
 
@@ -39,7 +39,7 @@ Exact alpha-deficits with no tail (l = 0..5 all give the same value):
 |---|---|---|---|---|---|---|---|---|
 | deficit | 0 | 1 | 1 | 1 | 2 | 2 | 2 | 3 |
 
-(k = 9 only for l = 0; larger k hit the 30 s cap.) The steps fall every three legs, which suggests deficit = floor(k/3). That is a conjecture from eight points.
+(k = 9 only for l = 0; larger k hit the 30 s cap.) The steps fall every three legs: deficit = floor(k/3). This is a known theorem, not new. These trees are the m-comets, and Rosa and Širáň (1995) proved their alpha-deficit is floor(m/3). See notes/literature.md.
 
 ## How much tail buys alpha back
 
@@ -99,7 +99,7 @@ With this the 1,500-tree sample is fully decided: 1,140 non-alpha (76.0%) and 36
 ## Not done
 
 - No proof for spiders with a general rest, only the leaves-only claim and the path-tail table.
-- Literature check for the claim and the threshold.
+- Literature: done in notes/literature.md. The comet deficit is known. The leaves claim and the tail threshold were not found.
 
 ## Files
 

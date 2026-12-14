@@ -10,7 +10,7 @@ All 279,793,450 free trees on 26 vertices are now decided for alpha-labelings.
 | SAT, analysis/alpha_sat.py (left4.sat) | 72,151 | 13,910 alpha, 58,241 non-alpha |
 | **Total** | **279,793,450** | **279,735,209 alpha, 58,241 non-alpha** |
 
-So 58,241 order-26 trees have no alpha-labeling, about 1 in 4,804. The sample estimate earlier today was about 57,750.
+So 58,241 order-26 trees have no alpha-labeling, about 1 in 4,804. This reproduces Brinkmann, Crevals, Mélot, Rylands and Steffen (2012) exactly, including the split by maximum degree (notes/literature.md). The count is not new. What is new here is a per-tree certificate or SAT decision and the speed.
 
 Every non-alpha tree still has odd-graceful and SEM labelings from the per-problem fallback solvers (fallback_labels.txt). Graceful labelings for them at order 26 were not produced in this pipeline.
 
@@ -25,7 +25,7 @@ The 600 s cap did not apply in this run: pysat's CaDiCaL raises NotImplementedEr
 - All 13,910 SAT labelings re-checked by separate code (bijection onto 0..25, differences 1..25, a threshold separating every edge), on top of the check alpha_sat.py runs before printing.
 - Agreement with Brinkmann's exact outcomes on every tree of the 1,500 sample that both decided: 1,233 of 1,233.
 - All 1,801 diameter-4 non-caterpillars, which have no alpha-labeling by Stefanec (2009), came out UNSAT.
-- The non-alpha results rest on the encoding being right: no DRAT proofs were logged. That is the step to add before citing the count.
+- The non-alpha count matches Brinkmann et al. (2012) in total and in every maximum-degree class, an independent check from a different method. No DRAT proofs were logged.
 
 ## Shape of the 58,241
 
