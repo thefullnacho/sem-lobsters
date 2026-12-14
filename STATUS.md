@@ -93,3 +93,9 @@ Next, run the full order 26 (new odd-graceful and SEM data). Graceful needs an o
 [Full run](notes/alpha-pipeline.md#order-26-full-run): all 279,793,450 order-26 trees have verified odd-graceful and SEM labelings, from about 39 minutes wall. The α route labeled 279,700,420 (99.967%) with all three labelings, and the independent checker passed every certificate. The fallback labeled the 93,030 leftovers for odd-graceful and SEM. Graceful for those leftovers is not done, because graceful25 is fixed to order 25. Certificates (9.5 GB) and checksums are in ~/graceful25/alpha/full26. No worker changes.
 
 Next, check the literature for odd-graceful and SEM at order 26 before any claim. Decide on archiving (the Zenodo pattern used for SEM at 18 to 25). The 93,030 leftovers are the order-26 dataset where the three problems part ways.
+
+## 2026-12-13 order-26 leftovers
+
+[Leftover study](notes/leftovers26.md): a longer alpha pass labeled 17,039 of the 93,030 leftovers. An exact check on 1,500 of the remaining 75,991 found 52.8% non-alpha (2 at deficit 2), 17% alpha-trees the solver missed (50 found by Brinkmann in under 0.1 s, so a blind spot) and 30% unresolved in 20 s. That puts at least about 40,000 order-26 trees at no alpha-labeling. All 1,801 diameter-4 non-caterpillars are among the leftovers, matching theory. Non-alpha trees are short, bushy lobsters with a heavy hub. At order 25 the leftovers were 11 to 17 times as likely to be hard for graceful and SEM search, but no harder for odd-graceful.
+
+Next, find and fix alpha_edge's blind spot using the 50 fast Brinkmann cases, then resolve the 453 timeouts with a longer exact run.
