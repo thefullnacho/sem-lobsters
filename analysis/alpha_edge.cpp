@@ -1,16 +1,22 @@
-// Capped edge-first alpha-labeling search for order-25 trees, emitting graceful,
+// Capped edge-first alpha-labeling search for trees of order up to 31, emitting graceful,
 // odd-graceful and super edge-magic labelings from each alpha-labeling found.
 //
 // g++ -O3 -march=native -std=c++17 -fopenmp alpha_edge.cpp -o alpha_edge
-// ./alpha_edge CAP ORDER RESTARTS [labels] < keys > out.csv
-//   keys     native uint64 tree keys (1 opens a vertex, 0 closes it, bit 49 first)
+// ./alpha_edge N CAP ORDER RESTARTS [--text] [--rows] [--cert FILE] < trees
+//   N        order of every input tree (at most 31)
 //   CAP      search nodes per attempt
 //   ORDER    0: fixed value order m,1,m-1,2,...   1: fewest placements first
 //   RESTARTS attempts; attempt k alternates orientation and, for k>0, rotates the
 //            label and vertex scans by key-seeded random offsets
-//   labels   also print the alpha labels per tree
-// Output rows: key,status,attempts,nodes,lambda[,labels]. status 1 = alpha found and all
-// three derived labelings verified, 0 = unresolved within the caps (not a proof of no alpha).
+//   input    native uint64 keys (1 opens a vertex, 0 closes it, bit 2N-1 first), or with
+//            --text lines "N;u-v,u-v,..." as written by gen_layout
+//   stdout   default: each unresolved tree as an "N;u-v,..." line, ready for the next stage
+//            --rows: CSV key,status,attempts,nodes,lambda,labels for every tree
+//   --cert   append one binary record per resolved tree: uint64 key, then N label bytes
+//            (alpha labels in key preorder)
+// The key of a text tree is its preorder code from vertex 0, which also seeds restarts.
+// status 1 = alpha found and all three derived labelings verified, 0 = unresolved within
+// the caps (not a proof that no alpha-labeling exists).
 //
 // Search: the lower class takes labels 0..lam, the upper class lam+1..m. Choose an unused
 // edge value d, then a pair a, a+d and an edge to carry it, labeling any unlabeled
@@ -20,21 +26,25 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <ctime>
+#include <string>
 #include <vector>
 using U = uint64_t;
 using Mask = uint32_t;
-constexpr int N = 25, M = 24;
+constexpr int MAXN = 31;
+int N = 25, M = 24;
 constexpr Mask BAD = ~0u;
 
 struct Alpha {
-    Mask adj[N]{}, leaf = 0, low = 0;
-    int lab[N], inv[N], parent_of[N], lam = 0, order = 0, rot = 0, vrot = 0;
+    Mask adj[MAXN]{}, leaf = 0, low = 0;
+    U key = 0;
+    int lab[MAXN], inv[MAXN], parent_of[MAXN], lam = 0, order = 0, rot = 0, vrot = 0;
     unsigned nodes = 0, cap = 0;
 
-    explicit Alpha(U key) {
-        int stack[N], depth = 0, n = 0;
-        for (int i = 49; i >= 0; --i) {
+    explicit Alpha(U code) : key(code) {
+        int stack[MAXN], depth = 0, n = 0;
+        for (int i = 2 * N - 1; i >= 0; --i) {
             if (key >> i & 1) {
                 if (n >= N) std::abort();
                 if (depth) { int p = stack[depth - 1]; adj[p] |= 1u << n; adj[n] |= 1u << p; }
@@ -45,6 +55,49 @@ struct Alpha {
             }
         }
         if (n != N || depth) std::abort();
+        finish();
+    }
+    // Parse "N;u-v,u-v,...". Returns false on a malformed line or a non-tree.
+    bool parse(const char* line) {
+        char* end;
+        if (std::strtol(line, &end, 10) != N || *end != ';') return false;
+        int edges = 0;
+        for (const char* p = end + 1; *p && *p != '\n';) {
+            int u = std::strtol(p, &end, 10);
+            if (*end != '-') return false;
+            int v = std::strtol(end + 1, &end, 10);
+            if (u < 0 || v < 0 || u >= N || v >= N || u == v || (adj[u] >> v & 1)) return false;
+            adj[u] |= 1u << v; adj[v] |= 1u << u; ++edges;
+            p = *end == ',' ? end + 1 : end;
+            if (*end != ',' && *end && *end != '\n') return false;
+        }
+        if (edges != M) return false;
+        // Preorder code from vertex 0; also confirms the graph is connected.
+        int stack[MAXN], next[MAXN]{}, depth = 1, seen = 1, bits = 0;
+        Mask visited = 1;
+        stack[0] = 0;
+        key = 1;
+        bits = 1;
+        while (depth) {
+            int v = stack[depth - 1];
+            Mask c = adj[v] & ~visited & ~((1u << next[v]) - 1);
+            if (c) {
+                int w = __builtin_ctz(c);
+                next[v] = w + 1;
+                visited |= 1u << w; ++seen;
+                key = key << 1 | 1; ++bits;
+                stack[depth++] = w;
+            } else {
+                key <<= 1; ++bits;
+                --depth;
+            }
+        }
+        if (seen != N || bits != 2 * N) return false;
+        finish();
+        return true;
+    }
+    Alpha() = default;
+    void finish() {
         for (int v = 0; v < N; v++) if (__builtin_popcount(adj[v]) == 1) leaf |= 1u << v;
         for (int v = 0; v < N; v++) parent_of[v] = __builtin_ctz(adj[v]);
     }
@@ -190,7 +243,7 @@ struct Alpha {
 
 // Check the alpha labels and the three derived labelings from scratch.
 bool verify(const Alpha& t) {
-    int og[N], sem[N];
+    int og[MAXN], sem[MAXN];
     Mask seen = 0, sem_seen = 0;
     U og_seen = 0;
     for (int v = 0; v < N; v++) {
@@ -225,21 +278,20 @@ bool verify(const Alpha& t) {
            sums == (((U(1) << M) - 1) << smin);
 }
 
-struct Row { U key; int status, attempts; unsigned nodes, lam; int lab[N]; };
+struct Row { U key; int status, attempts; unsigned nodes, lam; uint8_t lab[MAXN]; };
 
-Row solve(U key, unsigned cap, int order, int restarts) {
-    Alpha t(key);
+Row solve(Alpha& t, unsigned cap, int order, int restarts) {
     t.order = order;
     t.cap = cap;
-    Row r{key, 0, 0, 0, 0, {}};
-    U state = key ^ 0x9e3779b97f4a7c15ULL;
+    Row r{t.key, 0, 0, 0, 0, {}};
+    U state = t.key ^ 0x9e3779b97f4a7c15ULL;
     // Complementing labels swaps the classes, so one orientation suffices. Restarts
     // alternate orientation and rotate the label and vertex scans only to vary the path.
     for (int k = 0; k < restarts && !r.status; k++) {
         int rot = 0, vrot = 0;
         if (k) {
             state ^= state << 13; state ^= state >> 7; state ^= state << 17;
-            rot = int(state % 25); vrot = int((state >> 32) % 25);
+            rot = int(state % N); vrot = int((state >> 32) % N);
         }
         ++r.attempts;
         if (t.attempt(k % 2 == 0, rot, vrot)) {
@@ -249,37 +301,115 @@ Row solve(U key, unsigned cap, int order, int restarts) {
     }
     r.nodes = t.nodes;
     r.lam = t.lam;
-    std::copy(t.lab, t.lab + N, r.lab);
+    // Labels in key preorder, so a record reads back from its key alone.
+    if (r.status) {
+        int stack[MAXN], next[MAXN]{}, depth = 1, k = 0;
+        Mask visited = 1;
+        stack[0] = 0;
+        r.lab[k++] = uint8_t(t.lab[0]);
+        while (depth) {
+            int v = stack[depth - 1];
+            Mask c = t.adj[v] & ~visited & ~((1u << next[v]) - 1);
+            if (!c) { --depth; continue; }
+            int w = __builtin_ctz(c);
+            next[v] = w + 1;
+            visited |= 1u << w;
+            r.lab[k++] = uint8_t(t.lab[w]);
+            stack[depth++] = w;
+        }
+    }
     return r;
 }
 
+void edges_text(const Alpha& t, std::string& out) {
+    out += std::to_string(N) + ';';
+    bool first = true;
+    for (int v = 0; v < N; v++)
+        for (Mask a = t.adj[v] & ~((2u << v) - 1); a; a &= a - 1) {
+            if (!first) out += ',';
+            first = false;
+            out += std::to_string(v) + '-' + std::to_string(__builtin_ctz(a));
+        }
+    out += '\n';
+}
+
 int main(int argc, char** argv) {
-    if (argc < 4) { fputs("usage: alpha_edge CAP ORDER RESTARTS [labels] < keys\n", stderr); return 2; }
-    unsigned cap = std::strtoul(argv[1], nullptr, 10);
-    int order = std::atoi(argv[2]), restarts = std::atoi(argv[3]);
-    bool labels = argc > 4;
-    std::vector<U> keys(1 << 16);
-    std::vector<Row> rows(keys.size());
+    if (argc < 5) {
+        fputs("usage: alpha_edge N CAP ORDER RESTARTS [--text] [--rows] [--cert FILE] < trees\n", stderr);
+        return 2;
+    }
+    N = std::atoi(argv[1]);
+    M = N - 1;
+    if (N < 3 || N > MAXN) { fputs("N must be 3..31\n", stderr); return 2; }
+    unsigned cap = std::strtoul(argv[2], nullptr, 10);
+    int order = std::atoi(argv[3]), restarts = std::atoi(argv[4]);
+    bool text = false, rows_out = false;
+    FILE* cert = nullptr;
+    for (int i = 5; i < argc; i++) {
+        if (!std::strcmp(argv[i], "--text")) text = true;
+        else if (!std::strcmp(argv[i], "--rows")) rows_out = true;
+        else if (!std::strcmp(argv[i], "--cert") && i + 1 < argc) {
+            cert = std::fopen(argv[++i], "ab");
+            if (!cert) { perror(argv[i]); return 2; }
+        } else { fprintf(stderr, "unknown option %s\n", argv[i]); return 2; }
+    }
+    constexpr size_t B = 1 << 16;
+    std::vector<U> keys(B);
+    std::vector<std::string> lines(B);
+    std::vector<Row> rows(B);
+    std::vector<Alpha> trees(B);
+    std::vector<std::string> left(B);
+    std::vector<uint8_t> rec;
     U total = 0, solved = 0, nodes = 0;
     timespec t0, t1;
     clock_gettime(CLOCK_MONOTONIC, &t0);
-    puts(labels ? "key,status,attempts,nodes,lambda,labels" : "key,status,attempts,nodes,lambda");
-    size_t n;
-    while ((n = fread(keys.data(), sizeof(U), keys.size(), stdin))) {
+    if (rows_out) puts("key,status,attempts,nodes,lambda,labels");
+    char* buf = nullptr;
+    size_t cap_buf = 0;
+    bool bad = false;
+    for (;;) {
+        size_t n = 0;
+        if (text) {
+            ssize_t len;
+            while (n < B && (len = getline(&buf, &cap_buf, stdin)) > 0) lines[n++].assign(buf, len);
+        } else {
+            n = fread(keys.data(), sizeof(U), B, stdin);
+        }
+        if (!n) break;
         #pragma omp parallel for schedule(dynamic, 64)
-        for (size_t j = 0; j < n; j++) rows[j] = solve(keys[j], cap, order, restarts);
+        for (size_t j = 0; j < n; j++) {
+            trees[j] = Alpha();
+            if (text) { if (!trees[j].parse(lines[j].c_str())) { bad = true; continue; } }
+            else trees[j] = Alpha(keys[j]);
+            rows[j] = solve(trees[j], cap, order, restarts);
+            left[j].clear();
+            if (!rows[j].status && !rows_out) edges_text(trees[j], left[j]);
+        }
+        if (bad) { fputs("malformed input tree\n", stderr); return 1; }
+        rec.clear();
         for (size_t j = 0; j < n; j++) {
             const Row& r = rows[j];
             total++; solved += r.status; nodes += r.nodes;
-            printf("%llu,%d,%d,%u,%u", (unsigned long long)r.key, r.status, r.attempts, r.nodes, r.lam);
-            if (labels) for (int v = 0; v < N; v++) printf(v ? " %d" : ",%d", r.status ? r.lab[v] : -1);
-            putchar('\n');
+            if (rows_out) {
+                printf("%llu,%d,%d,%u,%u", (unsigned long long)r.key, r.status, r.attempts, r.nodes, r.lam);
+                for (int v = 0; v < N; v++) printf(v ? " %d" : ",%d", r.status ? r.lab[v] : -1);
+                putchar('\n');
+            } else if (!r.status) {
+                fputs(left[j].c_str(), stdout);
+            }
+            if (cert && r.status) {
+                const uint8_t* k = reinterpret_cast<const uint8_t*>(&r.key);
+                rec.insert(rec.end(), k, k + 8);
+                rec.insert(rec.end(), r.lab, r.lab + N);
+            }
         }
+        if (cert && !rec.empty() && fwrite(rec.data(), 1, rec.size(), cert) != rec.size()) return 3;
     }
+    if (cert && fclose(cert)) return 3;
     clock_gettime(CLOCK_MONOTONIC, &t1);
     double s = (t1.tv_sec - t0.tv_sec) + 1e-9 * (t1.tv_nsec - t0.tv_nsec);
     fprintf(stderr, "%llu trees, %llu solved, %llu unresolved, %.1f nodes/tree, %.2f s wall\n",
             (unsigned long long)total, (unsigned long long)solved,
-            (unsigned long long)(total - solved), double(nodes) / total, s);
+            (unsigned long long)(total - solved), total ? double(nodes) / total : 0.0, s);
     return ferror(stdin) ? 1 : 0;
 }
