@@ -87,3 +87,9 @@ Next, time the full pipeline at order 25: this solver first, then the existing p
 [Pipeline](notes/alpha-pipeline.md): generated all 104,636,890 order-25 trees and produced verified graceful, odd-graceful and SEM labelings for every one in about 14 minutes wall. The alpha solver covered 99.95%, the existing solvers labeled the remaining 52,174, and an independent checker passed every alpha certificate. alpha_edge now runs at any order up to 31 and sem_core accepts order 26. An order-26 sample of 999,263 trees (every 280th) was fully labeled for odd-graceful and SEM, projecting a full order-26 run at roughly 45 to 50 minutes and 9.5 GB. Certificates are in ~/graceful25/alpha. No worker changes.
 
 Next, run the full order 26 (new odd-graceful and SEM data). Graceful needs an order-26 fallback first if graceful is wanted there too.
+
+## 2026-12-13 order 26
+
+[Full run](notes/alpha-pipeline.md#order-26-full-run): all 279,793,450 order-26 trees have verified odd-graceful and SEM labelings, from about 39 minutes wall. The α route labeled 279,700,420 (99.967%) with all three labelings, and the independent checker passed every certificate. The fallback labeled the 93,030 leftovers for odd-graceful and SEM. Graceful for those leftovers is not done, because graceful25 is fixed to order 25. Certificates (9.5 GB) and checksums are in ~/graceful25/alpha/full26. No worker changes.
+
+Next, check the literature for odd-graceful and SEM at order 26 before any claim. Decide on archiving (the Zenodo pattern used for SEM at 18 to 25). The 93,030 leftovers are the order-26 dataset where the three problems part ways.

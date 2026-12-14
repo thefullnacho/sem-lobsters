@@ -1,4 +1,4 @@
-# All three labelings for every order-25 tree in 14 minutes
+# All three labelings for every order-25 tree in 14 minutes, and order 26 in 39
 
 One pass generated all 104,636,890 order-25 trees and produced verified graceful, odd-graceful and SEM labelings for every one in **about 14 minutes wall** on this 32-thread machine. The α route ([alpha_edge](alpha-edge.md)) covered 99.95%. The existing per-problem solvers labeled the other 52,174 trees. An independent sample of order 26 projects a full run there at roughly 45 to 50 minutes.
 
@@ -41,6 +41,29 @@ Projection for the full order 26, scaling the sample by 280:
 - **Alpha stages:** about 54,800 CPU seconds. At the 23 busy cores seen at order 25 that is about 40 minutes wall, with generation overlapped.
 - **Leftovers:** about 91,000 trees (0.033%). The odd-graceful and SEM fallbacks should take a few minutes, but this was not measured at full scale.
 - **Storage:** about 9.5 GB for alpha certificates.
+
+## Order 26, full run
+
+All 279,793,450 order-26 trees now have verified odd-graceful and SEM labelings, from one run of **about 39 minutes wall**. All but 93,030 also have graceful labelings from the α route. That count equals A000055(26).
+
+| Step | Trees in | Labeled | Wall | CPU |
+|---|---:|---:|---:|---:|
+| Generate feeding stage 1 | 279,793,450 | | overlapped | 236 s |
+| Stage 1: 300 nodes, order 0, 128 restarts | 279,793,450 | 278,825,776 | 1,975 s | 47,084 s |
+| Stage 2: 1,000 nodes, order 1, 512 restarts | 967,674 | 874,644 | 2,030 s total, overlapped | 8,806 s |
+| Fallback, odd-graceful (og_direct, then og_restart) | 93,030 | 93,030 | 159 s | |
+| Fallback, SEM (sem_core twice, then sem_direct) | 93,030 | 93,030 | 31 s | |
+| Independent check of all alpha certificates | 279,700,420 | all passed | 105 s | |
+
+The α stages, fallback and check took 2,030 s, 192 s and 105 s. That is close to the sample projection of 45 to 50 minutes. The leftover share was 0.033%, as in the sample. No graceful fallback ran at this order. The 93,030 leftovers have odd-graceful and SEM labelings only.
+
+Outputs are in ~/graceful25/alpha/full26, with SHA256SUMS:
+
+- c1.bin and c2.bin: 279,700,420 records of a uint64 preorder key plus 26 alpha label bytes (9.5 GB).
+- fallback_labels.txt: 186,060 lines, odd-graceful and SEM for each leftover.
+- left.txt: the 93,030 leftovers.
+
+These extend the project's odd-graceful certificates (orders 13 to 25) and SEM certificates (orders 18 to 25, Zenodo 23918678) to order 26. No literature check for order 26 has been done yet.
 
 ## Against earlier runs
 
