@@ -9,7 +9,7 @@ sibling subtrees are interchangeable, so their roots' labels are ordered.
 
 usage: alpha_sat.py SECONDS WORKERS < trees > out
 input lines end in "N;u-v,u-v,..." (any leading ';' fields are kept)
-output lines: SAT|UNSAT|T;seconds;labels or -;original line
+output lines (in finishing order): SAT|UNSAT|T;seconds;labels or -;original line
 Every SAT labeling is checked before it is printed.
 """
 import multiprocessing as mp
@@ -148,7 +148,7 @@ def main():
     seconds, workers = float(sys.argv[1]), int(sys.argv[2])
     lines = [l for l in sys.stdin if l.strip()]
     with mp.Pool(workers) as pool:
-        for out in pool.imap(solve, [(l, seconds) for l in lines]):
+        for out in pool.imap_unordered(solve, [(l, seconds) for l in lines], chunksize=4):
             print(out, flush=True)
 
 
