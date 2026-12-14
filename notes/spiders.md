@@ -35,9 +35,11 @@ For k = 2 the a = 1 case goes through, and these trees are alpha. Brinkmann's ex
 
 Exact alpha-deficits with no tail (l = 0..5 all give the same value):
 
-| k | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|
-| deficit | 0 | 1 | 1 | 1 | 2 | 2 | 2 |
+| k | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|
+| deficit | 0 | 1 | 1 | 1 | 2 | 2 | 2 | 3 |
+
+(k = 9 only for l = 0; larger k hit the 30 s cap.) The steps fall every three legs, which suggests deficit = floor(k/3). That is a conjecture from eight points.
 
 ## How much tail buys alpha back
 
@@ -50,7 +52,12 @@ k=3 l=0  1 1 1 1 1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0
 k=4 l=0  1 1 1 1 1 1 1 1 1 0 1 0 1 0 0 0 0 0
 k=5 l=0  1 1 2 1 1 1 1 1 1 1 1 1 1 T T 0
 k=6 l=0  2 2 2 2 2 1 1 1 1 1 1 T T T
+k=7 l=0  2 2 2 2 2 2 T 1 T T T T
+k=8 l=0  2 2 3 2 2 T T T T T
+k=9 l=0  3 T T T T T T T
 ```
+
+For k >= 7 Brinkmann mostly hits the cap. No tail up to order 26 gives alpha for k >= 6. The full table, with l = 1, 2, is in family.csv.
 
 Leaves at the hub (l = 1, 2) do not move the threshold. The first tail length that gives alpha, after which only parity exceptions remain:
 
