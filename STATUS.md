@@ -81,3 +81,9 @@ Next, write a capped edge-first search (extreme edge values first, both endpoint
 [alpha_edge.cpp](notes/alpha-edge.md) resolved 99,936 of 100,000 held-out order-25 trees in 13.5 CPU seconds (1.2 s wall), emitting verified graceful, odd-graceful and SEM labelings for each. Short capped restarts mattered most. Settings were fixed on training data first. Of the 64 left, at least 35 are not alpha-trees. Per problem the tuned solvers are still faster, but this is one search for all three. No worker changes.
 
 Next, time the full pipeline at order 25: this solver first, then the existing per-problem solvers on the residue, including generation and I/O. Then decide whether order 26 runs through it.
+
+## 2026-12-13 full order-25 run through the alpha route
+
+[Pipeline](notes/alpha-pipeline.md): generated all 104,636,890 order-25 trees and produced verified graceful, odd-graceful and SEM labelings for every one in about 14 minutes wall. The alpha solver covered 99.95%, the existing solvers labeled the remaining 52,174, and an independent checker passed every alpha certificate. alpha_edge now runs at any order up to 31 and sem_core accepts order 26. An order-26 sample of 999,263 trees (every 280th) was fully labeled for odd-graceful and SEM, projecting a full order-26 run at roughly 45 to 50 minutes and 9.5 GB. Certificates are in ~/graceful25/alpha. No worker changes.
+
+Next, run the full order 26 (new odd-graceful and SEM data). Graceful needs an order-26 fallback first if graceful is wanted there too.
