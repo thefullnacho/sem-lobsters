@@ -113,3 +113,7 @@ The order-26 trees exact alpha search can't settle are mostly a hub with many pe
 ## 2026-12-14: SAT decides alpha (analysis/alpha_sat.py)
 
 A CaDiCaL encoding of alpha existence agrees with Brinkmann on 85 of 85 known cases and settles all 194 order-26 trees Brinkmann left open at 300 s: 32 alpha (labelings checked), 162 non-alpha, in about 7 minutes. The 1,500 sample is now fully decided: 76.0% of the leftovers are non-alpha, about 57,750 order-26 trees. Next: run SAT on all 72,151 open trees (hours on 30 cores); log DRAT proofs if UNSAT results are to be cited.
+
+## 2026-12-14: order 26 fully decided for alpha (notes/alpha26.md)
+
+SAT on the last 72,151 open trees (2 h 46 min, 30 workers): 13,910 alpha, 58,241 non-alpha, none undecided. Order 26 totals: 279,735,209 alpha, 58,241 non-alpha (1 in 4,804). Checks: SAT labelings re-verified, 1,233/1,233 agreement with Brinkmann, all 1,801 diameter-4 non-caterpillars UNSAT. Fixed: CaDiCaL ignored the time cap; alpha_sat.py now kills a child process at the cap. Before citing the non-alpha count: log DRAT proofs and check them, and do a literature check on known non-alpha counts.

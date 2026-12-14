@@ -9,12 +9,12 @@ sibling subtrees are interchangeable, so their roots' labels are ordered.
 
 usage: alpha_sat.py SECONDS WORKERS < trees > out
 input lines end in "N;u-v,u-v,..." (any leading ';' fields are kept)
-output lines (in finishing order): SAT|UNSAT|T;seconds;labels or -;original line
+output lines (in input order): SAT|UNSAT|T;seconds;labels or -;original line
 Every SAT labeling is checked before it is printed.
 """
 import multiprocessing as mp
 import sys
-import threading
+from concurrent.futures import ThreadPoolExecutor
 import time
 
 from pysat.card import CardEnc, EncType
@@ -122,19 +122,13 @@ def check(n, E, lab):
     return sorted(abs(lab[u] - lab[w]) for u, w in E) == list(range(1, m + 1))
 
 
-def solve(args):
-    line, seconds = args
+def solve(line):
     n, edges = parse(line)
     t = time.time()
     cnf, X, rng, E = encode(n, edges)
     with Solver(name='cadical153', bootstrap_with=cnf) as s:
-        timer = threading.Timer(seconds, s.interrupt)
-        timer.start()
-        res = s.solve_limited(expect_interrupt=True)
-        timer.cancel()
+        res = s.solve()
         dt = time.time() - t
-        if res is None:
-            return f'T;{dt:.2f};-;{line.strip()}'
         if not res:
             return f'UNSAT;{dt:.2f};-;{line.strip()}'
         model = set(l for l in s.get_model() if l > 0)
@@ -144,11 +138,35 @@ def solve(args):
         return f'SAT;{dt:.2f};{" ".join(map(str, lab))};{line.strip()}'
 
 
+def _child(line, conn):
+    conn.send(solve(line))
+    conn.close()
+
+
+def capped(args):
+    """Solve in a child process and kill it at the cap (CaDiCaL ignores interrupt)."""
+    line, seconds = args
+    t = time.time()
+    recv, send = mp.Pipe(duplex=False)
+    proc = mp.Process(target=_child, args=(line, send))
+    proc.start()
+    send.close()
+    if recv.poll(seconds):
+        out = recv.recv()
+        proc.join()
+        if proc.exitcode:
+            raise SystemExit(f'solver failed on {line.strip()}')
+        return out
+    proc.kill()
+    proc.join()
+    return f'T;{time.time() - t:.2f};-;{line.strip()}'
+
+
 def main():
     seconds, workers = float(sys.argv[1]), int(sys.argv[2])
     lines = [l for l in sys.stdin if l.strip()]
-    with mp.Pool(workers) as pool:
-        for out in pool.imap_unordered(solve, [(l, seconds) for l in lines], chunksize=4):
+    with ThreadPoolExecutor(workers) as pool:
+        for out in pool.map(capped, [(l, seconds) for l in lines]):
             print(out, flush=True)
 
 
