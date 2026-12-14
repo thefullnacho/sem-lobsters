@@ -139,3 +139,8 @@ Next, evaluate neighbor fractions available before SAT on a separate order for s
 ## 2026-12-14 order-26 geometry sensitivity checks
 
 [Subtraction results](notes/geometry/subtract26.md) show 23 of the 25 trees at least four moves from α have eight or more legs. The other two have eight and seven identical forks. Removing all 2,924 negatives with seven identical nontrivial branches leaves 55,317, all within three moves of α. The split at 7 to 8 persists. Next, test this exploratory pattern on an independent order. Frozen targets and running jobs unchanged.
+
+## 2026-12-14: order-25 non-α set and frozen non-α predictions for 27
+- SAT on the 52,174 order-25 leftovers: 15,271 SAT, 36,864 UNSAT, 39 timeouts. UNSAT + timeouts = 36,903 = Brinkmann et al. 2012, every max-degree column 4..21. 4 h rerun on the 39 in progress (~/graceful25/alpha/full25/t39.sat).
+- First run hung at tree 4,127 (fork-in-thread deadlock on child exit); fixed in b34a306 and resumed.
+- Frozen scorer reproduces the order-26 non-α row; order 25 non-α scored. Non-α order-27 forecasts frozen in notes/geometry/predictions27-nonalpha.md before any order-27 data.
