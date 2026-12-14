@@ -143,19 +143,27 @@ def _child(line, conn):
     conn.close()
 
 
+# forkserver, not fork: forking from worker threads can copy a held lock
+# into the child, which then hangs at exit (seen on the order-25 run).
+CTX = mp.get_context('forkserver')
+
+
 def capped(args):
     """Solve in a child process and kill it at the cap (CaDiCaL ignores interrupt)."""
     line, seconds = args
     t = time.time()
-    recv, send = mp.Pipe(duplex=False)
-    proc = mp.Process(target=_child, args=(line, send))
+    recv, send = CTX.Pipe(duplex=False)
+    proc = CTX.Process(target=_child, args=(line, send))
     proc.start()
     send.close()
     if recv.poll(seconds):
-        out = recv.recv()
+        try:
+            out = recv.recv()
+        except EOFError:
+            raise SystemExit(f'solver died on {line.strip()}')
+        # The result is in hand; never wait on the child's own exit.
+        proc.kill()
         proc.join()
-        if proc.exitcode:
-            raise SystemExit(f'solver failed on {line.strip()}')
         return out
     proc.kill()
     proc.join()
