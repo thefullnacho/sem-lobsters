@@ -135,3 +135,7 @@ Next, evaluate neighbor fractions available before SAT on a separate order for s
 ## 2026-12-14 order-27 geometry freeze
 
 [Four solver-leftover predictions](notes/geometry/predictions27.md) now specify the population, settings, definitions, miss criteria and scorer revision 1694053. Both baselines reproduced. The separate non-α forecasts and the order-27 launch remain with Claude. No production run started here.
+
+## 2026-12-14 order-26 geometry sensitivity checks
+
+[Subtraction results](notes/geometry/subtract26.md) show 23 of the 25 trees at least four moves from α have eight or more legs. The other two have eight and seven identical forks. Removing all 2,924 negatives with seven identical nontrivial branches leaves 55,317, all within three moves of α. The split at 7 to 8 persists. Next, test this exploratory pattern on an independent order. Frozen targets and running jobs unchanged.
