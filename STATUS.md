@@ -131,3 +131,7 @@ The order-26 non-alpha count 58,241 matches Brinkmann et al. (DMTCS 2012) exactl
 [Maps and checked example](notes/geometry/README.md) cover the initial leftovers at 25 and 26 and the 58,241 SAT negatives at 26. One component contains 58,065 negatives. Four shapes need five leaf moves to reach an α tree, the maximum under these classifications. SAT took longer near the boundary. The diameter-7 dip in counts disappears in population rates. Negative answers still depend on the existing SAT results.
 
 Next, evaluate neighbor fractions available before SAT on a separate order for scheduling. No changes to workers or proof tooling.
+
+## 2026-12-14 order-27 geometry freeze
+
+[Four solver-leftover predictions](notes/geometry/predictions27.md) now specify the population, settings, definitions, miss criteria and scorer revision 1694053. Both baselines reproduced. The separate non-α forecasts and the order-27 launch remain with Claude. No production run started here.

@@ -70,3 +70,5 @@ OMP_NUM_THREADS=2 python3 analysis/leaf_check.py "$work/map"
 ```
 
 The map uses balanced binary encodings rooted at tree centers. Removing equivalent leaves gives the same set of reattachments. The checker independently reconstructs complete graphs through order 10 via shared leaf-deleted shapes and verifies diameter totals through 14 against direct enumeration. The report checks every 2,003rd input with direct Python moves, unique keys, reciprocal edges and all SAT joins. [Run summary](report.txt).
+
+[Order-27 predictions and frozen scorer](predictions27.md)
