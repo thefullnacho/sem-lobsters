@@ -10,14 +10,14 @@ using Key = unsigned long long;
 using Mask = unsigned;
 struct Tree {
     int n;
-    Mask adj[26]{};
+    Mask adj[27]{};
 
     void toggle(int a, int b) {
         adj[a] ^= 1u << b;
         adj[b] ^= 1u << a;
     }
     Key rooted(int v, int parent) const {
-        Key child[26], code = 1;
+        Key child[27], code = 1;
         int count = 0;
         for (Mask a = adj[v]; a; a &= a-1) {
             int u = __builtin_ctz(a);
@@ -94,7 +94,7 @@ int main() {
         Tree t{};
         char *p=line;
         t.n=strtol(p,&p,10);
-        assert(t.n>=3 && t.n<=26 && *p==';');
+        assert(t.n>=3 && t.n<=27 && *p==';');
         for (int j=1; j<t.n; ++j) {
             int a=strtol(p+1,&p,10);
             assert(*p=='-');
