@@ -1,0 +1,32 @@
+alpha_edge runs, 2026-12-13. Wall times on 32 threads, CPU = user seconds. Inputs from ~/graceful25.
+
+Hard sets, single attempt, cap 100,000 nodes (before the one-orientation and restart changes)
+  case    104 trees  order 0: 103 solved   order 1: 103 solved
+  control 520 trees  order 0: 507 solved   order 1: 508 solved
+  retry 23,458 trees order 0: 18,876 solved, 3.37 s wall   order 1: 22,587 solved, 2.77 s wall
+
+Tuning: first 20,000 keys of starts/train.keys (cap ORDER restarts | unresolved | CPU s)
+  1000000 1 1    | 79 | 86.87
+  1000000 0 1    | 117 | 27.39
+  100000 1 4     | 23 | 50.50
+  30000 1 16     | 14 | 30.78
+  10000 1 32     | 17 | 17.24
+  3000 1 64      | 15 | 8.86
+  1000 1 128     | 17 | 5.13
+  1000 0 128     | 30 | 2.84
+  300 0 512      | 58 | 2.55
+  300 1 512      | 22 | 3.65
+  100 1 1024     | 32 | 3.46
+  3000 0 64      | 27 | 4.04
+  1000 1 512     | 15 | 5.87
+  1000 1 512 unresolved, Brinkmann 30 s: 9 deficit 1, 5 deficit 0, 1 timeout
+Two stages, second = 1000 1 512 on the first stage's leftovers
+  1000 0 128 -> 30 left, 2.80 + 0.81 CPU s -> 15 unresolved
+  300 0 256  -> 64 left, 2.29 + 0.87 CPU s -> 15 unresolved
+  300 0 128  -> 77 left, 2.12 + 0.89 CPU s -> 15 unresolved   (chosen)
+
+Held-out: starts/test.keys, 100,000 trees, chosen rule only
+  stage 1 (300 0 128):  99,693 solved, 307 left, 10.10 CPU s, 0.39 s wall
+  stage 2 (1000 1 512): 243 solved, 64 left, 3.37 CPU s, 0.81 s wall
+  Python re-check: graceful, odd-graceful and SEM valid for 99,936 of 99,936
+  64 left, Brinkmann 30 s each: 34 deficit 1, 1 deficit 2, 22 deficit 0, 7 timeout

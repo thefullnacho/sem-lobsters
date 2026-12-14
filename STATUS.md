@@ -75,3 +75,9 @@ Next, test whether the complementary-start effect carries over to the odd-gracef
 [Alpha route](notes/alpha-route.md): 103 of the 104 trees that were hard for all three searches have an alpha-labeling (matched controls 513 of 520, p = 0.77), so the prespecified hypothesis that hardness comes from missing alpha structure failed. An alpha-labeling converts into graceful, odd-graceful and SEM labelings at once. Brinkmann's edge-first search found one in milliseconds for every alpha tree tested, including 22,819 of the 23,458 November SEM retry trees, and all derived labelings passed. Per problem it is slower than the tuned solvers, and non-alpha trees need a cap it lacks. No worker changes.
 
 Next, write a capped edge-first search (extreme edge values first, both endpoints at once) in our own code. Use it as a single first stage that emits all three labelings, then measure the non-alpha residue and full-order throughput at order 25 before going to order 26.
+
+## 2026-12-13 edge-first alpha solver
+
+[alpha_edge.cpp](notes/alpha-edge.md) resolved 99,936 of 100,000 held-out order-25 trees in 13.5 CPU seconds (1.2 s wall), emitting verified graceful, odd-graceful and SEM labelings for each. Short capped restarts mattered most. Settings were fixed on training data first. Of the 64 left, at least 35 are not alpha-trees. Per problem the tuned solvers are still faster, but this is one search for all three. No worker changes.
+
+Next, time the full pipeline at order 25: this solver first, then the existing per-problem solvers on the residue, including generation and I/O. Then decide whether order 26 runs through it.
