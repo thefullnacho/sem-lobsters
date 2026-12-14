@@ -1,16 +1,17 @@
 """Label alpha_edge leftovers with the per-problem solvers and check every result.
 
 Usage: python3 alpha_fallback.py LEFT_TXT BIN_DIR [WORKERS] [OUT]
-OUT, if given, receives one "problem;25;edges;labels" line per checked labeling.
-LEFT_TXT holds "25;u-v,..." lines. BIN_DIR must contain:
+OUT, if given, receives one "problem;N;edges;labels" line per checked labeling.
+LEFT_TXT holds "N;u-v,..." lines, all of one order N (25 or 26). BIN_DIR must contain:
   og_direct, og_restart   odd-graceful solvers from the December order-25 run (C sources in
                           notes/odd-graceful-docs.zip, runs/2026-12-09-0833/.../code)
-  sem_core                analysis/sem_core.cpp (65,536 draws), then on its misses
-  sem_direct              the November worker's direct search (300 nodes x 100,000 attempts,
-                          seed 1; source SHA-256 e370ede8..., see notes/sem-core.md)
-  graceful25              analysis/graceful25.cpp
-Order 25 only, because sem_core and graceful25 are fixed to it. Prints counts, misses and
-wall time per problem. Every returned labeling is checked here from scratch.
+  sem_core                analysis/sem_core.cpp: 65,536 draws (seed 1), then 4,194,304 draws
+                          (seed 2) on misses
+  sem_direct              then the November worker's direct search on what is left (300 nodes
+                          x 100,000 attempts, seed 1; source SHA-256 e370ede8..., notes/sem-core.md)
+  graceful25              analysis/graceful25.cpp, used only at order 25
+Prints counts, misses and wall time per problem. Every returned labeling is checked here
+from scratch.
 """
 import os
 import struct
@@ -95,20 +96,20 @@ def odd_chunk(binary_dir, lines):
 
 
 def sem_chunk(binary_dir, lines):
-    out = run([f'{binary_dir}/sem_core', '1', '65536', '25'], ''.join(l + '\n' for l in lines))
-    done, retry = {}, []
-    for row in out.splitlines():
-        n, spec, labels = row.split(';')[:3]
-        if labels:
-            done[spec] = list(map(int, labels.replace(' ', ',').split(',')))
-        else:
-            retry.append(f'{n};{spec}')
-    if retry:
-        out = run([f'{binary_dir}/sem_direct', '300', '100000', '1'], ''.join(l + '\n' for l in retry))
+    done, todo = {}, lines
+    for cmd in ([f'{binary_dir}/sem_core', '1', '65536', str(N)],
+                [f'{binary_dir}/sem_core', '2', '4194304', str(N)],
+                [f'{binary_dir}/sem_direct', '300', '100000', '1']):
+        if not todo:
+            break
+        out = run(cmd, ''.join(l + '\n' for l in todo))
+        todo = []
         for row in out.splitlines():
             n, spec, labels = row.split(';')[:3]
             if labels:
-                done[spec] = list(map(int, labels.split(',')))
+                done[spec] = list(map(int, labels.replace(' ', ',').split(',')))
+            else:
+                todo.append(f'{n};{spec}')
     return done
 
 
@@ -140,11 +141,24 @@ def main():
     left, binary_dir = sys.argv[1], sys.argv[2]
     workers = int(sys.argv[3]) if len(sys.argv) > 3 else os.cpu_count()
     out = open(sys.argv[4], 'w') if len(sys.argv) > 4 else None
+    global N, M
     lines = [l.strip() for l in open(left) if l.strip()]
-    print(f'{len(lines)} leftover trees')
+    if not lines:
+        print('0 leftover trees')
+        return
+    N = int(lines[0].split(';')[0])
+    M = N - 1
+    if N not in (25, 26) or any(int(l.split(';')[0]) != N for l in lines):
+        raise SystemExit('all trees must have the same order, 25 or 26')
+    print(f'{len(lines)} leftover trees of order {N}')
     chunks = [lines[i::workers] for i in range(workers)]
     report = {}
-    for name, check in [('odd-graceful', ok_odd), ('SEM', ok_sem), ('graceful', ok_graceful)]:
+    problems = [('odd-graceful', ok_odd), ('SEM', ok_sem)]
+    if N == 25:
+        problems.append(('graceful', ok_graceful))
+    else:
+        print('graceful: skipped, graceful25 is fixed to order 25')
+    for name, check in problems:
         start = time.perf_counter()
         if name == 'graceful':
             done = graceful_all(binary_dir, lines)
