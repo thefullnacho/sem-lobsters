@@ -50,3 +50,28 @@ By diameter, non-alpha trees concentrate at short diameters (all 1,801 at 4, 99%
 ## Files
 
 In ~/graceful25/alpha/full26: left4.sat (outcome; seconds; labels in input vertex order or -; tree), left4.sat.err, sat_all.start, and SHA256SUMS updated.
+
+## Eight or more legs across the full order
+
+The 705 cases above exclude earlier successes. Searching all four certificate files and the SAT output gives 719 distinct trees with eight or more pendant two-edge paths at one vertex. Here the hub means the vertex carrying those legs, regardless of degree ties.
+
+**All 19 verified positives have exactly eight legs and just one other branch.** That branch contains nine vertices. Fourteen positives came from earlier stages (10, 2, 2, 0 respectively), and five from SAT.
+
+| Branches left at the hub after removing eight legs | Verified α | SAT UNSAT | Total |
+|---|---:|---:|---:|
+| One | 19 | 267 | 286 |
+| Two or more | 0 | 433 | 433 |
+
+Splitting by exact leg count instead, eight legs gives 19 positives and 585 UNSAT. Nine through twelve legs give respectively 95, 16, 3 and 1 UNSAT, with no positives. The negatives still need proof logs. This is an order-26 observation.
+
+### Counting every shape
+
+Two different hubs with eight legs each would require at least 34 vertices. Remove eight legs from the unique qualifying hub and mark that vertex as root. The legs are interchangeable. Reattaching eight to any rooted ten-vertex tree recovers a unique shape, even if more legs remain. The same reasoning works for larger cutoffs. The checker counts rooted trees by building unordered collections of rooted branches, giving 719 rooted trees of size ten. If the marked root has only one child, deleting it leaves an arbitrary rooted tree of size nine, giving 286 possibilities.
+
+[Checker](../analysis/eight_legs.py) compares canonical rooted shapes for duplicates and checks each positive for a permutation, all differences, and separation across every edge. [All 19 witnesses](eight-legs.csv) use the labels themselves as vertex names. Each pair is an edge. Parentheses encode the remaining rooted tree with sorted child codes.
+
+Run from the repository root with NumPy 2.
+
+```sh
+python3 analysis/eight_legs.py ~/graceful25/alpha/full26 | cmp - notes/eight-legs.csv
+```

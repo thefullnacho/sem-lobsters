@@ -117,3 +117,7 @@ A CaDiCaL encoding of alpha existence agrees with Brinkmann on 85 of 85 known ca
 ## 2026-12-14: order 26 fully decided for alpha (notes/alpha26.md)
 
 SAT on the last 72,151 open trees (2 h 46 min, 30 workers): 13,910 alpha, 58,241 non-alpha, none undecided. Order 26 totals: 279,735,209 alpha, 58,241 non-alpha (1 in 4,804). Checks: SAT labelings re-verified, 1,233/1,233 agreement with Brinkmann, all 1,801 diameter-4 non-caterpillars UNSAT. Fixed: CaDiCaL ignored the time cap; alpha_sat.py now kills a child process at the cap. Before citing the non-alpha count: log DRAT proofs and check them, and do a literature check on known non-alpha counts.
+
+## 2026-12-14 order-26 eight-leg family
+
+[Full family check](notes/alpha26.md#eight-or-more-legs-across-the-full-order) found 719 distinct shapes. All 19 verified α witnesses have eight legs and a single additional branch. SAT reports UNSAT for the other 700. Next, prioritize independent proof checking for the 433 cases where at least two branches remain after eight legs are removed. No worker changes.
