@@ -64,6 +64,58 @@ Graceful and SEM require every vertex label to be distinct across the whole tree
 
 Earlier, the 104 trees hard for all three searches were almost all alpha-trees ([alpha route](alpha-route.md)). Joint difficulty and missing alpha structure are different sets: one comes from search methods, the other from the tree.
 
+## The blind spot was search order
+
+Brinkmann's program is the same kind of search as alpha_edge: pick an edge value, try label pairs, label free endpoints. On 12 of the 50 trees it solved in under 0.1 s, a counting copy of it took 40,000 to 990,000 calls. alpha_edge took millions of nodes. Three differences in order closed the gap. With all three (`--style 63`) the node counts match Brinkmann's closely, for example 40,608 against 40,148, 88,713 against 88,599 and 346,387 against 345,960.
+
+1. **Free edges scanned lowest degree first**, so leaf edges come before hub edges, with ties broken by breadth-first order from vertex 0.
+2. **Label pairs tried middle-out**, and values taken in the order 1, m, 2, m − 1, ….
+3. **The same symmetry half.** Reversing labels inside each class maps alpha-labelings to alpha-labelings and swaps the vertices holding 0 and λ. Brinkmann keeps the labelings where the 0-vertex has the larger index. Keeping the other half, equally valid, cost about 5 times as many nodes on these trees.
+
+The new order does not replace the old stages. As stage 2 on the 307 order-25 held-out leftovers it solved 191 to 218, against 243 for the original stage 2. These trees need depth, and short restarts cannot reach it. As a single long attempt on trees the earlier stages missed, it adds to them:
+
+- **Order-25 held-out:** it labeled 7 (5M nodes) or 16 (50M nodes) of the 22 alpha-trees left by stage 2.
+- **Order-26 missed alpha-trees:** it labeled 184 of the 255 at 50M nodes, against 106 for the original order.
+- **No false labelings:** it labeled none of the proven non-alpha trees in either test, as expected, since every labeling is verified before acceptance.
+
+As stage 3 (5M nodes, one attempt) over all 75,991 still-open order-26 trees it labeled 3,840 more, all passing the independent checker, in 1,086 s wall. That leaves 72,151 open.
+
+alpha_edge also now schedules trees one at a time across threads. With chunks of 64, a small, expensive input ran on one core. Results are unchanged.
+
+## Longer exact run on the unresolved 453
+
+The 453 sampled trees Brinkmann could not decide in 20 s were rerun with a 300 s cap.
+
+| 300 s result | Trees |
+|---|---:|
+| Has an alpha-labeling | 73 |
+| Deficit 1 | 181 |
+| Deficit 2 | 5 |
+| Still unresolved | 194 |
+
+Across the whole 1,500-tree sample that makes 978 non-alpha (65.2%, seven at deficit 2), 328 alpha (21.9%) and 194 unresolved (12.9%). Scaled to the 75,991 trees that sample came from, about 49,500 order-26 trees have no alpha-labeling, roughly 1 in 5,650 of all order-26 trees.
+
+## Are the unresolved ones the two-hub family?
+
+Mostly not. Count hubs, vertices carrying three or more leaves:
+
+| Group (20 s run) | No hub | One hub | Two hubs | Three or more |
+|---|---:|---:|---:|---:|
+| Hard alpha-trees | 27.5% | 32.5% | 29.0% | 11.0% |
+| Non-alpha | 9.0% | 23.9% | 31.8% | 35.3% |
+| Unresolved | 51.0% | 36.0% | 11.5% | 1.5% |
+
+Proven non-alpha trees are mostly two-hub or many-hub trees, the shapes this repository's alpha-deficit results address. The trees exact search cannot settle are different. They have one high-degree vertex carrying many pendant 2-paths (a degree-2 vertex ending in a leaf), like a spider with legs of length 2.
+
+| Mean after the 300 s run | Pendant 2-paths | At the top hub | Top degree | Hubs |
+|---|---:|---:|---:|---:|
+| Alpha | 6.07 | 4.19 | 8.23 | 0.71 |
+| Deficit 1 | 5.37 | 3.93 | 8.37 | 0.87 |
+| Deficit 2 | 2.20 | 2.00 | 9.20 | 2.00 |
+| Unresolved | 7.32 | 5.92 | 8.68 | 0.36 |
+
+The more length-2 legs at the top hub, the harder exact alpha search becomes. Whether these trees are alpha-trees is open here. A family study like the two-hub landscape fits it: a hub with k legs of length 2 plus small attachments, exact at small orders.
+
 ## Files
 
-In ~/graceful25/alpha/full26: c3.bin (17,039 extra alpha certificates), left3.txt (75,991 still open), exact_sample.out (outcome, seconds, tree for the 1,500). Profiles are in ~/graceful25/alpha/profile26. The order-25 row indices are in ~/graceful25/alpha/full25/left_rows.npy.
+In ~/graceful25/alpha/full26: c3.bin (17,039 extra alpha certificates), c4.bin (3,840 from stage 3), left4.txt (72,151 still open), exact_sample.out (outcome, seconds, tree for the 1,500) and t453.out (the 300 s rerun). The blind-spot test sets are in ~/graceful25/alpha/blind. Profiles are in ~/graceful25/alpha/profile26. The order-25 row indices are in ~/graceful25/alpha/full25/left_rows.npy.

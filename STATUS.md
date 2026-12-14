@@ -99,3 +99,9 @@ Next, check the literature for odd-graceful and SEM at order 26 before any claim
 [Leftover study](notes/leftovers26.md): a longer alpha pass labeled 17,039 of the 93,030 leftovers. An exact check on 1,500 of the remaining 75,991 found 52.8% non-alpha (2 at deficit 2), 17% alpha-trees the solver missed (50 found by Brinkmann in under 0.1 s, so a blind spot) and 30% unresolved in 20 s. That puts at least about 40,000 order-26 trees at no alpha-labeling. All 1,801 diameter-4 non-caterpillars are among the leftovers, matching theory. Non-alpha trees are short, bushy lobsters with a heavy hub. At order 25 the leftovers were 11 to 17 times as likely to be hard for graceful and SEM search, but no harder for odd-graceful.
 
 Next, find and fix alpha_edge's blind spot using the 50 fast Brinkmann cases, then resolve the 453 timeouts with a longer exact run.
+
+## 2026-12-13 alpha blind spot and the hardest leftovers
+
+[Leftover study, updated](notes/leftovers26.md): the solver's blind spot was search order. `--style 63` reproduces Brinkmann's order (lowest-degree edges first, middle-out pairs, the same symmetry half) and matches his node counts. As a third stage it labeled 3,840 more order-26 trees, leaving 72,151 open. The 300 s exact rerun on the 453 settled 259 (73 alpha, 181 deficit 1, 5 deficit 2), leaving 194. Across the sample, about 49,500 order-26 trees are not alpha-trees. Proven non-alpha trees are mostly two-hub or many-hub. The undecidable ones are spiders with many length-2 legs on one hub, not the two-hub family.
+
+Next, an exact family study of hubs with k legs of length 2 at small orders, then extend upward as in the two-hub landscape.
