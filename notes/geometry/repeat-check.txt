@@ -1,0 +1,8 @@
+order 25 deep 17 repeated 1351 both 17
+multiplicity and rooted shape [((8, '(()())'), 1), ((9, '(())'), 7), ((10, '(())'), 7), ((11, '(())'), 1), ((12, '(())'), 1)]
+retained 35552 internal 1018512 moves 1989660 largest 35133 cut [6] exit shells [34448, 1098, 6] max distance to alpha 3
+timeout depths [0, 39]
+excluding timeouts [34900, 1801, 146, 15, 2] deep keys identical True
+order 26 deep 25 repeated 2924 both 25
+multiplicity and rooted shape [((7, '(()())'), 1), ((8, '(()())'), 1), ((8, '(())'), 2), ((9, '(())'), 9), ((10, '(())'), 8), ((11, '(())'), 3), ((12, '(())'), 1)]
+retained 55317 internal 1706350 moves 3335361 largest 55120 cut [7] exit shells [53625, 1682, 10] max distance to alpha 3

@@ -144,3 +144,7 @@ Next, evaluate neighbor fractions available before SAT on a separate order for s
 - SAT on the 52,174 order-25 leftovers: 15,271 SAT, 36,864 UNSAT, 39 timeouts. UNSAT + timeouts = 36,903 = Brinkmann et al. 2012, every max-degree column 4..21. 4 h rerun on the 39 in progress (~/graceful25/alpha/full25/t39.sat).
 - First run hung at tree 4,127 (fork-in-thread deadlock on child exit); fixed in b34a306 and resumed.
 - Frozen scorer reproduces the order-26 non-α row; order 25 non-α scored. Non-α order-27 forecasts frozen in notes/geometry/predictions27-nonalpha.md before any order-27 data.
+
+## 2026-12-14 seven-branch replication
+
+[Order-25 check](notes/geometry/repeat-check.md) found all 17 trees at least four moves from α have seven or more identical nontrivial branches. The same 17 survive excluding every timeout. A separate rooted-component counter reproduced all 25 cases at order 26. Next, compare after order 27 has complete classifications. Both frozen forecasts and live jobs were left alone.
