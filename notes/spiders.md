@@ -70,15 +70,35 @@ That gives a concrete reading of the 194 unresolved trees. They are length-2 spi
 
 So, to "if it's our shape we account for it": the unresolved trees are not the two-hub family. They are a one-hub family with its own clean obstruction (the claim above) and a measurable rescue threshold.
 
+## SAT settles all 194
+
+analysis/alpha_sat.py encodes alpha existence for CaDiCaL (python-sat). It fixes the class of vertex 0 as the lower one, which complement symmetry allows. One variable per vertex and label, one per edge and value, tied both ways, every value on exactly one edge, and the roots of isomorphic sibling subtrees in increasing label order. Every SAT labeling is checked before it is printed.
+
+Validation against Brinkmann's exact outcomes from t453.out: 40 of 40 alpha trees SAT, 40 of 40 deficit-1 trees UNSAT, 5 of 5 deficit-2 trees UNSAT.
+
+On the 194 unresolved trees (600 s cap, 30 workers, about 7 minutes wall):
+
+| Result | Trees | Mean s | Max s |
+|---|---:|---:|---:|
+| SAT (alpha, labeling checked) | 32 | 2.2 | 9.2 |
+| UNSAT (no alpha) | 162 | 14.8 | 158.0 |
+
+By legs at the top hub, the alpha ones are 3 of 14 at k = 4, 5 of 39 at k = 5, 16 of 62 at k = 6, 8 of 51 at k = 7 and none of 18 at k = 8 or 9. Trees Brinkmann could not decide in 300 s fall in seconds to SAT, because clause learning reuses the forced-extreme reasoning the claim above uses, instead of rediscovering it in each branch.
+
+The UNSAT results are proofs only as far as the encoding is right. No DRAT proof was logged. The 45 known non-alpha cases agreeing is the check so far.
+
+With this the 1,500-tree sample is fully decided: 1,140 non-alpha (76.0%) and 360 alpha (24.0%). Scaled to the 75,991 trees it came from, about 57,750 order-26 trees have no alpha-labeling (about 1 in 4,850) and about 14,400 of the 72,151 still open are alpha-trees the heuristic missed.
+
 ## Not done
 
 - No proof for spiders with a general rest, only the leaves-only claim and the path-tail table.
-- The 194 are still formally unresolved. A SAT or CP-SAT encoding of alpha existence may prove them non-alpha faster than Brinkmann's search; neither solver is installed here.
 - Literature check for the claim and the threshold.
 
 ## Files
 
 - analysis/spider_family.py: exact deficit table for S(k, l, t).
+- analysis/alpha_sat.py: SAT decision of alpha existence (needs python-sat; the venv is ~/graceful25/alpha/spider/.venv).
+- ~/graceful25/alpha/full26/t194.sat: SAT outcome, seconds, labels, tree for the 194.
 - analysis/spider_shape.py: branch shapes at the top hub for an exact-run output.
 - ~/graceful25/alpha/spider/family.csv: the exact table (k, l, t, n, deficit, seconds).
 - ~/graceful25/alpha/spider/tails_alpha_edge.txt: alpha_edge rows for S(k, l, t) up to order 31.

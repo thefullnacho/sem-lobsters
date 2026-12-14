@@ -109,3 +109,7 @@ Next, an exact family study of hubs with k legs of length 2 at small orders, the
 ## 2026-12-14: length-2 spiders (notes/spiders.md)
 
 The order-26 trees exact alpha search can't settle are mostly a hub with many pendant 2-paths. Proved: a hub with k >= 3 pendant 2-paths plus any pendant leaves has no alpha-labeling (forced extreme values). Exact deficits: 1 for k = 3..5, 2 for k = 6..8. A path tail at the hub buys alpha back only at length 3, 5, 9, 15 for k = 2..5 (conjecture k^2 - 3k + 5). So the unresolved 194 are most likely non-alpha at deficit 2, hard to prove by exhaustive search. Next: SAT/CP-SAT encoding to settle them (needs a solver installed), literature check.
+
+## 2026-12-14: SAT decides alpha (analysis/alpha_sat.py)
+
+A CaDiCaL encoding of alpha existence agrees with Brinkmann on 85 of 85 known cases and settles all 194 order-26 trees Brinkmann left open at 300 s: 32 alpha (labelings checked), 162 non-alpha, in about 7 minutes. The 1,500 sample is now fully decided: 76.0% of the leftovers are non-alpha, about 57,750 order-26 trees. Next: run SAT on all 72,151 open trees (hours on 30 cores); log DRAT proofs if UNSAT results are to be cited.
