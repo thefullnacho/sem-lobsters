@@ -105,3 +105,7 @@ Next, find and fix alpha_edge's blind spot using the 50 fast Brinkmann cases, th
 [Leftover study, updated](notes/leftovers26.md): the solver's blind spot was search order. `--style 63` reproduces Brinkmann's order (lowest-degree edges first, middle-out pairs, the same symmetry half) and matches his node counts. As a third stage it labeled 3,840 more order-26 trees, leaving 72,151 open. The 300 s exact rerun on the 453 settled 259 (73 alpha, 181 deficit 1, 5 deficit 2), leaving 194. Across the sample, about 49,500 order-26 trees are not alpha-trees. Proven non-alpha trees are mostly two-hub or many-hub. The undecidable ones are spiders with many length-2 legs on one hub, not the two-hub family.
 
 Next, an exact family study of hubs with k legs of length 2 at small orders, then extend upward as in the two-hub landscape.
+
+## 2026-12-14: length-2 spiders (notes/spiders.md)
+
+The order-26 trees exact alpha search can't settle are mostly a hub with many pendant 2-paths. Proved: a hub with k >= 3 pendant 2-paths plus any pendant leaves has no alpha-labeling (forced extreme values). Exact deficits: 1 for k = 3..5, 2 for k = 6..8. A path tail at the hub buys alpha back only at length 3, 5, 9, 15 for k = 2..5 (conjecture k^2 - 3k + 5). So the unresolved 194 are most likely non-alpha at deficit 2, hard to prove by exhaustive search. Next: SAT/CP-SAT encoding to settle them (needs a solver installed), literature check.
