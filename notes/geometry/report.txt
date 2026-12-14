@@ -1,0 +1,20 @@
+left25 52174 edges 784334 moves 3139806 retention 0.49961 components 348 largest [51709, 83, 6, 5, 4, 3] isolates 321 no exit 2536 max block 51618 cuts giant 79
+left25 next shell 49638
+left25 next shell 2350
+left25 next shell 168
+left25 next shell 16
+left25 next shell 2
+left26 93030 edges 1524132 moves 6136145 retention 0.49677 components 238 largest [92546, 106, 31, 28, 9, 7] isolates 190 no exit 4372 max block 92391 cuts giant 128
+left26 next shell 88658
+left26 next shell 4054
+left26 next shell 288
+left26 next shell 26
+left26 next shell 4
+nonalpha26 58241 edges 909174 moves 3453443 retention 0.52653 components 73 largest [58065, 104, 2, 1, 1, 1] isolates 70 no exit 3099 max block 57939 cuts giant 61
+nonalpha26 next shell 55142
+nonalpha26 next shell 2842
+nonalpha26 next shell 232
+nonalpha26 next shell 21
+nonalpha26 next shell 4
+matched shuffle 982 58449 909174 793509.5326633166 789957 795808 1021.3346907065506
+within strata 1028 53661 932 -0.38741056742585533 -0.3966031280650789

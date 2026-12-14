@@ -125,3 +125,9 @@ SAT on the last 72,151 open trees (2 h 46 min, 30 workers): 13,910 alpha, 58,241
 ## 2026-12-14: literature check (notes/literature.md)
 
 The order-26 non-alpha count 58,241 matches Brinkmann et al. (DMTCS 2012) exactly, in total and in every max-degree class: a reproduction, and an independent check of the SAT run. The comet deficit floor(m/3) is Rosa-Širáň (1995). Per Gallian's survey (29th ed., Nov 2026), odd-graceful is verified only to order 12 and SEM to 17, so this project's odd-graceful 13-26 and SEM 18-26 are the parts beyond published records. Graceful's record is 35 (Fang 2010). No all-trees alpha computation past order 26 found: order 27 would be new.
+
+## 2026-12-14 population geometry by leaf moves
+
+[Maps and checked example](notes/geometry/README.md) cover the initial leftovers at 25 and 26 and the 58,241 SAT negatives at 26. One component contains 58,065 negatives. Four shapes need five leaf moves to reach an α tree, the maximum under these classifications. SAT took longer near the boundary. The diameter-7 dip in counts disappears in population rates. Negative answers still depend on the existing SAT results.
+
+Next, evaluate neighbor fractions available before SAT on a separate order for scheduling. No changes to workers or proof tooling.
