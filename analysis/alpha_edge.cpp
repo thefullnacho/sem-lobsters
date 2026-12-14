@@ -2,7 +2,7 @@
 // odd-graceful and super edge-magic labelings from each alpha-labeling found.
 //
 // g++ -O3 -march=native -std=c++17 -fopenmp alpha_edge.cpp -o alpha_edge
-// ./alpha_edge N CAP ORDER RESTARTS [--text] [--rows] [--cert FILE] < trees
+// ./alpha_edge N CAP ORDER RESTARTS [--text] [--rows] [--style K] [--cert FILE] < trees
 //   N        order of every input tree (at most 31)
 //   CAP      search nodes per attempt
 //   ORDER    0: fixed value order m,1,m-1,2,...   1: fewest placements first
@@ -12,6 +12,11 @@
 //            --text lines "N;u-v,u-v,..." as written by gen_layout
 //   stdout   default: each unresolved tree as an "N;u-v,..." line, ready for the next stage
 //            --rows: CSV key,status,attempts,nodes,lambda,labels for every tree
+//   --style  bit flags, default 0: 1 takes values 1, m, 2, m-1, ... in order 0; 2 tries
+//            label pairs middle-out; 4 scans free edges lowest degree first (as in
+//            Brinkmann's multi_alphadeficit); 8 keeps one of each pair of labelings related
+//            by reversal inside the classes (32: keep the other one); 16 breaks degree ties by
+//            breadth-first order
 //   --cert   append one binary record per resolved tree: uint64 key, then N label bytes
 //            (alpha labels in key preorder)
 // The key of a text tree is its preorder code from vertex 0, which also seeds restarts.
@@ -39,7 +44,8 @@ constexpr Mask BAD = ~0u;
 struct Alpha {
     Mask adj[MAXN]{}, leaf = 0, low = 0;
     U key = 0;
-    int lab[MAXN], inv[MAXN], parent_of[MAXN], lam = 0, order = 0, rot = 0, vrot = 0;
+    int lab[MAXN], inv[MAXN], parent_of[MAXN], volg[MAXN], pos[MAXN], lam = 0, order = 0, rot = 0, vrot = 0;
+    int style = 0;  // 1: value 1 first; 2: middle-out pairs; 4: free edges scanned lowest degree first
     unsigned nodes = 0, cap = 0;
 
     explicit Alpha(U code) : key(code) {
@@ -97,6 +103,26 @@ struct Alpha {
         return true;
     }
     Alpha() = default;
+    void scan_order() {
+        // Degree-ascending scan order. Ties: higher index first, or with style 16 later
+        // in breadth-first order from vertex 0 first (as in Brinkmann's program).
+        int bfs[MAXN], rank_bfs[MAXN], h = 0, t = 1;
+        Mask seen = 1;
+        bfs[0] = 0;
+        while (h < t) {
+            int v = bfs[h++];
+            for (Mask a = adj[v] & ~seen; a; a &= a - 1) { bfs[t++] = __builtin_ctz(a); seen |= a & -a; }
+        }
+        for (int k = 0; k < N; k++) rank_bfs[bfs[k]] = k;
+        for (int v = 0; v < N; v++) volg[v] = v;
+        bool by_bfs = style & 16;
+        std::sort(volg, volg + N, [&](int x, int y) {
+            int dx = __builtin_popcount(adj[x]), dy = __builtin_popcount(adj[y]);
+            if (dx != dy) return dx < dy;
+            return by_bfs ? rank_bfs[x] > rank_bfs[y] : x > y;
+        });
+        for (int k = 0; k < N; k++) pos[volg[k]] = k;
+    }
     void finish() {
         for (int v = 0; v < N; v++) if (__builtin_popcount(adj[v]) == 1) leaf |= 1u << v;
         for (int v = 0; v < N; v++) parent_of[v] = __builtin_ctz(adj[v]);
@@ -170,10 +196,13 @@ struct Alpha {
     bool dfs(Mask used, Mask free) {
         if (++nodes > cap) return false;
         if (used == ((1u << N) - 2)) return true;
+        // Reversing labels inside each class (a -> lam-a, b -> m+lam+1-b) maps alpha-labelings
+        // to alpha-labelings and swaps the vertices holding 0 and lam: keep one of each pair.
+        if ((style & 8) && inv[0] >= 0 && inv[lam] >= 0 && (inv[0] > inv[lam]) != bool(style & 32)) return false;
         int d = -1;
         if (order == 0) {
             for (int k = 0; k < M; k++) {
-                int v = k % 2 ? (k + 1) / 2 : M - k / 2;
+                int v = (k % 2 == 0) == bool(style & 1) ? k / 2 + 1 : M - k / 2;
                 if (!(used >> v & 1)) { d = v; break; }
             }
         } else {
@@ -187,7 +216,15 @@ struct Alpha {
         }
         int lo = std::max(0, lam + 1 - d), hi = std::min(lam, M - d), span = hi - lo + 1;
         for (int k = 0; k < span; k++) {
-            int a = lo + (k + rot) % span, b = a + d;
+            int a;
+            if (style & 2) {
+                // Middle-out: from the middle pair up to the highest lower label, then down.
+                int i = (k + rot) % span, h = span / 2;
+                a = hi - (i <= h ? h - i : i);
+            } else {
+                a = lo + (k + rot) % span;
+            }
+            int b = a + d;
             int u = inv[a], v = inv[b];
             if (u >= 0 && v >= 0) continue;
             if (u >= 0 || v >= 0) {
@@ -203,6 +240,36 @@ struct Alpha {
                 });
                 if (found) return true;
                 if (nodes > cap) return false;
+            } else if (style & 4) {
+                // Scan free vertices lowest degree first; each edge from its earlier endpoint.
+                Mask seen_leaf_parent = 0;
+                for (int k = 0; k < N; k++) {
+                    int s = volg[(k + vrot) % N];
+                    if (!(free >> s & 1)) continue;
+                    if (leaf >> s & 1) {
+                        Mask pbit = 1u << parent_of[s];
+                        if (seen_leaf_parent & pbit) continue;
+                        seen_leaf_parent |= pbit;
+                    }
+                    bool lower = low >> s & 1;
+                    int xs = lower ? a : b, xt = lower ? b : a;
+                    Mask nu = place(s, xs, used);
+                    if (nu == BAD) continue;
+                    lab[s] = xs; inv[xs] = s;
+                    for (Mask c = adj[s] & free & ~(1u << s); c; c &= c - 1) {
+                        int t = __builtin_ctz(c);
+                        // Rank in the rotated scan; the edge belongs to its earlier endpoint.
+                        if ((pos[t] - vrot + N) % N < k) continue;
+                        Mask nv = place(t, xt, nu);
+                        if (nv == BAD) continue;
+                        lab[t] = xt; inv[xt] = t;
+                        if (dfs(nv, free & ~(1u << s) & ~(1u << t))) return true;
+                        lab[t] = -1; inv[xt] = -1;
+                        if (nodes > cap) break;
+                    }
+                    lab[s] = -1; inv[xs] = -1;
+                    if (nodes > cap) return false;
+                }
             } else {
                 bool found = false;
                 each(starts(free), [&](int s) {
@@ -229,6 +296,7 @@ struct Alpha {
     }
     bool attempt(bool lowerIsZero, int rotation, int vertex_rotation) {
         vrot = vertex_rotation;
+        scan_order();
         orient(lowerIsZero);
         std::fill(lab, lab + N, -1);
         std::fill(inv, inv + N, -1);
@@ -280,8 +348,11 @@ bool verify(const Alpha& t) {
 
 struct Row { U key; int status, attempts; unsigned nodes, lam; uint8_t lab[MAXN]; };
 
+int style_flag = 0;
+
 Row solve(Alpha& t, unsigned cap, int order, int restarts) {
     t.order = order;
+    t.style = style_flag;
     t.cap = cap;
     Row r{t.key, 0, 0, 0, 0, {}};
     U state = t.key ^ 0x9e3779b97f4a7c15ULL;
@@ -335,7 +406,7 @@ void edges_text(const Alpha& t, std::string& out) {
 
 int main(int argc, char** argv) {
     if (argc < 5) {
-        fputs("usage: alpha_edge N CAP ORDER RESTARTS [--text] [--rows] [--cert FILE] < trees\n", stderr);
+        fputs("usage: alpha_edge N CAP ORDER RESTARTS [--text] [--rows] [--style K] [--cert FILE] < trees\n", stderr);
         return 2;
     }
     N = std::atoi(argv[1]);
@@ -348,6 +419,7 @@ int main(int argc, char** argv) {
     for (int i = 5; i < argc; i++) {
         if (!std::strcmp(argv[i], "--text")) text = true;
         else if (!std::strcmp(argv[i], "--rows")) rows_out = true;
+        else if (!std::strcmp(argv[i], "--style") && i + 1 < argc) style_flag = std::atoi(argv[++i]);
         else if (!std::strcmp(argv[i], "--cert") && i + 1 < argc) {
             cert = std::fopen(argv[++i], "ab");
             if (!cert) { perror(argv[i]); return 2; }
@@ -376,7 +448,7 @@ int main(int argc, char** argv) {
             n = fread(keys.data(), sizeof(U), B, stdin);
         }
         if (!n) break;
-        #pragma omp parallel for schedule(dynamic, 64)
+        #pragma omp parallel for schedule(dynamic, 1)
         for (size_t j = 0; j < n; j++) {
             trees[j] = Alpha();
             if (text) { if (!trees[j].parse(lines[j].c_str())) { bad = true; continue; } }
