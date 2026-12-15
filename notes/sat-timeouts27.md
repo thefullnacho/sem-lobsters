@@ -12,7 +12,7 @@ Let T have n vertices, m = n − 1 edges, and odd-degree vertex set O. Suppose O
 
 Proof. An α-labeling gives the low class exactly the labels 0..|L| − 1. The differences are 1..m, so they sum to m(m + 1)/2. Mod 2, |f(u) − f(v)| ≡ f(u) + f(v), so that sum is ≡ Σ deg(v) f(v) ≡ Σ over O of f. C is either the low class or the high class, and both label sums have the wrong parity. ∎
 
-This is Rosa's parity argument restricted to the fixed label blocks of an α-labeling, so it is probably known in some form; not yet checked in the literature. Gracious labelings avoid it because their classes do not get contiguous labels.
+This is not new. It is the parity property of Brinkmann et al. 2012, Section 4, Corollary 4.2, already recorded in [first-look.md](first-look.md#parity-property-brinkmann-et-al-sec-4-exact-statement-via-research-session-analysisparitypy) with a checker, [parity.py](../analysis/parity.py). The two implementations agree on all 36,903 order-25 non-α trees. What is new here is only that it accounts for the SAT timeouts. Gracious labelings avoid it because their classes do not get contiguous labels.
 
 Since every edge has one end in C and C has only odd degrees, a ≡ m (mod 2). The two candidate sums differ by a(n − a). For even n that difference is odd, so one candidate always has the right parity and nothing is blocked. For odd n it is even, so a tree is blocked exactly when the low sum has the wrong parity. This explains why order 26 had no SAT timeouts while 25 and 27 do.
 

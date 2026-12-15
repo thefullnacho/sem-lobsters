@@ -176,3 +176,6 @@ Next, evaluate neighbor fractions available before SAT on a separate order for s
 
 ## 2026-12-15 SAT timeouts are mostly a parity obstruction (provisional)
 [notes/sat-timeouts27.md](notes/sat-timeouts27.md): if the odd-degree vertices form exactly one colour class and the fixed α label blocks have the wrong parity, the tree has no α-labeling. This covers all 39 order-25 timeouts, including the 3 open after 4 h, so order 25 is fully decided. It also covers 230 of 273 order-27 timeouts so far, and 632 trees in all of order 27's SAT input. It cannot happen at even orders, which is why order 26 had no timeouts. Checked against all trees at orders 8–21. 43 order-27 timeouts are still unexplained, pending the full run. Next: parity prefilter in the pipeline, literature check.
+
+## 2026-12-15 obstruction coverage at order 25
+[notes/obstructions25.md](notes/obstructions25.md): parity (Brinkmann Cor. 4.2, not new; sat-timeouts27.md corrected) plus diameter-4 non-caterpillar (Stefanec) explain 1,684 of 36,903 non-α trees (4.6%) but 44% of the SAT time on them. The rest are not spider-like: up to 7 legs, their leg counts match the hard α-trees. Diameter 5 separates best (4,290 non-α vs 108 α), so a diameter-5 obstruction is the next target.
