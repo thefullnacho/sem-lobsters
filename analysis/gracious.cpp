@@ -89,6 +89,7 @@ struct Search {
         return false;
     }
 };
+#ifndef GRACIOUS_LIBRARY
 int main(int argc,char**argv){
     if(argc!=4)return 2;
     int n=std::atoi(argv[1]),tries=std::atoi(argv[2]),budget=std::atoi(argv[3]);
@@ -112,3 +113,4 @@ int main(int argc,char**argv){
     fprintf(stderr,"%d of %zu solved\n",solved,keys.size());
     return ferror(stdin)||fflush(stdout);
 }
+#endif
