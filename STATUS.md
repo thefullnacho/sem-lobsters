@@ -187,3 +187,4 @@ All 131,583 diameter-5 shapes on 7–26 vertices are classified from the archive
 
 ## 2026-12-15 order-20 inversion census
 [Results and derivation](notes/inversions/order20/README.md). All 3,374 witnesses checked. Brinkmann decided 3,372 deficits directly, two by published degree-column subtraction. There are 126 reversals, none within the pendant-path family of 69b8ef9. A divisibility identity explains the first reversal at 18. Local files in ~/graceful25/twenty.YIr6Qt. Next test for within-family reversals at 21. Order-27 SAT unchanged.
+- 2026-12-15: faster alpha SAT built ([sat-speedups.md](notes/sat-speedups.md)): proved prefilter, mirror symmetry break, sum-equation automaton. 0 disagreements on all trees of orders 7-15. A first 10-tree timing is about 10x faster and decides two 900 s timeouts in 3 s. The full 480-tree benchmark waits for the order-27 run to finish.
