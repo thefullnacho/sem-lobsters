@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>A forest in motion · Non-α tree geometry</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f8f7f1;
+      color: #183934;
+      font:
+        15px/1.4 system-ui,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+      --m: #506961;
+      --t: #116c61;
+      --o: #ae451b;
+      --b: #ccd7cd;
+    }
+    main {
+      width: min(1060px, 95%);
+      margin: 0 auto;
+      padding: 23px 8px;
+    }
+    header,
+    nav,
+    .line,
+    .legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font:
+        normal 41px/1.15 Georgia,
+        serif;
+      letter-spacing: -1.5px;
+    }
+    h2 {
+      font-size: 17px;
+      font-weight: 650;
+    }
+    small,
+    .over {
+      font: bold 11px/1.5 monospace;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--t);
+    }
+    p,
+    .sub,
+    footer {
+      color: var(--m);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 19px 0 16px;
+      border-block: 1px solid var(--b);
+      padding: 11px 0;
+    }
+    .stat {
+      border-left: 1px solid var(--b);
+      padding-left: 20px;
+    }
+    .stat:first-child {
+      padding-left: 0;
+      border: 0;
+    }
+    .big {
+      font:
+        normal 28px/1.3 Georgia,
+        serif;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .big em {
+      font: 14px system-ui;
+      color: var(--m);
+    }
+    #stamp {
+      font:
+        normal 56px/1 Georgia,
+        serif;
+      color: var(--t);
+    }
+    #stamp span {
+      font: 15px system-ui;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 30px;
+    }
+    section {
+      min-width: 0;
+    }
+    .sub {
+      font-size: 13px;
+      margin: 4px 0 0;
+    }
+    .legend {
+      justify-content: start;
+      flex-wrap: wrap;
+      font-size: 12px;
+      margin-top: 8px;
+      gap: 14px;
+    }
+    .key {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      overflow: visible;
+      margin: 4px 0;
+    }
+    #detail {
+      background: #e6eee5;
+      padding: 10px 14px;
+      font-size: 14px;
+      min-height: 43px;
+      border-left: 3px solid var(--t);
+      margin: 6px 0 18px;
+    }
+    #strip {
+      display: grid;
+      grid-template-columns: 110px repeat(20, 1fr);
+      gap: 3px;
+      align-items: center;
+      margin: 7px 0 12px;
+    }
+    button {
+      cursor: pointer;
+      background: transparent;
+      color: inherit;
+      border: 1px solid var(--b);
+      border-radius: 5px;
+      font: inherit;
+      padding: 6px 11px;
+      touch-action: manipulation;
+    }
+    button:hover,
+    button:focus-visible {
+      background: #d7e6dc;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--o);
+    }
+    #strip button,
+    .tile {
+      border: 0;
+      text-align: center;
+      border-radius: 3px;
+      font: 13px/29px monospace;
+      height: 29px;
+      padding: 0;
+      letter-spacing: -0.5px;
+    }
+    #strip button.active,
+    #play {
+      color: white;
+      background: var(--t);
+    }
+    .tile.active {
+      outline: 2px solid #183934;
+      outline-offset: -2px;
+    }
+    .row {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    nav {
+      justify-content: start;
+    }
+    input {
+      accent-color: var(--t);
+      min-width: 55px;
+      flex: 1;
+    }
+    #play {
+      min-width: 95px;
+    }
+    footer {
+      font-size: 12px;
+      border-top: 1px solid var(--b);
+      padding: 12px 0 20px;
+      margin-top: 14px;
+    }
+    a {
+      color: var(--t);
+    }
+    details {
+      margin: 10px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #explain {
+      margin-top: 6px;
+    }
+    @media (max-width: 760px) {
+      main {
+        padding-top: 15px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .stat:nth-child(3) {
+        padding: 0;
+        border: none;
+      }
+      .stat {
+        padding-left: 10px;
+      }
+      h1 {
+        font-size: 31px;
+      }
+      .big {
+        font-size: 22px;
+      }
+      #stamp {
+        font-size: 40px;
+      }
+      #stamp span {
+        display: block;
+        font-size: 12px;
+      }
+      #strip {
+        grid-template-columns: 67px repeat(20, 1fr);
+        gap: 1px;
+      }
+      #strip button,
+      .tile {
+        font-size: 9px;
+      }
+      .row {
+        font-size: 10px;
+      }
+      .line {
+        flex-wrap: wrap;
+      }
+      .over {
+        letter-spacing: 0.4px;
+        font-size: 10px;
+      }
+      nav {
+        position: sticky;
+        bottom: 0;
+        background: #f8f7f1;
+        padding: 10px 0;
+        z-index: 2;
+      }
+      nav span {
+        display: none;
+      }
+      .grid svg {
+        max-height: 245px;
+      }
+    }
+    #tree svg {
+      max-height: 300px;
+    }
+    .tabs {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .tabs button {
+      padding: 5px 14px;
+      font-size: 13px;
+    }
+    .chosen,
+    #walkBtn {
+      background: var(--t);
+      color: white;
+    }
+    #steps {
+      display: flex;
+      gap: 6px;
+      margin: 15px 0;
+    }
+    #route {
+      margin-bottom: 20px;
+    }
+    #story {
+      min-height: 70px;
+    }
+    .stat small {
+      text-transform: none;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+    .capture nav,
+    .capture footer,
+    .capture .tabs {
+      display: none;
+    }
+    .capture .line span {
+      display: none;
+    }
+    .capture {
+      overflow: hidden;
+    }
+    .capture #strip button.active {
+      color: white;
+    }
+    .capture main {
+      width: 96%;
+    }
+    .capture #walkBtn {
+      display: none;
+    }
+    .capture #steps {
+      margin-top: 10px;
+    }
+    .capture #route {
+      margin: 0 0 34px;
+    }
+    .capture #tree svg {
+      max-height: 330px;
+    }
+    .capture .line:after {
+      content: "Split after k means diameters ≤ k versus larger trees.";
+      color: var(--m);
+      font-size: 13px;
+    }
+    #strip button.active {
+      font-weight: bold;
+    }
+    #page {
+      min-width: 55px;
+    }
+    #stamp {
+      white-space: nowrap;
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <div class="over">Tree geometry &nbsp; / &nbsp; 7–26 vertices</div>
+        <h1>A forest in motion</h1>
+        <p>What changes as trees grow, one vertex at a time?</p>
+      </div>
+      <div id="stamp"></div>
+    </header>
+    <div class="stats" id="stats"></div>
+    <div class="tabs">
+      <button id="mapTab" class="chosen">Population</button><button id="treeTab">Walk one tree</button>
+    </div>
+    <div id="route" hidden>
+      <div class="grid">
+        <div id="tree"></div>
+        <section style="align-self: center">
+          <small style="text-transform: none">Shortest route to α</small>
+          <h2
+            id="walkStatus"
+            style="
+              font:
+                30px Georgia,
+                serif;
+              margin: 4px 0;
+            "
+          ></h2>
+          <p id="story"></p>
+          <div id="steps"></div>
+          <button id="walkBtn"></button>
+        </section>
+      </div>
+    </div>
+    <div id="population">
+      <div class="grid">
+        <section>
+          <h2>Where the trees are</h2>
+          <p class="sub">Share of each population by diameter, in edges</p>
+          <div class="legend">
+            <span><i class="key" style="background: #aabbb5"></i>All shapes</span
+            ><span><i class="key" style="background: #116c61"></i>Non-α shapes</span
+            ><span id="key3"></span>
+          </div>
+          <div id="distribution"></div>
+        </section>
+        <section>
+          <h2 id="rightTitle">Where movement narrows</h2>
+          <p id="rightSub" class="sub"></p>
+          <div class="legend" id="legend"></div>
+          <div id="cuts"></div>
+        </section>
+      </div>
+      <div id="detail" aria-live="polite"></div>
+    </div>
+    <div class="line">
+      <h2>Follow the steps</h2>
+      <span class="sub">Each column is one order. Select a vertex count to jump.</span>
+    </div>
+    <div id="strip"></div>
+    <nav>
+      <button id="play">▶ Play</button><button id="prev" aria-label="Previous order">←</button
+      ><input
+        type="range"
+        min="7"
+        max="26"
+        value="7"
+        aria-label="Number of vertices"
+        id="slider"
+      /><button id="next" aria-label="Next order">→</button><span id="page"></span>
+    </nav>
+    <footer>
+      A dash means no eligible split. A question mark means the cut is unscored. The timeline gives the
+      lower diameter of each split.
+      <details>
+        <summary>How to read the forest</summary>
+        <p id="explain">
+          Each point in the underlying network is one tree shape. A move detaches one leaf and reattaches
+          it somewhere else. Equivalent results count once. Non-α trees have no graceful labeling that
+          separates the two vertex classes by a threshold. A cut at k divides their network into diameters
+          up to k and above k. Conductance divides the number of crossing edges by the smaller side’s sum
+          of degrees within that network. Smaller values indicate narrower crossings. Depth counts the
+          fewest leaf moves to any α tree. The charts show discrete observations. No intermediate tree
+          orders are estimated.
+        </p>
+      </details>
+      Counts checked against
+      <a href="https://dmtcs.episciences.org/articles/569/download">Brinkmann et al. (2012), Appendix A</a
+      >.
+      <a href="https://github.com/thefullnacho/sem-lobsters/tree/main/notes/geometry/history"
+        >Methods and data</a
+      >.
+    </footer>
+  </main>
+  <script>
+    const frames = __FRAMES__,
+      $ = (id) => document.getElementById(id),
+      num = (x) => x.toLocaleString("en-US"),
+      pct = (x) => (100 * x).toFixed(x < 0.001 ? 4 : 2) + "%",
+      ink = "#183934",
+      green = "#116c61",
+      rust = "#ae451b",
+      gray = "#aabbb5";
+    let pos = 0,
+      timer;
+    const title = (x, y, s, c = ink, a = "middle", z = 12) =>
+      '<text x="' +
+      x +
+      '" y="' +
+      y +
+      '" text-anchor="' +
+      a +
+      '" fill="' +
+      c +
+      '" font-size="' +
+      z +
+      '">' +
+      s +
+      "</text>";
+    function rect(x, y, w, h, c, tip = "", r = 2) {
+      return (
+        '<rect x="' +
+        x +
+        '" y="' +
+        y +
+        '" width="' +
+        w +
+        '" height="' +
+        h +
+        '" rx="' +
+        r +
+        '" fill="' +
+        c +
+        '"><title>' +
+        tip +
+        "</title></rect>"
+      );
+    }
+    function svg(w, h, content, desc) {
+      return (
+        '<svg role="img" aria-label="' +
+        desc +
+        '" viewBox="0 0 ' +
+        w +
+        " " +
+        h +
+        '">' +
+        content +
+        "</svg>"
+      );
+    }
+    function plot(f) {
+      let s = "",
+        dx = 21,
+        base = 221,
+        x = (k) => 44 + (k - 2) * dx,
+        h = (v) => v * 205;
+      for (let t of [0, 0.25, 0.5, 0.75, 1])
+        s +=
+          rect(36, base - h(t), 509, 0.8, "#d9e0d7") +
+          title(31, base - h(t) + 4, 100 * t + "%", "#52675f", "end", 11);
+      for (let k = 2; k <= 25; k++) {
+        let a = f.all[k] || 0,
+          b = f.diam?.[k] || 0,
+          range = f.bounds?.[k],
+          p = h(a / f.total),
+          q = h((range ? range[0] : b) / f.negative);
+        if (a) s += rect(x(k) - 8, base - p, 7, p, gray, "Diameter " + k + " · " + num(a) + " total");
+        if (range) {
+          let upper = h(range[1] / f.negative);
+          s += rect(x(k), base - upper, 8, upper - q, "#80b8a8", range.join("–") + " possible");
+        }
+        if (q)
+          s += rect(
+            x(k),
+            base - q,
+            8,
+            q,
+            green,
+            "Diameter " + k + " · " + num(range ? range[0] : b) + (range ? " or more" : "") + " non-α",
+          );
+        if (k % 2 === 0) s += title(x(k), 240, k);
+      }
+      if (f.minimizers?.length) {
+        let k = f.minimizers[0],
+          u = x(k) + 10.5;
+        s +=
+          '<path d="M' +
+          u +
+          ' 8V223" stroke="' +
+          rust +
+          '" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+          title(u + 5, 13, k + " | " + (k + 1), rust, "start", 13);
+      }
+      $("distribution").innerHTML = svg(552, 250, s, "Tree populations by diameter");
+      $("key3").innerHTML = f.bounds
+        ? '<i class="key" style="background:#80b8a8"></i>Possible range'
+        : f.minimizers?.length
+          ? "┊ Minimum cut"
+          : "";
+      const g = f.conductance,
+        els = g
+          ? Object.entries(g).map(([k, v]) => [
+              +k,
+              v
+                .split("/")
+                .map(Number)
+                .reduce((a, b) => a / b),
+            ])
+          : [];
+      $("rightTitle").textContent = g ? "Where movement narrows" : "Largest hub on each tree";
+      $("rightSub").textContent = g
+        ? "Cut conductance · lower means fewer crossings"
+        : "Non-α trees by maximum degree";
+      $("legend").innerHTML = g
+        ? '<span style="color:' + rust + '">● Lowest</span> <span>Split after diameter k</span>'
+        : "Published counts · all non-α shapes";
+      s = "";
+      if (!g) {
+        let max = Math.max(...Object.values(f.degree));
+        for (let [k, v] of Object.entries(f.degree)) {
+          let x = 8 + (k - 3) * 21,
+            b = (175 * v) / max;
+          s +=
+            rect(x, base - b, 16, b, green, k + " neighbors · " + v + " shapes") + title(x + 8, 241, k);
+          if (v === max) s += title(x + 8, base - b - 9, num(v));
+        }
+      } else if (!els.length) s += title(210, 127, "No eligible split yet", ink, "middle", 16);
+      else {
+        let step = 204 / els.length;
+        els.forEach(([k, v], i) => {
+          let y = 8 + step * (i + 0.5),
+            c = f.minimizers.includes(k) ? rust : "#86a39d",
+            height = Math.min(17, step - 4);
+          s +=
+            title(50, y + 4, k + " | " + (k + 1), ink, "end", 13) +
+            rect(62, y - height / 2, 277, height, "#e7ece5") +
+            rect(62, y - height / 2, Math.max(1, 277 * v), height, c, "Cut at " + k) +
+            title(413, y + 4, v.toFixed(f.n === 21 ? 6 : 3), c === rust ? rust : ink, "end", 13);
+        });
+        s += title(62, 239, "0", ink, "start") + title(339, 239, "1", ink, "end");
+      }
+      $("cuts").innerHTML = svg(
+        420,
+        250,
+        s,
+        g ? "Conductance by diameter cut" : "Counts by maximum degree",
+      );
+    }
+    function render(i) {
+      endWalk();
+      step = 0;
+      pos = Math.min(19, Math.max(0, i));
+      let f = frames[pos],
+        k = f.minimizers?.[0],
+        b = f.bounds;
+      $("stamp").innerHTML = f.n + " <span>vertices</span>";
+      $("stats").innerHTML = [
+        ["All tree shapes", num(f.total)],
+        ["Non-α shapes", num(f.negative)],
+        ["Non-α share", pct(f.negative / f.total)],
+        [
+          "Deepest tree",
+          depthOf(f) ? depthOf(f) + " <em>leaf move" + (depthOf(f) > 1 ? "s" : "") + "</em>" : "Unknown",
+        ],
+      ]
+        .map(
+          ([t, v]) => '<div class="stat"><small>' + t + '</small><div class="big">' + v + "</div></div>",
+        )
+        .join("");
+      plot(f);
+      let note = b
+        ? "The total is known. Shaded bars bound the possible counts by diameter. Depth is checked separately. The cut is unscored."
+        : k
+          ? "The narrowest split is <b>" +
+            k +
+            "–" +
+            (k + 1) +
+            "</b>. " +
+            num(f.shells[0]) +
+            " of " +
+            num(f.negative) +
+            " non-α trees are one leaf move from an α tree."
+          : "No diameter split has positive degree on both sides. Every non-α shape is one move from an α tree.";
+      $("detail").innerHTML = note;
+      let strip = "";
+      for (let row of ["Vertices", "Split after", "Max depth"]) {
+        strip += '<div class="row">' + row + "</div>";
+        frames.forEach((a, j) => {
+          let cls = pos === j ? "active" : "",
+            v = row === "Max depth" ? depthOf(a) : a.minimizers?.[0];
+          strip +=
+            row === "Vertices"
+              ? '<button class="' +
+                cls +
+                '" data-id="' +
+                j +
+                '" aria-label="' +
+                a.n +
+                ' vertices">' +
+                a.n +
+                "</button>"
+              : '<div class="tile ' +
+                cls +
+                '" style="background:' +
+                (v
+                  ? "rgba(" +
+                    (row === "Max depth" ? "17,108,97," : "195,91,36,") +
+                    (0.07 + 0.05 * v) +
+                    ")"
+                  : "#e9ece6") +
+                '">' +
+                (v ?? (a.bounds ? "?" : "–")) +
+                "</div>";
+        });
+      }
+      $("strip").innerHTML = strip;
+      $("slider").value = f.n;
+      $("page").textContent = pos + 1 + " / 20";
+      if (walking) walk();
+    }
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+      $("play").textContent = "▶ Play";
+    }
+    function jump(i) {
+      stop();
+      render(i);
+    }
+    $("strip").onclick = (e) => {
+      if (e.target.dataset.id !== undefined) jump(+e.target.dataset.id);
+    };
+    $("slider").oninput = (e) => jump(+e.target.value - 7);
+    $("prev").onclick = () => jump(pos - 1);
+    $("next").onclick = () => jump(pos + 1);
+    $("play").onclick = () => {
+      if (timer) return stop();
+      endWalk();
+      if (walking) walk();
+      if (pos === 19) render(0);
+      $("play").textContent = "Ⅱ Pause";
+      timer = setInterval(() => {
+        render(pos + 1);
+        if (pos === 19) stop();
+      }, 1800);
+    };
+    document.onkeydown = (e) => {
+      if (e.target.id === "slider") return;
+      if (e.key === "ArrowRight") jump(pos + 1);
+      if (e.key === "ArrowLeft") jump(pos - 1);
+    };
+    let step = 0,
+      walking = false,
+      walkTimer,
+      lastTree;
+    const depthOf = (f) => f.shells?.length ?? f.witness?.depth;
+    function walk() {
+      const f = frames[pos],
+        count = f.movesList.length,
+        done = step === count;
+      const parents = [-1],
+        points = [[164, 146]];
+      const k = Math.floor((f.n - 1) / 2),
+        spokes = Math.ceil((f.n - 1) / 2);
+      for (let v = 1; v < f.n; v++) {
+        let i = Math.floor((v - 1) / 2),
+          theta = (2 * Math.PI * i) / spokes;
+        let r = v % 2 ? 76 : 131;
+        points.push([164 + r * Math.cos(theta), 146 + r * Math.sin(theta)]);
+        parents.push(v % 2 ? 0 : v - 1);
+      }
+      const grouped = {};
+      for (let [v, p, u] of f.movesList) {
+        (grouped[u] ??= []).push(v);
+      }
+      for (let i = 0; i < step; i++) {
+        let [v, p, u] = f.movesList[i],
+          group = grouped[u],
+          j = group.indexOf(v);
+        let [x, y] = points[u];
+        if (u === 2) points[v] = [x + 76 + j * 7, y + (j - (group.length - 1) / 2) * 48];
+        else if (u === 1) points[v] = [x + 17, y - 49];
+        else if (u === 4) points[v] = [x + 50, y + 25];
+        else points[v] = [x + 40, y - 30];
+        parents[v] = u;
+      }
+      const current = step ? f.movesList[step - 1][0] : -1;
+      let content = "",
+        low = 0;
+      for (let v = 1; v < f.n; v++) {
+        const a = points[v],
+          b = points[parents[v]];
+        low = Math.max(low, Math.min(f.labels[v], f.labels[parents[v]]));
+        content +=
+          '<line data-edge="' +
+          v +
+          '" x1="' +
+          a[0] +
+          '" y1="' +
+          a[1] +
+          '" x2="' +
+          b[0] +
+          '" y2="' +
+          b[1] +
+          '" stroke="' +
+          (v === current ? rust : "#80978d") +
+          '" stroke-width="' +
+          (v === current ? 3.8 : 2.1) +
+          '"/>';
+      }
+      points.forEach(([x, y], i) => {
+        const color = done
+          ? f.labels[i] <= low
+            ? green
+            : ink
+          : i === current
+            ? rust
+            : i === 0
+              ? green
+              : ink;
+        content +=
+          '<g data-node="' +
+          i +
+          '"><circle cx="' +
+          x +
+          '" cy="' +
+          y +
+          '" r="' +
+          (done ? 12 : i === current ? 9 : 7.3) +
+          '" fill="' +
+          color +
+          '"/>';
+        if (done) content += title(x, y + 4, f.labels[i], "white", "middle", 11);
+        content += "</g>";
+      });
+      $("tree").innerHTML = svg(
+        440,
+        295,
+        content,
+        "A deepest tree at order " + f.n + ", after " + step + " leaf moves",
+      );
+      if (
+        lastTree &&
+        lastTree.n === f.n &&
+        lastTree.step + 1 === step &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const old = lastTree.points[current],
+          to = points[current],
+          dx = old[0] - to[0],
+          dy = old[1] - to[1];
+        const node = document.querySelector('[data-node="' + current + '"]'),
+          edge = document.querySelector('[data-edge="' + current + '"]');
+        node.animate(
+          [
+            { transform: "translate(" + dx + "px," + dy + "px)" },
+            { transform: "translate(" + dx / 2 + "px," + (dy / 2 - 52) + "px)" },
+            { transform: "translate(0,0)" },
+          ],
+          { duration: 460, easing: "ease-in-out" },
+        );
+        edge.animate([{ opacity: 0 }, { opacity: 0, offset: 0.75 }, { opacity: 1 }], 470);
+      }
+      lastTree = { n: f.n, step, points };
+      $("walkStatus").textContent = done
+        ? "α-labeling found"
+        : step
+          ? "Move " + step + " of " + count
+          : "A deepest tree";
+      $("story").textContent = done
+        ? "Every edge crosses the split between " +
+          low +
+          " and " +
+          (low + 1) +
+          ". The edge differences are exactly 1 through " +
+          (f.n - 1) +
+          "."
+        : step
+          ? "The orange edge reattaches a single leaf. " +
+            (count - step) +
+            (count - step === 1 ? " more move is needed." : " more moves are needed.")
+          : "The hub has " +
+            k +
+            " two-edge legs" +
+            (f.n % 2 ? "." : " and one extra leaf.") +
+            " No α tree is closer than " +
+            count +
+            (count === 1 ? " move." : " moves.");
+      $("steps").innerHTML = Array.from(
+        { length: count + 1 },
+        (_, i) =>
+          '<button data-step="' + i + '" class="' + (i === step ? "chosen" : "") + '">' + i + "</button>",
+      ).join("");
+      $("walkBtn").textContent = walkTimer ? "Ⅱ Pause" : done ? "↻ Replay" : "▶ Move leaves";
+    }
+    function endWalk() {
+      clearInterval(walkTimer);
+      walkTimer = null;
+    }
+    $("steps").onclick = (e) => {
+      if (e.target.dataset.step !== undefined) {
+        stop();
+        endWalk();
+        step = +e.target.dataset.step;
+        walk();
+      }
+    };
+    $("walkBtn").onclick = () => {
+      stop();
+      if (walkTimer) {
+        endWalk();
+        walk();
+        return;
+      }
+      if (step === frames[pos].movesList.length) step = 0;
+      walkTimer = setInterval(() => {
+        step++;
+        if (step === frames[pos].movesList.length) endWalk();
+        walk();
+      }, 1180);
+      walk();
+    };
+    function switchView(isTree) {
+      walking = isTree;
+      stop();
+      endWalk();
+      step = 0;
+      $("population").hidden = isTree;
+      $("route").hidden = !isTree;
+      $("treeTab").classList.toggle("chosen", isTree);
+      $("mapTab").classList.toggle("chosen", !isTree);
+      if (isTree) walk();
+    }
+    $("treeTab").onclick = () => switchView(true);
+    $("mapTab").onclick = () => switchView(false);
+
+    const query = new URLSearchParams(location.search);
+    if (query.has("capture")) document.body.classList.add("capture");
+    render(Number(query.get("n") || 7) - 7);
+    if (query.has("walk")) {
+      switchView(true);
+      lastTree = null;
+      step = Math.min(frames[pos].movesList.length, Number(query.get("walk")) || 0);
+      walk();
+    }
+  </script>
+</html>

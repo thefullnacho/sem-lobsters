@@ -148,3 +148,7 @@ Next, evaluate neighbor fractions available before SAT on a separate order for s
 ## 2026-12-14 seven-branch replication
 
 [Order-25 check](notes/geometry/repeat-check.md) found all 17 trees at least four moves from α have seven or more identical nontrivial branches. The same 17 survive excluding every timeout. A separate rooted-component counter reproduced all 25 cases at order 26. Next, compare after order 27 has complete classifications. Both frozen forecasts and live jobs were left alone.
+
+## 2026-12-14 historical tree animation
+
+[Interactive viewer, GIF and reproducible history](notes/geometry/history/README.md) cover orders 7–26. The observed maximum distance to α steps up every four orders, fitting floor((n − 3)/4) throughout the range. Each order has a shortest route with a checked endpoint. Cuts at 22–24 remain unscored. Targeted SAT neighborhoods established matching depth bounds there. Scratch files are in ~/graceful25/history.t4xfXA. Next, compare with the separately frozen order-27 results once available. No order-27 data used or changes to the live pipeline.

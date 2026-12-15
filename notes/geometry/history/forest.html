@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>A forest in motion · Non-α tree geometry</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f8f7f1;
+      color: #183934;
+      font:
+        15px/1.4 system-ui,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+      --m: #506961;
+      --t: #116c61;
+      --o: #ae451b;
+      --b: #ccd7cd;
+    }
+    main {
+      width: min(1060px, 95%);
+      margin: 0 auto;
+      padding: 23px 8px;
+    }
+    header,
+    nav,
+    .line,
+    .legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font:
+        normal 41px/1.15 Georgia,
+        serif;
+      letter-spacing: -1.5px;
+    }
+    h2 {
+      font-size: 17px;
+      font-weight: 650;
+    }
+    small,
+    .over {
+      font: bold 11px/1.5 monospace;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--t);
+    }
+    p,
+    .sub,
+    footer {
+      color: var(--m);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 19px 0 16px;
+      border-block: 1px solid var(--b);
+      padding: 11px 0;
+    }
+    .stat {
+      border-left: 1px solid var(--b);
+      padding-left: 20px;
+    }
+    .stat:first-child {
+      padding-left: 0;
+      border: 0;
+    }
+    .big {
+      font:
+        normal 28px/1.3 Georgia,
+        serif;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .big em {
+      font: 14px system-ui;
+      color: var(--m);
+    }
+    #stamp {
+      font:
+        normal 56px/1 Georgia,
+        serif;
+      color: var(--t);
+    }
+    #stamp span {
+      font: 15px system-ui;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 30px;
+    }
+    section {
+      min-width: 0;
+    }
+    .sub {
+      font-size: 13px;
+      margin: 4px 0 0;
+    }
+    .legend {
+      justify-content: start;
+      flex-wrap: wrap;
+      font-size: 12px;
+      margin-top: 8px;
+      gap: 14px;
+    }
+    .key {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      overflow: visible;
+      margin: 4px 0;
+    }
+    #detail {
+      background: #e6eee5;
+      padding: 10px 14px;
+      font-size: 14px;
+      min-height: 43px;
+      border-left: 3px solid var(--t);
+      margin: 6px 0 18px;
+    }
+    #strip {
+      display: grid;
+      grid-template-columns: 110px repeat(20, 1fr);
+      gap: 3px;
+      align-items: center;
+      margin: 7px 0 12px;
+    }
+    button {
+      cursor: pointer;
+      background: transparent;
+      color: inherit;
+      border: 1px solid var(--b);
+      border-radius: 5px;
+      font: inherit;
+      padding: 6px 11px;
+      touch-action: manipulation;
+    }
+    button:hover,
+    button:focus-visible {
+      background: #d7e6dc;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--o);
+    }
+    #strip button,
+    .tile {
+      border: 0;
+      text-align: center;
+      border-radius: 3px;
+      font: 13px/29px monospace;
+      height: 29px;
+      padding: 0;
+      letter-spacing: -0.5px;
+    }
+    #strip button.active,
+    #play {
+      color: white;
+      background: var(--t);
+    }
+    .tile.active {
+      outline: 2px solid #183934;
+      outline-offset: -2px;
+    }
+    .row {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    nav {
+      justify-content: start;
+    }
+    input {
+      accent-color: var(--t);
+      min-width: 55px;
+      flex: 1;
+    }
+    #play {
+      min-width: 95px;
+    }
+    footer {
+      font-size: 12px;
+      border-top: 1px solid var(--b);
+      padding: 12px 0 20px;
+      margin-top: 14px;
+    }
+    a {
+      color: var(--t);
+    }
+    details {
+      margin: 10px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #explain {
+      margin-top: 6px;
+    }
+    @media (max-width: 760px) {
+      main {
+        padding-top: 15px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .stat:nth-child(3) {
+        padding: 0;
+        border: none;
+      }
+      .stat {
+        padding-left: 10px;
+      }
+      h1 {
+        font-size: 31px;
+      }
+      .big {
+        font-size: 22px;
+      }
+      #stamp {
+        font-size: 40px;
+      }
+      #stamp span {
+        display: block;
+        font-size: 12px;
+      }
+      #strip {
+        grid-template-columns: 67px repeat(20, 1fr);
+        gap: 1px;
+      }
+      #strip button,
+      .tile {
+        font-size: 9px;
+      }
+      .row {
+        font-size: 10px;
+      }
+      .line {
+        flex-wrap: wrap;
+      }
+      .over {
+        letter-spacing: 0.4px;
+        font-size: 10px;
+      }
+      nav {
+        position: sticky;
+        bottom: 0;
+        background: #f8f7f1;
+        padding: 10px 0;
+        z-index: 2;
+      }
+      nav span {
+        display: none;
+      }
+      .grid svg {
+        max-height: 245px;
+      }
+    }
+    #tree svg {
+      max-height: 300px;
+    }
+    .tabs {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .tabs button {
+      padding: 5px 14px;
+      font-size: 13px;
+    }
+    .chosen,
+    #walkBtn {
+      background: var(--t);
+      color: white;
+    }
+    #steps {
+      display: flex;
+      gap: 6px;
+      margin: 15px 0;
+    }
+    #route {
+      margin-bottom: 20px;
+    }
+    #story {
+      min-height: 70px;
+    }
+    .stat small {
+      text-transform: none;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+    .capture nav,
+    .capture footer,
+    .capture .tabs {
+      display: none;
+    }
+    .capture .line span {
+      display: none;
+    }
+    .capture {
+      overflow: hidden;
+    }
+    .capture #strip button.active {
+      color: white;
+    }
+    .capture main {
+      width: 96%;
+    }
+    .capture #walkBtn {
+      display: none;
+    }
+    .capture #steps {
+      margin-top: 10px;
+    }
+    .capture #route {
+      margin: 0 0 34px;
+    }
+    .capture #tree svg {
+      max-height: 330px;
+    }
+    .capture .line:after {
+      content: "Split after k means diameters ≤ k versus larger trees.";
+      color: var(--m);
+      font-size: 13px;
+    }
+    #strip button.active {
+      font-weight: bold;
+    }
+    #page {
+      min-width: 55px;
+    }
+    #stamp {
+      white-space: nowrap;
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <div class="over">Tree geometry &nbsp; / &nbsp; 7–26 vertices</div>
+        <h1>A forest in motion</h1>
+        <p>What changes as trees grow, one vertex at a time?</p>
+      </div>
+      <div id="stamp"></div>
+    </header>
+    <div class="stats" id="stats"></div>
+    <div class="tabs">
+      <button id="mapTab" class="chosen">Population</button><button id="treeTab">Walk one tree</button>
+    </div>
+    <div id="route" hidden>
+      <div class="grid">
+        <div id="tree"></div>
+        <section style="align-self: center">
+          <small style="text-transform: none">Shortest route to α</small>
+          <h2
+            id="walkStatus"
+            style="
+              font:
+                30px Georgia,
+                serif;
+              margin: 4px 0;
+            "
+          ></h2>
+          <p id="story"></p>
+          <div id="steps"></div>
+          <button id="walkBtn"></button>
+        </section>
+      </div>
+    </div>
+    <div id="population">
+      <div class="grid">
+        <section>
+          <h2>Where the trees are</h2>
+          <p class="sub">Share of each population by diameter, in edges</p>
+          <div class="legend">
+            <span><i class="key" style="background: #aabbb5"></i>All shapes</span
+            ><span><i class="key" style="background: #116c61"></i>Non-α shapes</span
+            ><span id="key3"></span>
+          </div>
+          <div id="distribution"></div>
+        </section>
+        <section>
+          <h2 id="rightTitle">Where movement narrows</h2>
+          <p id="rightSub" class="sub"></p>
+          <div class="legend" id="legend"></div>
+          <div id="cuts"></div>
+        </section>
+      </div>
+      <div id="detail" aria-live="polite"></div>
+    </div>
+    <div class="line">
+      <h2>Follow the steps</h2>
+      <span class="sub">Each column is one order. Select a vertex count to jump.</span>
+    </div>
+    <div id="strip"></div>
+    <nav>
+      <button id="play">▶ Play</button><button id="prev" aria-label="Previous order">←</button
+      ><input
+        type="range"
+        min="7"
+        max="26"
+        value="7"
+        aria-label="Number of vertices"
+        id="slider"
+      /><button id="next" aria-label="Next order">→</button><span id="page"></span>
+    </nav>
+    <footer>
+      A dash means no eligible split. A question mark means the cut is unscored. The timeline gives the
+      lower diameter of each split.
+      <details>
+        <summary>How to read the forest</summary>
+        <p id="explain">
+          Each point in the underlying network is one tree shape. A move detaches one leaf and reattaches
+          it somewhere else. Equivalent results count once. Non-α trees have no graceful labeling that
+          separates the two vertex classes by a threshold. A cut at k divides their network into diameters
+          up to k and above k. Conductance divides the number of crossing edges by the smaller side’s sum
+          of degrees within that network. Smaller values indicate narrower crossings. Depth counts the
+          fewest leaf moves to any α tree. The charts show discrete observations. No intermediate tree
+          orders are estimated.
+        </p>
+      </details>
+      Counts checked against
+      <a href="https://dmtcs.episciences.org/articles/569/download">Brinkmann et al. (2012), Appendix A</a
+      >.
+      <a href="https://github.com/thefullnacho/sem-lobsters/tree/main/notes/geometry/history"
+        >Methods and data</a
+      >.
+    </footer>
+  </main>
+  <script>
+    const frames = [{"n": 7, "total": 11, "negative": 1, "all": {"2": 1, "3": 2, "4": 5, "5": 2, "6": 1}, "degree": {"3": 1}, "diam": {"4": 1}, "trees": 1, "internal": 0, "moves": 3, "largest": 1, "conductance": {}, "minimizers": [], "shells": [1], "movesList": [[6, 5, 2]], "labels": [0, 3, 2, 5, 1, 6, 4]}, {"n": 8, "total": 23, "negative": 2, "all": {"2": 1, "3": 3, "4": 8, "5": 7, "6": 3, "7": 1}, "degree": {"3": 1, "4": 1}, "diam": {"4": 2}, "trees": 2, "internal": 2, "moves": 12, "largest": 2, "conductance": {}, "minimizers": [], "shells": [2], "movesList": [[6, 5, 2]], "labels": [1, 6, 0, 3, 2, 4, 7, 5]}, {"n": 9, "total": 47, "negative": 5, "all": {"2": 1, "3": 3, "4": 14, "5": 14, "6": 11, "7": 3, "8": 1}, "degree": {"3": 1, "4": 3, "5": 1}, "diam": {"4": 5}, "trees": 5, "internal": 12, "moves": 37, "largest": 5, "conductance": {}, "minimizers": [], "shells": [5], "movesList": [[8, 7, 2]], "labels": [2, 8, 0, 4, 3, 6, 1, 5, 7]}, {"n": 10, "total": 106, "negative": 11, "all": {"2": 1, "3": 4, "4": 21, "5": 32, "6": 29, "7": 14, "8": 4, "9": 1}, "degree": {"3": 2, "4": 5, "5": 3, "6": 1}, "diam": {"4": 9, "5": 2}, "trees": 11, "internal": 42, "moves": 101, "largest": 11, "conductance": {"4": "1"}, "minimizers": [4], "shells": [11], "movesList": [[8, 7, 2]], "labels": [2, 9, 0, 4, 3, 7, 1, 5, 8, 6]}, {"n": 11, "total": 235, "negative": 22, "all": {"2": 1, "3": 4, "4": 32, "5": 58, "6": 74, "7": 42, "8": 19, "9": 4, "10": 1}, "degree": {"4": 11, "5": 7, "6": 3, "7": 1}, "diam": {"4": 16, "5": 5, "6": 1}, "trees": 22, "internal": 118, "moves": 256, "largest": 22, "conductance": {"4": "7/15", "5": "1"}, "minimizers": [4], "shells": [21, 1], "movesList": [[10, 9, 2], [8, 7, 2]], "labels": [2, 10, 0, 4, 3, 6, 1, 5, 7, 8, 9]}, {"n": 12, "total": 551, "negative": 44, "all": {"2": 1, "3": 5, "4": 45, "5": 110, "6": 167, "7": 128, "8": 66, "9": 23, "10": 5, "11": 1}, "degree": {"3": 1, "4": 15, "5": 17, "6": 7, "7": 3, "8": 1}, "diam": {"4": 25, "5": 14, "6": 5}, "trees": 44, "internal": 288, "moves": 633, "largest": 42, "conductance": {"4": "31/115", "5": "6/13"}, "minimizers": [4], "shells": [43, 1], "movesList": [[10, 9, 2], [8, 7, 2]], "labels": [2, 11, 0, 4, 3, 7, 1, 5, 8, 6, 10, 9]}, {"n": 13, "total": 1301, "negative": 82, "all": {"2": 1, "3": 5, "4": 65, "5": 187, "6": 367, "7": 334, "8": 219, "9": 88, "10": 29, "11": 5, "12": 1}, "degree": {"4": 22, "5": 30, "6": 19, "7": 7, "8": 3, "9": 1}, "diam": {"4": 40, "5": 26, "6": 15, "8": 1}, "trees": 82, "internal": 652, "moves": 1370, "largest": 78, "conductance": {"4": "15/79", "5": "39/113"}, "minimizers": [4], "shells": [80, 2], "movesList": [[12, 11, 2], [10, 9, 4]], "labels": [2, 5, 4, 12, 0, 7, 3, 10, 1, 8, 11, 9, 6]}, {"n": 14, "total": 3159, "negative": 147, "all": {"2": 1, "3": 6, "4": 88, "5": 322, "6": 755, "7": 850, "8": 645, "9": 328, "10": 123, "11": 34, "12": 6, "13": 1}, "degree": {"4": 24, "5": 58, "6": 35, "7": 19, "8": 7, "9": 3, "10": 1}, "diam": {"4": 58, "5": 50, "6": 35, "7": 3, "8": 1}, "trees": 147, "internal": 1420, "moves": 2837, "largest": 142, "conductance": {"4": "14/67", "5": "47/187", "6": "11/13", "7": "1"}, "minimizers": [4], "shells": [143, 4], "movesList": [[12, 11, 2], [10, 9, 4]], "labels": [2, 5, 4, 13, 0, 7, 3, 11, 1, 8, 12, 9, 6, 10]}, {"n": 15, "total": 7741, "negative": 254, "all": {"2": 1, "3": 6, "4": 121, "5": 519, "6": 1515, "7": 2010, "8": 1813, "9": 1065, "10": 487, "11": 156, "12": 41, "13": 6, "14": 1}, "degree": {"3": 1, "4": 27, "5": 85, "6": 74, "7": 37, "8": 19, "9": 7, "10": 3, "11": 1}, "diam": {"4": 85, "5": 85, "6": 71, "7": 8, "8": 5}, "trees": 254, "internal": 2828, "moves": 5561, "largest": 247, "conductance": {"4": "97/437", "5": "39/181", "6": "2/3", "7": "3/4"}, "minimizers": [5], "shells": [245, 8, 1], "movesList": [[14, 13, 2], [12, 11, 2], [10, 9, 2]], "labels": [1, 5, 4, 8, 3, 11, 2, 14, 0, 9, 6, 12, 7, 13, 10]}, {"n": 16, "total": 19320, "negative": 432, "all": {"2": 1, "3": 7, "4": 161, "5": 839, "6": 2931, "7": 4625, "8": 4802, "9": 3303, "10": 1717, "11": 675, "12": 204, "13": 47, "14": 7, "15": 1}, "degree": {"4": 25, "5": 134, "6": 125, "7": 81, "8": 37, "9": 19, "10": 7, "11": 3, "12": 1}, "diam": {"4": 119, "5": 141, "6": 140, "7": 18, "8": 12, "9": 2}, "trees": 432, "internal": 5400, "moves": 10570, "largest": 422, "conductance": {"4": "160/679", "5": "373/2097", "6": "7/15", "7": "17/73", "8": "5/6"}, "minimizers": [5], "shells": [416, 15, 1], "movesList": [[14, 13, 2], [12, 11, 2], [10, 9, 2]], "labels": [3, 15, 0, 5, 4, 9, 2, 12, 1, 6, 10, 7, 13, 8, 14, 11]}, {"n": 17, "total": 48629, "negative": 744, "all": {"2": 1, "3": 7, "4": 215, "5": 1302, "6": 5551, "7": 10201, "8": 12265, "9": 9583, "10": 5706, "11": 2557, "12": 928, "13": 250, "14": 55, "15": 7, "16": 1}, "degree": {"4": 28, "5": 188, "6": 234, "7": 144, "8": 83, "9": 37, "10": 19, "11": 7, "12": 3, "13": 1}, "diam": {"4": 166, "5": 222, "6": 268, "7": 45, "8": 39, "9": 2, "10": 2}, "trees": 744, "internal": 10486, "moves": 20408, "largest": 724, "conductance": {"4": "507/2059", "5": "44/309", "6": "349/1017", "7": "19/74", "8": "13/19", "9": "1"}, "minimizers": [5], "shells": [713, 29, 2], "movesList": [[16, 15, 2], [14, 13, 2], [12, 11, 1]], "labels": [5, 16, 0, 7, 6, 11, 2, 12, 4, 15, 3, 8, 1, 9, 13, 10, 14]}, {"n": 18, "total": 123867, "negative": 1251, "all": {"2": 1, "3": 8, "4": 280, "5": 2015, "6": 10263, "7": 21990, "8": 30198, "9": 26793, "10": 17843, "11": 9124, "12": 3745, "13": 1223, "14": 313, "15": 62, "16": 8, "17": 1}, "degree": {"4": 19, "5": 261, "6": 390, "7": 282, "8": 148, "9": 84, "10": 37, "11": 19, "12": 7, "13": 3, "14": 1}, "diam": {"4": 224, "5": 353, "6": 473, "7": 108, "8": 82, "9": 6, "10": 5}, "trees": 1251, "internal": 19874, "moves": 38322, "largest": 1234, "conductance": {"4": "157/607", "5": "613/4517", "6": "265/979", "7": "231/1003", "8": "25/39", "9": "5/13"}, "minimizers": [5], "shells": [1195, 52, 4], "movesList": [[16, 15, 2], [14, 13, 2], [12, 11, 1]], "labels": [1, 7, 6, 8, 4, 10, 2, 13, 3, 17, 0, 12, 5, 14, 9, 15, 11, 16]}, {"n": 19, "total": 317955, "negative": 2080, "all": {"2": 1, "3": 8, "4": 367, "5": 3032, "6": 18677, "7": 46108, "8": 72396, "9": 71986, "10": 53522, "11": 30462, "12": 14109, "13": 5233, "14": 1600, "15": 374, "16": 71, "17": 8, "18": 1}, "degree": {"4": 23, "5": 339, "6": 627, "7": 492, "8": 297, "9": 151, "10": 84, "11": 37, "12": 19, "13": 7, "14": 3, "15": 1}, "diam": {"4": 303, "5": 520, "6": 824, "7": 216, "8": 183, "9": 23, "10": 9, "12": 2}, "trees": 2080, "internal": 36346, "moves": 70346, "largest": 2031, "conductance": {"4": "1187/4401", "5": "1030/7059", "6": "815/3574", "7": "179/905", "8": "23/55", "9": "13/21"}, "minimizers": [5], "shells": [1980, 94, 5, 1], "movesList": [[18, 17, 2], [16, 15, 2], [14, 13, 2], [12, 11, 2]], "labels": [1, 6, 5, 10, 4, 11, 3, 13, 2, 18, 0, 14, 7, 15, 8, 16, 9, 17, 12]}, {"n": 20, "total": 823065, "negative": 3374, "all": {"2": 1, "3": 9, "4": 471, "5": 4542, "6": 33409, "7": 94912, "8": 169231, "9": 188092, "10": 154520, "11": 97387, "12": 49833, "13": 20863, "14": 7218, "15": 2034, "16": 454, "17": 79, "18": 9, "19": 1}, "degree": {"4": 6, "5": 394, "6": 948, "7": 878, "8": 540, "9": 306, "10": 151, "11": 84, "12": 37, "13": 19, "14": 7, "15": 3, "16": 1}, "diam": {"4": 399, "5": 778, "6": 1365, "7": 406, "8": 349, "9": 46, "10": 25, "11": 4, "12": 2}, "trees": 3374, "internal": 65470, "moves": 124673, "largest": 3339, "conductance": {"4": "585/2083", "5": "3369/21827", "6": "3145/16053", "7": "1191/6445", "8": "173/500", "9": "44/153", "10": "17/22", "11": "1"}, "minimizers": [5], "shells": [3210, 156, 7, 1], "movesList": [[18, 17, 2], [16, 15, 2], [14, 13, 2], [12, 11, 2]], "labels": [4, 19, 0, 6, 5, 12, 3, 14, 2, 15, 1, 7, 13, 8, 16, 9, 17, 10, 18, 11]}, {"n": 21, "total": 2144505, "negative": 5582, "all": {"2": 1, "3": 9, "4": 607, "5": 6668, "6": 59024, "7": 191562, "8": 387707, "9": 478440, "10": 433025, "11": 298926, "12": 167951, "13": 77604, "14": 30133, "15": 9648, "16": 2569, "17": 532, "18": 89, "19": 9, "20": 1}, "degree": {"4": 15, "5": 432, "6": 1455, "7": 1512, "8": 998, "9": 561, "10": 307, "11": 151, "12": 84, "13": 37, "14": 19, "15": 7, "16": 3, "17": 1}, "diam": {"4": 526, "5": 1124, "6": 2244, "7": 760, "8": 747, "9": 91, "10": 76, "11": 8, "12": 5, "14": 1}, "trees": 5582, "internal": 117700, "moves": 225065, "largest": 5483, "conductance": {"4": "91/313", "5": "5373/33025", "6": "171/1051", "7": "1323/7870", "8": "139/458", "9": "205/971", "10": "65/101", "11": "9/13"}, "minimizers": [5], "shells": [5299, 266, 15, 2], "movesList": [[20, 19, 2], [18, 17, 2], [16, 15, 2], [14, 13, 1]], "labels": [1, 8, 7, 9, 4, 12, 3, 14, 2, 15, 5, 20, 0, 16, 6, 17, 10, 18, 11, 19, 13]}, {"n": 22, "total": 5623756, "negative": 8971, "all": {"2": 1, "3": 10, "4": 771, "5": 9738, "6": 102984, "7": 380933, "8": 871989, "9": 1191486, "10": 1181834, "11": 889442, "12": 543331, "13": 274882, "14": 117418, "15": 42258, "16": 12761, "17": 3178, "18": 631, "19": 98, "20": 10, "21": 1}, "degree": {"4": 2, "5": 463, "6": 1999, "7": 2498, "8": 1788, "9": 1043, "10": 568, "11": 308, "12": 151, "13": 84, "14": 37, "15": 19, "16": 7, "17": 3, "18": 1}, "witness": {"depth": 4, "seed": 14953358137752, "ball": 96}, "bounds": {"4": [601, 681], "5": [1263, 1620], "6": [2754, 3762], "7": [898, 1614], "8": [766, 1785], "9": [89, 315], "10": [76, 248], "11": [8, 21], "12": [5, 26], "13": [0, 3], "14": [0, 1]}, "candidates": 11284, "movesList": [[20, 19, 2], [18, 17, 2], [16, 15, 2], [14, 13, 1]], "labels": [6, 21, 0, 8, 7, 14, 2, 15, 5, 17, 4, 20, 3, 9, 1, 10, 16, 11, 18, 12, 19, 13]}, {"n": 23, "total": 14828074, "negative": 14461, "all": {"2": 1, "3": 10, "4": 980, "5": 14006, "6": 177915, "7": 746338, "8": 1930868, "9": 2909728, "10": 3155277, "11": 2573826, "12": 1700890, "13": 932341, "14": 434376, "15": 172044, "16": 58216, "17": 16501, "18": 3909, "19": 728, "20": 109, "21": 10, "22": 1}, "degree": {"3": 2, "4": 15, "5": 490, "6": 2702, "7": 3868, "8": 3236, "9": 1905, "10": 1062, "11": 571, "12": 308, "13": 151, "14": 84, "15": 37, "16": 19, "17": 7, "18": 3, "19": 1}, "witness": {"depth": 5, "seed": 63331869759896, "ball": 299}, "bounds": {"4": [297, 880], "5": [583, 2301], "6": [1794, 6633], "7": [286, 3707], "8": [71, 4676], "9": [0, 1031], "10": [1, 799], "11": [0, 104], "12": [1, 99], "13": [0, 4], "14": [0, 4]}, "candidates": 20238, "movesList": [[22, 21, 2], [20, 19, 2], [18, 17, 2], [16, 15, 2], [14, 13, 4]], "labels": [2, 7, 6, 22, 0, 11, 5, 12, 4, 14, 3, 20, 1, 15, 21, 16, 8, 17, 9, 18, 10, 19, 13]}, {"n": 24, "total": 39299897, "negative": 22940, "all": {"2": 1, "3": 11, "4": 1232, "5": 20036, "6": 304458, "7": 1444676, "8": 4215615, "9": 6989973, "10": 8261445, "11": 7278840, "12": 5175261, "13": 3055372, "14": 1537197, "15": 663606, "16": 246791, "17": 78520, "18": 21151, "19": 4733, "20": 848, "21": 119, "22": 11, "23": 1}, "degree": {"4": 2, "5": 497, "6": 3372, "7": 5853, "8": 5502, "9": 3506, "10": 1950, "11": 1074, "12": 573, "13": 309, "14": 151, "15": 84, "16": 37, "17": 19, "18": 7, "19": 3, "20": 1}, "witness": {"depth": 5, "seed": 239253730204056, "ball": 322}, "bounds": {"4": [295, 1122], "5": [586, 3248], "6": [1787, 10672], "7": [276, 6988], "8": [59, 9400], "9": [1, 2425], "10": [0, 1957], "11": [0, 350], "12": [0, 238], "13": [0, 16], "14": [0, 19], "15": [0, 3]}, "candidates": 36556, "movesList": [[22, 21, 2], [20, 19, 2], [18, 17, 2], [16, 15, 2], [14, 13, 4]], "labels": [4, 23, 0, 7, 6, 9, 5, 16, 3, 18, 2, 19, 1, 10, 8, 11, 17, 12, 20, 13, 21, 14, 22, 15]}, {"n": 25, "total": 104636890, "negative": 36903, "all": {"2": 1, "3": 11, "4": 1551, "5": 28324, "6": 516939, "7": 2763931, "8": 9091410, "9": 16542045, "10": 21270021, "11": 20169388, "12": 15373594, "13": 9717461, "14": 5246668, "15": 2443077, "16": 988611, "17": 345972, "18": 104424, "19": 26651, "20": 5702, "21": 966, "22": 131, "23": 11, "24": 1}, "degree": {"4": 26, "5": 541, "6": 4310, "7": 8796, "8": 9124, "9": 6244, "10": 3634, "11": 1965, "12": 1077, "13": 575, "14": 309, "15": 151, "16": 84, "17": 37, "18": 19, "19": 7, "20": 3, "21": 1}, "diam": {"4": 1430, "5": 4290, "6": 12896, "7": 6455, "8": 8101, "9": 1636, "10": 1605, "11": 224, "12": 212, "13": 35, "14": 14, "15": 2, "16": 3}, "trees": 36903, "internal": 1066978, "moves": 2037369, "largest": 36509, "conductance": {"4": "9837/30041", "5": "13823/73290", "6": "2019/21476", "7": "16271/159584", "8": "16221/96529", "9": "3468/22175", "10": "1219/4467", "11": "617/3723", "12": "317/765", "13": "71/121", "14": "7/13", "15": "1"}, "minimizers": [6], "shells": [34939, 1801, 146, 15, 2], "movesList": [[24, 23, 2], [22, 21, 2], [20, 19, 2], [18, 17, 2], [16, 15, 1]], "labels": [1, 9, 8, 10, 5, 13, 6, 15, 4, 16, 3, 19, 2, 24, 0, 17, 7, 20, 11, 21, 12, 22, 14, 23, 18]}, {"n": 26, "total": 279793450, "negative": 58241, "all": {"2": 1, "3": 12, "4": 1933, "5": 39830, "6": 871180, "7": 5235309, "8": 19389327, "9": 38639186, "10": 53947639, "11": 54917358, "12": 44722725, "13": 30139555, "14": 17360764, "15": 8660722, "16": 3775110, "17": 1437688, "18": 477073, "19": 136656, "20": 33333, "21": 6785, "22": 1109, "23": 142, "24": 12, "25": 1}, "degree": {"5": 514, "6": 5100, "7": 12485, "8": 14701, "9": 11037, "10": 6519, "11": 3648, "12": 1968, "13": 1083, "14": 575, "15": 309, "16": 151, "17": 84, "18": 37, "19": 19, "20": 7, "21": 3, "22": 1}, "diam": {"4": 1801, "5": 5841, "6": 19136, "7": 10467, "8": 13708, "9": 3061, "10": 3107, "11": 508, "12": 502, "13": 55, "14": 43, "15": 8, "16": 4}, "trees": 58241, "internal": 1818348, "moves": 3453443, "largest": 58065, "conductance": {"4": "6699/19960", "5": "40031/206437", "6": "39094/394939", "7": "28274/313479", "8": "7762/51977", "9": "1739/12838", "10": "2775/12184", "11": "1739/10099", "12": "291/845", "13": "127/607", "14": "71/103", "15": "7/9"}, "minimizers": [7], "shells": [55142, 2842, 232, 21, 4], "movesList": [[24, 23, 2], [22, 21, 2], [20, 19, 2], [18, 17, 2], [16, 15, 1]], "labels": [7, 25, 0, 9, 8, 15, 6, 18, 5, 19, 4, 21, 2, 24, 3, 10, 1, 11, 16, 12, 20, 13, 22, 14, 23, 17]}],
+      $ = (id) => document.getElementById(id),
+      num = (x) => x.toLocaleString("en-US"),
+      pct = (x) => (100 * x).toFixed(x < 0.001 ? 4 : 2) + "%",
+      ink = "#183934",
+      green = "#116c61",
+      rust = "#ae451b",
+      gray = "#aabbb5";
+    let pos = 0,
+      timer;
+    const title = (x, y, s, c = ink, a = "middle", z = 12) =>
+      '<text x="' +
+      x +
+      '" y="' +
+      y +
+      '" text-anchor="' +
+      a +
+      '" fill="' +
+      c +
+      '" font-size="' +
+      z +
+      '">' +
+      s +
+      "</text>";
+    function rect(x, y, w, h, c, tip = "", r = 2) {
+      return (
+        '<rect x="' +
+        x +
+        '" y="' +
+        y +
+        '" width="' +
+        w +
+        '" height="' +
+        h +
+        '" rx="' +
+        r +
+        '" fill="' +
+        c +
+        '"><title>' +
+        tip +
+        "</title></rect>"
+      );
+    }
+    function svg(w, h, content, desc) {
+      return (
+        '<svg role="img" aria-label="' +
+        desc +
+        '" viewBox="0 0 ' +
+        w +
+        " " +
+        h +
+        '">' +
+        content +
+        "</svg>"
+      );
+    }
+    function plot(f) {
+      let s = "",
+        dx = 21,
+        base = 221,
+        x = (k) => 44 + (k - 2) * dx,
+        h = (v) => v * 205;
+      for (let t of [0, 0.25, 0.5, 0.75, 1])
+        s +=
+          rect(36, base - h(t), 509, 0.8, "#d9e0d7") +
+          title(31, base - h(t) + 4, 100 * t + "%", "#52675f", "end", 11);
+      for (let k = 2; k <= 25; k++) {
+        let a = f.all[k] || 0,
+          b = f.diam?.[k] || 0,
+          range = f.bounds?.[k],
+          p = h(a / f.total),
+          q = h((range ? range[0] : b) / f.negative);
+        if (a) s += rect(x(k) - 8, base - p, 7, p, gray, "Diameter " + k + " · " + num(a) + " total");
+        if (range) {
+          let upper = h(range[1] / f.negative);
+          s += rect(x(k), base - upper, 8, upper - q, "#80b8a8", range.join("–") + " possible");
+        }
+        if (q)
+          s += rect(
+            x(k),
+            base - q,
+            8,
+            q,
+            green,
+            "Diameter " + k + " · " + num(range ? range[0] : b) + (range ? " or more" : "") + " non-α",
+          );
+        if (k % 2 === 0) s += title(x(k), 240, k);
+      }
+      if (f.minimizers?.length) {
+        let k = f.minimizers[0],
+          u = x(k) + 10.5;
+        s +=
+          '<path d="M' +
+          u +
+          ' 8V223" stroke="' +
+          rust +
+          '" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+          title(u + 5, 13, k + " | " + (k + 1), rust, "start", 13);
+      }
+      $("distribution").innerHTML = svg(552, 250, s, "Tree populations by diameter");
+      $("key3").innerHTML = f.bounds
+        ? '<i class="key" style="background:#80b8a8"></i>Possible range'
+        : f.minimizers?.length
+          ? "┊ Minimum cut"
+          : "";
+      const g = f.conductance,
+        els = g
+          ? Object.entries(g).map(([k, v]) => [
+              +k,
+              v
+                .split("/")
+                .map(Number)
+                .reduce((a, b) => a / b),
+            ])
+          : [];
+      $("rightTitle").textContent = g ? "Where movement narrows" : "Largest hub on each tree";
+      $("rightSub").textContent = g
+        ? "Cut conductance · lower means fewer crossings"
+        : "Non-α trees by maximum degree";
+      $("legend").innerHTML = g
+        ? '<span style="color:' + rust + '">● Lowest</span> <span>Split after diameter k</span>'
+        : "Published counts · all non-α shapes";
+      s = "";
+      if (!g) {
+        let max = Math.max(...Object.values(f.degree));
+        for (let [k, v] of Object.entries(f.degree)) {
+          let x = 8 + (k - 3) * 21,
+            b = (175 * v) / max;
+          s +=
+            rect(x, base - b, 16, b, green, k + " neighbors · " + v + " shapes") + title(x + 8, 241, k);
+          if (v === max) s += title(x + 8, base - b - 9, num(v));
+        }
+      } else if (!els.length) s += title(210, 127, "No eligible split yet", ink, "middle", 16);
+      else {
+        let step = 204 / els.length;
+        els.forEach(([k, v], i) => {
+          let y = 8 + step * (i + 0.5),
+            c = f.minimizers.includes(k) ? rust : "#86a39d",
+            height = Math.min(17, step - 4);
+          s +=
+            title(50, y + 4, k + " | " + (k + 1), ink, "end", 13) +
+            rect(62, y - height / 2, 277, height, "#e7ece5") +
+            rect(62, y - height / 2, Math.max(1, 277 * v), height, c, "Cut at " + k) +
+            title(413, y + 4, v.toFixed(f.n === 21 ? 6 : 3), c === rust ? rust : ink, "end", 13);
+        });
+        s += title(62, 239, "0", ink, "start") + title(339, 239, "1", ink, "end");
+      }
+      $("cuts").innerHTML = svg(
+        420,
+        250,
+        s,
+        g ? "Conductance by diameter cut" : "Counts by maximum degree",
+      );
+    }
+    function render(i) {
+      endWalk();
+      step = 0;
+      pos = Math.min(19, Math.max(0, i));
+      let f = frames[pos],
+        k = f.minimizers?.[0],
+        b = f.bounds;
+      $("stamp").innerHTML = f.n + " <span>vertices</span>";
+      $("stats").innerHTML = [
+        ["All tree shapes", num(f.total)],
+        ["Non-α shapes", num(f.negative)],
+        ["Non-α share", pct(f.negative / f.total)],
+        [
+          "Deepest tree",
+          depthOf(f) ? depthOf(f) + " <em>leaf move" + (depthOf(f) > 1 ? "s" : "") + "</em>" : "Unknown",
+        ],
+      ]
+        .map(
+          ([t, v]) => '<div class="stat"><small>' + t + '</small><div class="big">' + v + "</div></div>",
+        )
+        .join("");
+      plot(f);
+      let note = b
+        ? "The total is known. Shaded bars bound the possible counts by diameter. Depth is checked separately. The cut is unscored."
+        : k
+          ? "The narrowest split is <b>" +
+            k +
+            "–" +
+            (k + 1) +
+            "</b>. " +
+            num(f.shells[0]) +
+            " of " +
+            num(f.negative) +
+            " non-α trees are one leaf move from an α tree."
+          : "No diameter split has positive degree on both sides. Every non-α shape is one move from an α tree.";
+      $("detail").innerHTML = note;
+      let strip = "";
+      for (let row of ["Vertices", "Split after", "Max depth"]) {
+        strip += '<div class="row">' + row + "</div>";
+        frames.forEach((a, j) => {
+          let cls = pos === j ? "active" : "",
+            v = row === "Max depth" ? depthOf(a) : a.minimizers?.[0];
+          strip +=
+            row === "Vertices"
+              ? '<button class="' +
+                cls +
+                '" data-id="' +
+                j +
+                '" aria-label="' +
+                a.n +
+                ' vertices">' +
+                a.n +
+                "</button>"
+              : '<div class="tile ' +
+                cls +
+                '" style="background:' +
+                (v
+                  ? "rgba(" +
+                    (row === "Max depth" ? "17,108,97," : "195,91,36,") +
+                    (0.07 + 0.05 * v) +
+                    ")"
+                  : "#e9ece6") +
+                '">' +
+                (v ?? (a.bounds ? "?" : "–")) +
+                "</div>";
+        });
+      }
+      $("strip").innerHTML = strip;
+      $("slider").value = f.n;
+      $("page").textContent = pos + 1 + " / 20";
+      if (walking) walk();
+    }
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+      $("play").textContent = "▶ Play";
+    }
+    function jump(i) {
+      stop();
+      render(i);
+    }
+    $("strip").onclick = (e) => {
+      if (e.target.dataset.id !== undefined) jump(+e.target.dataset.id);
+    };
+    $("slider").oninput = (e) => jump(+e.target.value - 7);
+    $("prev").onclick = () => jump(pos - 1);
+    $("next").onclick = () => jump(pos + 1);
+    $("play").onclick = () => {
+      if (timer) return stop();
+      endWalk();
+      if (walking) walk();
+      if (pos === 19) render(0);
+      $("play").textContent = "Ⅱ Pause";
+      timer = setInterval(() => {
+        render(pos + 1);
+        if (pos === 19) stop();
+      }, 1800);
+    };
+    document.onkeydown = (e) => {
+      if (e.target.id === "slider") return;
+      if (e.key === "ArrowRight") jump(pos + 1);
+      if (e.key === "ArrowLeft") jump(pos - 1);
+    };
+    let step = 0,
+      walking = false,
+      walkTimer,
+      lastTree;
+    const depthOf = (f) => f.shells?.length ?? f.witness?.depth;
+    function walk() {
+      const f = frames[pos],
+        count = f.movesList.length,
+        done = step === count;
+      const parents = [-1],
+        points = [[164, 146]];
+      const k = Math.floor((f.n - 1) / 2),
+        spokes = Math.ceil((f.n - 1) / 2);
+      for (let v = 1; v < f.n; v++) {
+        let i = Math.floor((v - 1) / 2),
+          theta = (2 * Math.PI * i) / spokes;
+        let r = v % 2 ? 76 : 131;
+        points.push([164 + r * Math.cos(theta), 146 + r * Math.sin(theta)]);
+        parents.push(v % 2 ? 0 : v - 1);
+      }
+      const grouped = {};
+      for (let [v, p, u] of f.movesList) {
+        (grouped[u] ??= []).push(v);
+      }
+      for (let i = 0; i < step; i++) {
+        let [v, p, u] = f.movesList[i],
+          group = grouped[u],
+          j = group.indexOf(v);
+        let [x, y] = points[u];
+        if (u === 2) points[v] = [x + 76 + j * 7, y + (j - (group.length - 1) / 2) * 48];
+        else if (u === 1) points[v] = [x + 17, y - 49];
+        else if (u === 4) points[v] = [x + 50, y + 25];
+        else points[v] = [x + 40, y - 30];
+        parents[v] = u;
+      }
+      const current = step ? f.movesList[step - 1][0] : -1;
+      let content = "",
+        low = 0;
+      for (let v = 1; v < f.n; v++) {
+        const a = points[v],
+          b = points[parents[v]];
+        low = Math.max(low, Math.min(f.labels[v], f.labels[parents[v]]));
+        content +=
+          '<line data-edge="' +
+          v +
+          '" x1="' +
+          a[0] +
+          '" y1="' +
+          a[1] +
+          '" x2="' +
+          b[0] +
+          '" y2="' +
+          b[1] +
+          '" stroke="' +
+          (v === current ? rust : "#80978d") +
+          '" stroke-width="' +
+          (v === current ? 3.8 : 2.1) +
+          '"/>';
+      }
+      points.forEach(([x, y], i) => {
+        const color = done
+          ? f.labels[i] <= low
+            ? green
+            : ink
+          : i === current
+            ? rust
+            : i === 0
+              ? green
+              : ink;
+        content +=
+          '<g data-node="' +
+          i +
+          '"><circle cx="' +
+          x +
+          '" cy="' +
+          y +
+          '" r="' +
+          (done ? 12 : i === current ? 9 : 7.3) +
+          '" fill="' +
+          color +
+          '"/>';
+        if (done) content += title(x, y + 4, f.labels[i], "white", "middle", 11);
+        content += "</g>";
+      });
+      $("tree").innerHTML = svg(
+        440,
+        295,
+        content,
+        "A deepest tree at order " + f.n + ", after " + step + " leaf moves",
+      );
+      if (
+        lastTree &&
+        lastTree.n === f.n &&
+        lastTree.step + 1 === step &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const old = lastTree.points[current],
+          to = points[current],
+          dx = old[0] - to[0],
+          dy = old[1] - to[1];
+        const node = document.querySelector('[data-node="' + current + '"]'),
+          edge = document.querySelector('[data-edge="' + current + '"]');
+        node.animate(
+          [
+            { transform: "translate(" + dx + "px," + dy + "px)" },
+            { transform: "translate(" + dx / 2 + "px," + (dy / 2 - 52) + "px)" },
+            { transform: "translate(0,0)" },
+          ],
+          { duration: 460, easing: "ease-in-out" },
+        );
+        edge.animate([{ opacity: 0 }, { opacity: 0, offset: 0.75 }, { opacity: 1 }], 470);
+      }
+      lastTree = { n: f.n, step, points };
+      $("walkStatus").textContent = done
+        ? "α-labeling found"
+        : step
+          ? "Move " + step + " of " + count
+          : "A deepest tree";
+      $("story").textContent = done
+        ? "Every edge crosses the split between " +
+          low +
+          " and " +
+          (low + 1) +
+          ". The edge differences are exactly 1 through " +
+          (f.n - 1) +
+          "."
+        : step
+          ? "The orange edge reattaches a single leaf. " +
+            (count - step) +
+            (count - step === 1 ? " more move is needed." : " more moves are needed.")
+          : "The hub has " +
+            k +
+            " two-edge legs" +
+            (f.n % 2 ? "." : " and one extra leaf.") +
+            " No α tree is closer than " +
+            count +
+            (count === 1 ? " move." : " moves.");
+      $("steps").innerHTML = Array.from(
+        { length: count + 1 },
+        (_, i) =>
+          '<button data-step="' + i + '" class="' + (i === step ? "chosen" : "") + '">' + i + "</button>",
+      ).join("");
+      $("walkBtn").textContent = walkTimer ? "Ⅱ Pause" : done ? "↻ Replay" : "▶ Move leaves";
+    }
+    function endWalk() {
+      clearInterval(walkTimer);
+      walkTimer = null;
+    }
+    $("steps").onclick = (e) => {
+      if (e.target.dataset.step !== undefined) {
+        stop();
+        endWalk();
+        step = +e.target.dataset.step;
+        walk();
+      }
+    };
+    $("walkBtn").onclick = () => {
+      stop();
+      if (walkTimer) {
+        endWalk();
+        walk();
+        return;
+      }
+      if (step === frames[pos].movesList.length) step = 0;
+      walkTimer = setInterval(() => {
+        step++;
+        if (step === frames[pos].movesList.length) endWalk();
+        walk();
+      }, 1180);
+      walk();
+    };
+    function switchView(isTree) {
+      walking = isTree;
+      stop();
+      endWalk();
+      step = 0;
+      $("population").hidden = isTree;
+      $("route").hidden = !isTree;
+      $("treeTab").classList.toggle("chosen", isTree);
+      $("mapTab").classList.toggle("chosen", !isTree);
+      if (isTree) walk();
+    }
+    $("treeTab").onclick = () => switchView(true);
+    $("mapTab").onclick = () => switchView(false);
+
+    const query = new URLSearchParams(location.search);
+    if (query.has("capture")) document.body.classList.add("capture");
+    render(Number(query.get("n") || 7) - 7);
+    if (query.has("walk")) {
+      switchView(true);
+      lastTree = null;
+      step = Math.min(frames[pos].movesList.length, Number(query.get("walk")) || 0);
+      walk();
+    }
+  </script>
+</html>

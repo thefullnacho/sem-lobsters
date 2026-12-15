@@ -76,3 +76,5 @@ The map uses balanced binary encodings rooted at tree centers. Removing equivale
 [Order-26 subtraction and repeated branches](subtract26.md)
 
 [Seven-branch check on the order-25 baseline](repeat-check.md)
+
+[Animated history from 7 through 26 vertices](history/README.md)
