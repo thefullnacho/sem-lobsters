@@ -81,3 +81,4 @@ The 4-hour SAT rerun on the 39 order-25 timeouts finished:
 - **SAT:** none
 
 So 36,900 of the 36,903 order-25 non-α trees now have a direct SAT decision. The last 3 rest on subtraction from Brinkmann et al. alone. Nothing contradicts Brinkmann's table, and the baseline stands. Results are in ~/graceful25/alpha/full25/t39.sat.
+- 2026-12-15: the 3 open trees are non-α by a parity lemma ([sat-timeouts27.md](../sat-timeouts27.md)), as are all 39 original timeouts. Order 25 is fully decided at 36,903, so the baseline is unchanged.
