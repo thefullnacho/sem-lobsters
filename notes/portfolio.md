@@ -67,7 +67,7 @@ Not wrapped, because they are experiments rather than solvers:
 - sem_core.cpp dispatches any order from 10 to 31.
 - The vendored solvers build with `-DMAXN=128`. The only source changes are an `#ifndef` around MAXN and one fixed-size buffer in og_restart; see PROVENANCE.md.
 
-**Regression check at order 25.** The old and new graceful25 binaries agree byte for byte on 1,500 order-25 trees, apart from the CPU-time field. The old and new sem_core agree line for line on 1,500 trees at each of orders 25 and 26, apart from the timing field.
+**Regression check at order 25.** The old and new graceful25 binaries agree byte for byte on 1,500 order-25 trees, apart from the CPU-time field. The old and new sem_core agree line for line on 1,500 trees at each of orders 25 and 26, apart from the timing field. The old and new gracious agree line for line on the same 1,500 order-25 trees.
 
 **Still limited.** The bitmask solvers (alpha_edge, graceful_search, gracious, sem_core) stop at 31 vertices. They use 32-bit label masks and 64-bit tree keys. Going higher means switching to 64-bit masks and a different key, which is a real change to each search and is not done here. The SAT deciders and the prefilter have no limit.
 
