@@ -72,3 +72,34 @@ Use only the final non-α set with recomputed D, the original archived gracious 
 3. Fully matched pair score lies in [0.45, 0.55].
 
 Grade separately. Outside the interval or a failed strict inequality is a miss. Missing groups or incomplete classification leave that test unscored.
+
+## Order 27 forecast: scored 2026-12-15
+
+**Inputs.**
+- **The final non-α set:** 92,696 trees ([results27.md](../geometry/results27.md)).
+- **D, recomputed.** From that set's leaf-move map, built by the pinned mapper at `16940534`. The depth counts 87,667 / 4,620 / 372 / 32 / 4 / 1 equal the scored escape shells.
+- **Witnesses.** The archived gracious witnesses come from `27.gracious`, with SHA-256 checked against the frozen `notes/gracious/SHA256SUMS`. For every key, the shape columns and move count agree with the archived `27.meta`; only depth is recomputed.
+- **Search.** The 104-restart search from `inversions.cpp` at the freeze commit gave 88,069 improved results in 134 s.
+
+**Driver.** [inversions27.py](../../analysis/inversions27.py) imports only code from `6af7ba5`, and its pair score repeats `inversion_report.py`. An independent recount of the pair scores agrees exactly. Outputs and SHA256SUMS are in ~/graceful25/inv27.
+
+| D | Trees | Median first I | Median common I |
+|---|---:|---:|---:|
+| 1 | 87,667 | 18 | 12 |
+| 2 | 4,620 | 19 | 14 |
+| 3 | 372 | 22 | 16 |
+| 4 | 32 | 25 | 17 |
+| 5 | 4 | 26 | 20 |
+| 6 | 1 | 22 | 22 |
+
+| Forecast | Order 27 | Verdict |
+|---|---|---|
+| 1. Median common I strictly increases from D=1 to 2 to 3 | 12 < 14 < 16 | hit |
+| 2. Unmatched pair score in [0.57, 0.67] | 440,877,343 pairs, 60.05% | hit |
+| 3. Fully matched pair score in [0.45, 0.55] | 1,278,690 pairs, 46.65% | hit |
+
+All three hit.
+
+**The matched score keeps falling:** 52.10% at 25, 48.24% at 26, 46.65% at 27. Within shapes matched on legs, maximum degree and internal count, deeper trees now need fewer common-budget inversions slightly more often than more. That leans toward the escape-distance effect being mostly a shape effect. It is only descriptive: the I values are upper bounds from a fixed budget, not minima.
+
+**One fact went outside the frozen run.** The single D=6 tree has common I = 22, the same as the 13-legged spider's proved minimum in [the gracious note](../gracious/README.md). Its identity was not checked as part of this scoring.
