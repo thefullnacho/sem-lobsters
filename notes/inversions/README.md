@@ -102,4 +102,4 @@ All three hit.
 
 **The matched score keeps falling:** 52.10% at 25, 48.24% at 26, 46.65% at 27. Within shapes matched on legs, maximum degree and internal count, deeper trees now need fewer common-budget inversions slightly more often than more. That leans toward the escape-distance effect being mostly a shape effect. It is only descriptive: the I values are upper bounds from a fixed budget, not minima.
 
-**One fact went outside the frozen run.** The single D=6 tree has common I = 22, the same as the 13-legged spider's proved minimum in [the gracious note](../gracious/README.md). Its identity was not checked as part of this scoring.
+**The one D=6 tree is the 13-legged spider** (key 16212958658533784: hub of degree 13 with 13 pendant 2-edge legs). Its common I of 22 equals its proved minimum in [the gracious note](../gracious/README.md).
