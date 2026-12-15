@@ -179,3 +179,6 @@ Next, evaluate neighbor fractions available before SAT on a separate order for s
 
 ## 2026-12-15 obstruction coverage at order 25
 [notes/obstructions25.md](notes/obstructions25.md): parity (Brinkmann Cor. 4.2, not new; sat-timeouts27.md corrected) plus diameter-4 non-caterpillar (Stefanec) explain 1,684 of 36,903 non-α trees (4.6%) but 44% of the SAT time on them. The rest are not spider-like: up to 7 legs, their leg counts match the hard α-trees. Diameter 5 separates best (4,290 non-α vs 108 α), so a diameter-5 obstruction is the next target.
+
+## 2026-12-15 diameter 5 (notes/diameter5.md)
+All 131,583 diameter-5 shapes on 7–26 vertices are classified from the archived lists; no published α characterization was found. Non-α comes from imbalance, one center with a single fork. Exact conjectured rule with 0 exceptions through 26: a pendant 2-path on one center gives non-α iff the other center has ≥3 forks or ≥2 forks with ≥2 leaves (753 of 4,290 at order 25). The general case depends on both full leaf profiles and is not monotone. Next: prove the pendant-path rule.
