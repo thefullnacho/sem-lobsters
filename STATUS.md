@@ -152,3 +152,7 @@ Next, evaluate neighbor fractions available before SAT on a separate order for s
 ## 2026-12-14 historical tree animation
 
 [Interactive viewer, GIF and reproducible history](notes/geometry/history/README.md) cover orders 7–26. The observed maximum distance to α steps up every four orders, fitting floor((n − 3)/4) throughout the range. Each order has a shortest route with a checked endpoint. Cuts at 22–24 remain unscored. Targeted SAT neighborhoods established matching depth bounds there. Scratch files are in ~/graceful25/history.t4xfXA. Next, compare with the separately frozen order-27 results once available. No order-27 data used or changes to the live pipeline.
+
+## 2026-12-14 gracious relaxation at orders 25–27
+
+[Checked results and spider derivation](notes/gracious/README.md). All 264,976 tested shapes have independently checked gracious and odd-graceful witnesses, including all 169,832 two-stage misses at 27. The single six-move leftover is the 13-legged spider and its minimum inversion count is 22. Local certificates in ~/graceful25/gracious.UMcuxj. Next, compare with actual non-α depth after classification. Running jobs, solver and frozen predictions unchanged.

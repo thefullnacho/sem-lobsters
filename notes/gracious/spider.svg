@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="672" viewBox="0 0 1000 672" role="img" aria-label="Two verified labelings of the thirteen-legged spider, with all vertex labels shown.">
+<rect width="1000" height="672" fill="#faf9f3"/>
+<g font-family="sans-serif" text-anchor="middle">
+<text x="500" y="38" font-size="27" fill="#173343">One tree, two checked labelings</text>
+<text x="500" y="68" font-size="17" fill="#173343">Every teal vertex has a smaller label than each of its blue neighbors.</text>
+<text x="255" y="111" font-size="18" fill="#173343">Gracious   ·   differences 1 to 26</text>
+<path d="M255 330 l1.126675055215565e-14 -184.0" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="255.0" cy="236.0" r="19" fill="#173343"/>
+<text x="255.0" y="241.0" font-size="15" fill="white">24</text>
+<circle cx="255.0" cy="146.0" r="19" fill="#006c60"/>
+<text x="255.0" y="151.0" font-size="15" fill="white">18</text>
+<path d="M255 330 l85.50906365605343 -162.9239087201906" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="298.6839781721143" cy="246.76713358859826" r="19" fill="#173343"/>
+<text x="298.6839781721143" y="251.76713358859826" font-size="15" fill="white">20</text>
+<circle cx="340.5090636560534" cy="167.0760912798094" r="19" fill="#006c60"/>
+<text x="340.5090636560534" y="172.0760912798094" font-size="15" fill="white">6</text>
+<path d="M255 330 l151.42903132443277 -104.52391339853267" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="332.3604833940037" cy="276.60191380727133" r="19" fill="#173343"/>
+<text x="332.3604833940037" y="281.60191380727133" font-size="15" fill="white">23</text>
+<circle cx="406.4290313244328" cy="225.47608660146733" r="19" fill="#006c60"/>
+<text x="406.4290313244328" y="230.47608660146733" font-size="15" fill="white">2</text>
+<path d="M255 330 l182.65843283404192 -22.178749166979422" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="348.31463416521706" cy="318.66955205599965" r="19" fill="#173343"/>
+<text x="348.31463416521706" y="323.66955205599965" font-size="15" fill="white">12</text>
+<circle cx="437.65843283404195" cy="307.8212508330206" r="19" fill="#006c60"/>
+<text x="437.65843283404195" y="312.8212508330206" font-size="15" fill="white">7</text>
+<path d="M255 330 l172.04298865411633 65.24729921582653" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="342.891526812429" cy="363.33285938199833" r="19" fill="#173343"/>
+<text x="342.891526812429" y="368.33285938199833" font-size="15" fill="white">11</text>
+<circle cx="427.04298865411636" cy="395.2472992158265" r="19" fill="#006c60"/>
+<text x="427.04298865411636" y="400.2472992158265" font-size="15" fill="white">9</text>
+<path d="M255 330 l122.01456911630629 137.7259776634826" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="317.33352987463473" cy="400.3600103280835" r="19" fill="#173343"/>
+<text x="317.33352987463473" y="405.3600103280835" font-size="15" fill="white">17</text>
+<circle cx="377.0145691163063" cy="467.7259776634826" r="19" fill="#006c60"/>
+<text x="377.0145691163063" y="472.7259776634826" font-size="15" fill="white">5</text>
+<path d="M255 330 l44.034082228910606 178.65329440639357" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="277.4956724430304" cy="421.2685308380489" r="19" fill="#173343"/>
+<text x="277.4956724430304" y="426.2685308380489" font-size="15" fill="white">10</text>
+<circle cx="299.0340822289106" cy="508.65329440639357" r="19" fill="#006c60"/>
+<text x="299.0340822289106" y="513.6532944063936" font-size="15" fill="white">3</text>
+<path d="M255 330 l-44.03408222891058 178.6532944063936" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="232.5043275569696" cy="421.2685308380489" r="19" fill="#173343"/>
+<text x="232.5043275569696" y="426.2685308380489" font-size="15" fill="white">16</text>
+<circle cx="210.96591777108944" cy="508.65329440639357" r="19" fill="#006c60"/>
+<text x="210.96591777108944" y="513.6532944063936" font-size="15" fill="white">8</text>
+<path d="M255 330 l-122.01456911630628 137.72597766348264" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="192.66647012536527" cy="400.3600103280835" r="19" fill="#173343"/>
+<text x="192.66647012536527" y="405.3600103280835" font-size="15" fill="white">21</text>
+<circle cx="132.9854308836937" cy="467.72597766348264" r="19" fill="#006c60"/>
+<text x="132.9854308836937" y="472.72597766348264" font-size="15" fill="white">4</text>
+<path d="M255 330 l-172.0429886541163 65.2472992158266" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="167.108473187571" cy="363.3328593819984" r="19" fill="#173343"/>
+<text x="167.108473187571" y="368.3328593819984" font-size="15" fill="white">26</text>
+<circle cx="82.9570113458837" cy="395.2472992158266" r="19" fill="#006c60"/>
+<text x="82.9570113458837" y="400.2472992158266" font-size="15" fill="white">0</text>
+<path d="M255 330 l-182.65843283404192 -22.178749166979483" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="161.68536583478294" cy="318.6695520559996" r="19" fill="#173343"/>
+<text x="161.68536583478294" y="323.6695520559996" font-size="15" fill="white">14</text>
+<circle cx="72.34156716595808" cy="307.82125083302054" r="19" fill="#006c60"/>
+<text x="72.34156716595808" y="312.82125083302054" font-size="15" fill="white">13</text>
+<path d="M255 330 l-151.42903132443288 -104.5239133985325" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="177.63951660599622" cy="276.60191380727144" r="19" fill="#173343"/>
+<text x="177.63951660599622" y="281.60191380727144" font-size="15" fill="white">25</text>
+<circle cx="103.57096867556712" cy="225.4760866014675" r="19" fill="#006c60"/>
+<text x="103.57096867556712" y="230.4760866014675" font-size="15" fill="white">22</text>
+<path d="M255 330 l-85.50906365605337 -162.92390872019064" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="211.31602182788578" cy="246.76713358859826" r="19" fill="#173343"/>
+<text x="211.31602182788578" y="251.76713358859826" font-size="15" fill="white">19</text>
+<circle cx="169.49093634394663" cy="167.07609127980936" r="19" fill="#006c60"/>
+<text x="169.49093634394663" y="172.07609127980936" font-size="15" fill="white">15</text>
+<circle cx="255" cy="330" r="19" fill="#006c60"/>
+<text x="255" y="335" font-size="15" fill="white">1</text>
+<text x="745" y="111" font-size="18" fill="#173343">Odd-graceful   ·   odd differences 1 to 51</text>
+<path d="M745 330 l1.126675055215565e-14 -184.0" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="745.0" cy="236.0" r="19" fill="#173343"/>
+<text x="745.0" y="241.0" font-size="15" fill="white">47</text>
+<circle cx="745.0" cy="146.0" r="19" fill="#006c60"/>
+<text x="745.0" y="151.0" font-size="15" fill="white">36</text>
+<path d="M745 330 l85.50906365605343 -162.9239087201906" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="788.6839781721143" cy="246.76713358859826" r="19" fill="#173343"/>
+<text x="788.6839781721143" y="251.76713358859826" font-size="15" fill="white">39</text>
+<circle cx="830.5090636560534" cy="167.0760912798094" r="19" fill="#006c60"/>
+<text x="830.5090636560534" y="172.0760912798094" font-size="15" fill="white">12</text>
+<path d="M745 330 l151.42903132443277 -104.52391339853267" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="822.3604833940037" cy="276.60191380727133" r="19" fill="#173343"/>
+<text x="822.3604833940037" y="281.60191380727133" font-size="15" fill="white">45</text>
+<circle cx="896.4290313244328" cy="225.47608660146733" r="19" fill="#006c60"/>
+<text x="896.4290313244328" y="230.47608660146733" font-size="15" fill="white">4</text>
+<path d="M745 330 l182.65843283404192 -22.178749166979422" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="838.3146341652171" cy="318.66955205599965" r="19" fill="#173343"/>
+<text x="838.3146341652171" y="323.66955205599965" font-size="15" fill="white">23</text>
+<circle cx="927.658432834042" cy="307.8212508330206" r="19" fill="#006c60"/>
+<text x="927.658432834042" y="312.8212508330206" font-size="15" fill="white">14</text>
+<path d="M745 330 l172.04298865411633 65.24729921582653" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="832.891526812429" cy="363.33285938199833" r="19" fill="#173343"/>
+<text x="832.891526812429" y="368.33285938199833" font-size="15" fill="white">21</text>
+<circle cx="917.0429886541164" cy="395.2472992158265" r="19" fill="#006c60"/>
+<text x="917.0429886541164" y="400.2472992158265" font-size="15" fill="white">18</text>
+<path d="M745 330 l122.01456911630629 137.7259776634826" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="807.3335298746347" cy="400.3600103280835" r="19" fill="#173343"/>
+<text x="807.3335298746347" y="405.3600103280835" font-size="15" fill="white">33</text>
+<circle cx="867.0145691163063" cy="467.7259776634826" r="19" fill="#006c60"/>
+<text x="867.0145691163063" y="472.7259776634826" font-size="15" fill="white">10</text>
+<path d="M745 330 l44.034082228910606 178.65329440639357" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="767.4956724430305" cy="421.2685308380489" r="19" fill="#173343"/>
+<text x="767.4956724430305" y="426.2685308380489" font-size="15" fill="white">19</text>
+<circle cx="789.0340822289106" cy="508.65329440639357" r="19" fill="#006c60"/>
+<text x="789.0340822289106" y="513.6532944063936" font-size="15" fill="white">6</text>
+<path d="M745 330 l-44.03408222891058 178.6532944063936" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="722.5043275569695" cy="421.2685308380489" r="19" fill="#173343"/>
+<text x="722.5043275569695" y="426.2685308380489" font-size="15" fill="white">31</text>
+<circle cx="700.9659177710894" cy="508.65329440639357" r="19" fill="#006c60"/>
+<text x="700.9659177710894" y="513.6532944063936" font-size="15" fill="white">16</text>
+<path d="M745 330 l-122.01456911630628 137.72597766348264" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="682.6664701253653" cy="400.3600103280835" r="19" fill="#173343"/>
+<text x="682.6664701253653" y="405.3600103280835" font-size="15" fill="white">41</text>
+<circle cx="622.9854308836938" cy="467.72597766348264" r="19" fill="#006c60"/>
+<text x="622.9854308836938" y="472.72597766348264" font-size="15" fill="white">8</text>
+<path d="M745 330 l-172.0429886541163 65.2472992158266" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="657.108473187571" cy="363.3328593819984" r="19" fill="#173343"/>
+<text x="657.108473187571" y="368.3328593819984" font-size="15" fill="white">51</text>
+<circle cx="572.9570113458838" cy="395.2472992158266" r="19" fill="#006c60"/>
+<text x="572.9570113458838" y="400.2472992158266" font-size="15" fill="white">0</text>
+<path d="M745 330 l-182.65843283404192 -22.178749166979483" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="651.6853658347829" cy="318.6695520559996" r="19" fill="#173343"/>
+<text x="651.6853658347829" y="323.6695520559996" font-size="15" fill="white">27</text>
+<circle cx="562.341567165958" cy="307.82125083302054" r="19" fill="#006c60"/>
+<text x="562.341567165958" y="312.82125083302054" font-size="15" fill="white">26</text>
+<path d="M745 330 l-151.42903132443288 -104.5239133985325" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="667.6395166059963" cy="276.60191380727144" r="19" fill="#173343"/>
+<text x="667.6395166059963" y="281.60191380727144" font-size="15" fill="white">49</text>
+<circle cx="593.5709686755671" cy="225.4760866014675" r="19" fill="#006c60"/>
+<text x="593.5709686755671" y="230.4760866014675" font-size="15" fill="white">44</text>
+<path d="M745 330 l-85.50906365605337 -162.92390872019064" stroke="#839b9a" stroke-width="2.6"/>
+<circle cx="701.3160218278858" cy="246.76713358859826" r="19" fill="#173343"/>
+<text x="701.3160218278858" y="251.76713358859826" font-size="15" fill="white">37</text>
+<circle cx="659.4909363439466" cy="167.07609127980936" r="19" fill="#006c60"/>
+<text x="659.4909363439466" y="172.07609127980936" font-size="15" fill="white">30</text>
+<circle cx="745" cy="330" r="19" fill="#006c60"/>
+<text x="745" y="335" font-size="15" fill="white">2</text>
+<text x="500" y="562" font-size="18" fill="#173343">Gracious labels in numerical order</text>
+<rect x="43" y="579" width="30" height="32" rx="4" fill="#006c60"/>
+<text x="58" y="601" font-size="14" fill="white">0</text>
+<rect x="77" y="579" width="30" height="32" rx="4" fill="#006c60"/>
+<text x="92" y="601" font-size="14" fill="white">1</text>
+<rect x="111" y="579" width="30" height="32" rx="4" fill="#006c60"/>
+<text x="126" y="601" font-size="14" fill="white">2</text>
+<rect x="145" y="579" width="30" height="32" rx="4" fill="#006c60"/>
+<text x="160" y="601" font-size="14" fill="white">3</text>
+<rect x="179" y="579" width="30" height="32" rx="4" fill="#006c60"/>
+<text x="194" y="601" font-size="14" fill="white">4</text>
+<rect x="213" y="579" width="30" height="32" rx="4" fill="#006c60"/>
+<text x="228" y="601" font-size="14" fill="white">5</text>
+<rect x="247" y="579" width="30" height="32" rx="4" fill="#006c60"/>
+<text x="262" y="601" font-size="14" fill="white">6</text>
+<rect x="281" y="579" width="30" height="32" rx="4" fill="#006c60"/>
+<text x="296" y="601" font-size="14" fill="white">7</text>
+<rect x="315" y="579" width="30" height="32" rx="4" fill="#006c60"/>
+<text x="330" y="601" font-size="14" fill="white">8</text>
+<rect x="349" y="579" width="30" height="32" rx="4" fill="#006c60"/>
+<text x="364" y="601" font-size="14" fill="white">9</text>
+<rect x="383" y="579" width="30" height="32" rx="4" fill="#173343"/>
+<text x="398" y="601" font-size="14" fill="white">10</text>
+<rect x="417" y="579" width="30" height="32" rx="4" fill="#173343"/>
+<text x="432" y="601" font-size="14" fill="white">11</text>
+<rect x="451" y="579" width="30" height="32" rx="4" fill="#173343"/>
+<text x="466" y="601" font-size="14" fill="white">12</text>
+<rect x="485" y="579" width="30" height="32" rx="4" fill="#006c60"/>
+<text x="500" y="601" font-size="14" fill="white">13</text>
+<rect x="519" y="579" width="30" height="32" rx="4" fill="#173343"/>
+<text x="534" y="601" font-size="14" fill="white">14</text>
+<rect x="553" y="579" width="30" height="32" rx="4" fill="#006c60"/>
+<text x="568" y="601" font-size="14" fill="white">15</text>
+<rect x="587" y="579" width="30" height="32" rx="4" fill="#173343"/>
+<text x="602" y="601" font-size="14" fill="white">16</text>
+<rect x="621" y="579" width="30" height="32" rx="4" fill="#173343"/>
+<text x="636" y="601" font-size="14" fill="white">17</text>
+<rect x="655" y="579" width="30" height="32" rx="4" fill="#006c60"/>
+<text x="670" y="601" font-size="14" fill="white">18</text>
+<rect x="689" y="579" width="30" height="32" rx="4" fill="#173343"/>
+<text x="704" y="601" font-size="14" fill="white">19</text>
+<rect x="723" y="579" width="30" height="32" rx="4" fill="#173343"/>
+<text x="738" y="601" font-size="14" fill="white">20</text>
+<rect x="757" y="579" width="30" height="32" rx="4" fill="#173343"/>
+<text x="772" y="601" font-size="14" fill="white">21</text>
+<rect x="791" y="579" width="30" height="32" rx="4" fill="#006c60"/>
+<text x="806" y="601" font-size="14" fill="white">22</text>
+<rect x="825" y="579" width="30" height="32" rx="4" fill="#173343"/>
+<text x="840" y="601" font-size="14" fill="white">23</text>
+<rect x="859" y="579" width="30" height="32" rx="4" fill="#173343"/>
+<text x="874" y="601" font-size="14" fill="white">24</text>
+<rect x="893" y="579" width="30" height="32" rx="4" fill="#173343"/>
+<text x="908" y="601" font-size="14" fill="white">25</text>
+<rect x="927" y="579" width="30" height="32" rx="4" fill="#173343"/>
+<text x="942" y="601" font-size="14" fill="white">26</text>
+<text x="500" y="646" font-size="18" fill="#ad441c">22 blue-before-teal pairs. None of those pairs is an edge.</text>
+</g></svg>
