@@ -5,13 +5,46 @@ pendant-path rule"). T has a vertex c whose neighbours are z >= 0 leaves, s >= 1
 forks u_j (each with b_j >= 1 leaf children and nothing else), and one pendant path
 c-p-q-r. **T is alpha iff s = 1, or s = 2 and some b_j = 1.** z does not matter.
 
-Reviewer setup: an independent session, given the statement only. Steps were done in
-order (literature, then brute force, then proof audit), and each was written down
-before the next started.
+Reviewer setup: an independent session, given the statement only.
+- The literature search (step 1) ran in a background agent while the step-2
+  decider was being written. Its findings were written into this note before any
+  step-2 results were.
+- The proof (step 3) was not opened until every step-2 run had been designed and
+  launched.
 
 ## Verdict
 
-VERDICT_PLACEHOLDER
+**Survived.** Not refuted, and not found in the literature.
+
+The strongest case **against** the claim, stated first:
+- **Exhaustive confirmation stops at order 21.**
+  - At order 22, 16 claimed-non-alpha shapes are undecided: a 2·10^9-node search
+    found no labeling, but did not finish.
+  - At orders 25-34, 63 of 90 random claimed-non-alpha cases were undecided; 27
+    were decided, all in agreement.
+  - Beyond order 21 the "non-alpha" half of the claim therefore rests on the proof
+    alone, plus the archive, which is not independent.
+- **The proof's Step 3 (ii) is asserted, not written** ("a tight counting
+  argument"). I supplied the missing argument and it holds, but the written proof
+  has a gap there (issue 1 below).
+- **All exact search here uses one design** (difference-descending backtracking).
+  No structurally different decider, such as SAT, was run.
+- **The theorem's "4,484 shapes to order 26" check** uses the same archive as this
+  review's secondary cross-check.
+
+In favour:
+- **Exhaustive search, orders 6-21.** The independent decider agrees with the
+  claim on all 1,194 family shapes. It was validated on all 13,187 trees up to
+  order 15, and every positive certificate was re-checked in Python.
+- **Re-derivation by hand.** Every step of the proof checks out, including the
+  complement and mirror reductions and the block and sum identities.
+- **Intermediate claims enumerated.** Every alpha labeling of every family tree up
+  to order 13 has the structure the proof says is forced, with 0 violations out of
+  more than 470,000 labelings.
+- **The s=2 construction** holds for b, z ≤ 150.
+- **No source found** that states or contradicts the claim. The nearest is
+  Shiue-Lu 2012, Thm 2.3, which requires a central vertex, and these trees have a
+  central edge.
 
 ## 1. Literature
 
@@ -159,7 +192,42 @@ Validation flagged it as `cat_nonalpha=1`. After the fix (`sig[v][len] = 0`):
 
 ### Family results (exhaustive, all (z, b_1 ≤ … ≤ b_s) with the given order)
 
-FAMILY_PLACEHOLDER
+| order | shapes | alpha | non-alpha | undecided | disagreements |
+|---|---|---|---|---|---|
+| 6 | 1 | 1 | 0 | 0 | 0 |
+| 7 | 2 | 2 | 0 | 0 | 0 |
+| 8 | 4 | 4 | 0 | 0 | 0 |
+| 9 | 6 | 6 | 0 | 0 | 0 |
+| 10 | 10 | 8 | 2 | 0 | 0 |
+| 11 | 14 | 10 | 4 | 0 | 0 |
+| 12 | 21 | 12 | 9 | 0 | 0 |
+| 13 | 29 | 14 | 15 | 0 | 0 |
+| 14 | 41 | 16 | 25 | 0 | 0 |
+| 15 | 55 | 18 | 37 | 0 | 0 |
+| 16 | 76 | 20 | 56 | 0 | 0 |
+| 17 | 100 | 22 | 78 | 0 | 0 |
+| 18 | 134 | 24 | 110 | 0 | 0 |
+| 19 | 175 | 26 | 149 | 0 | 0 |
+| 20 | 230 | 28 | 202 | 0 | 0 |
+| 21 | 296 | 30 | 266 | 0 | 0 |
+| 22 | 384 | 32 | 336 | 16 | 0 decided disagree |
+
+**Orders 6-21 are exhaustive and agree with the claim on all 1,194 shapes.**
+
+**Order 22.** 368 of 384 shapes were decided, all in agreement. 16 claimed-non-alpha
+shapes hit the 2·10^9-node budget without a labeling being found, so they are
+**undecided**, not confirmed:
+- z = 1: (1,2,2,3,4), (1,1,1,2,2,4), (1,1,1,2,3,3), (1,1,2,2,2,3)
+- z = 2: (1,1,2,3,4), (1,2,2,3,3), (1,1,1,1,2,4), (1,1,1,2,2,3)
+- z = 3: (1,1,2,2,4), (1,1,2,3,3), (1,2,2,2,3), (1,1,1,1,2,3), (1,1,1,2,2,2)
+- z = 4: (1,1,2,2,3), (1,1,1,1,2,2)
+- z = 5: (1,1,1,2,3)
+
+These are mixed fork sizes with little symmetry for the search to exploit. Order 23
+was started and then stopped, because it would mostly produce such unknowns.
+
+The leaf-twin-only build independently gave the same results for orders 7-17, and
+for 18 (and 19 except four budget-outs).
 
 The alpha count at every order is 2(N−6), the number of claimed-alpha shapes: N−5
 with s = 1 and N−7 with s = 2, b = (1, ·).
@@ -178,12 +246,26 @@ smoothly. So this cross-check adds little beyond order 22.
 one huge fork, many 1-leaf forks, s=2, s=3, mixed, and a budget of 3·10^8 search
 nodes per tree.
 
-RANDOM_PLACEHOLDER
+The command was rerun in parallel with the same seed (`random_cases` fixes the case
+list). It produced 120 cases:
+- 20 bigfork, 17 mixed, 8 ones, 21 s2, 18 s3, 18 z0, 18 zbig;
+- 30 claimed alpha, 90 claimed non-alpha.
 
-Every claimed-alpha case got a verified labeling. **No claimed-non-alpha case was
-decided.** At these orders an exhaustive refutation exceeds the budget, so these
-runs only show that the search found no counterexample labeling within its
-budget. That is weak evidence.
+| outcome | count |
+|---|---|
+| claimed alpha, verified labeling found | 29 |
+| claimed alpha, undecided at 3·10^8 | 1: z=9, forks (1,18), order 34 |
+| claimed non-alpha, **exhaustively decided non-alpha** | 27 (orders 25-33) |
+| claimed non-alpha, undecided (no labeling found) | 63 |
+| disagreements | **0** |
+
+**The one claimed-alpha undecided case.** It is a search-order weakness, not a
+counterexample:
+- the s=2 construction labels it (`check_construction.check(18, 9)` is True);
+- rerunning with a 5·10^9 budget found a verified labeling in 124 s.
+
+For the 63 undecided cases, the runs show only that the search found no
+counterexample labeling within its budget. That is weak evidence.
 
 ## 3. Proof audit (`notes/diameter5.md`, "Theorem: the pendant-path rule")
 
@@ -268,9 +350,9 @@ No unjustified "forced" step, missed case, symmetry misuse or off-by-one was fou
 - The Rosa 1967 and Huang-Kotzig-Rosa 1982 originals, Bermond-Sotteau 1976, Van
   Bussel's thesis, Amutha-Kathiresan and Wang-Jin-Lu-Zhang were not seen.
   "Not in the literature" means only "not found by the searches listed".
-- Exhaustive decisions beyond the largest order listed in section 2. At orders
-  25-34 the claimed-non-alpha cases were **not** decided: only budget-limited
-  searches failed to find a labeling.
+- Complete exhaustive coverage beyond order 21. At order 22, 16 shapes are
+  undecided. At orders 25-34 only a random sample was run, and 63 of its 90
+  claimed-non-alpha cases are undecided.
 - A second, structurally different decider (for example SAT). No SAT solver was
   installed and none was added. The two search programs here (`alphadec.c` and the
   unsymmetrised enumerator in `forced_structure.py`) share the
@@ -291,9 +373,10 @@ cd analysis/adversary
 python3 family.py validate 15            # (and validate 14 with the leaf-twin build, before the rewrite)
 python3 family.py family 17              # leaf-twin build: orders 7-17, 0 disagreements
 python3 family.py family 18 0 6          # fixed build: orders 6-18
-python3 family.py family FAMILY_MAX 0 19
+python3 family.py family 24   # orders 19-22 completed; stopped during 23 0 19
 python3 archive_xcheck.py 26
-python3 family.py random 120 25 34 20261215 300000000   # under timeout 3000
+python3 family.py random 120 25 34 20261215 300000000   # parallel rerun (first, sequential attempt stopped)
 python3 check_construction.py 150 150
 python3 forced_structure.py 13
+# logs: analysis/adversary/logs/
 ```

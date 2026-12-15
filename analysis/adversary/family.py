@@ -138,8 +138,9 @@ def family(maxN, budget=None, minN=6, procs=30):
               f"unknown={sum(r is None for r in res)} disagreements={dis}", flush=True)
 
 
-def random_family(count, lo, hi, seed, budget):
+def random_cases(count, lo, hi, seed):
     rng = random.Random(seed)
+    cases = []
     for i in range(count):
         N = rng.randint(lo, hi)
         mode = rng.choice(["z0", "zbig", "bigfork", "ones", "mixed", "s2", "s3"])
@@ -165,8 +166,16 @@ def random_family(count, lo, hi, seed, budget):
         else:
             for _ in range(extra):
                 bs[rng.randrange(s)] += 1
-        bs = tuple(sorted(bs))
-        r = run([family_tree(z, bs)], budget)[0]
+        cases.append((N, mode, z, tuple(sorted(bs))))
+    return cases
+
+
+def random_family(count, lo, hi, seed, budget, procs=30):
+    from multiprocessing import Pool
+    cases = random_cases(count, lo, hi, seed)
+    with Pool(procs) as pool:
+        res = pool.map(_one, [((z, bs), budget) for N, mode, z, bs in cases], chunksize=1)
+    for (N, mode, z, bs), r in zip(cases, res):
         tag = "OK" if r == claim(z, bs) else ("UNKNOWN" if r is None else "DISAGREE")
         print(f"{tag} N={N} mode={mode} z={z} bs={bs} alpha={r} claim={claim(z, bs)}", flush=True)
 

@@ -1,0 +1,4 @@
+N=19 trees=175 alpha=26 nonalpha=149 unknown=0 disagreements=[]
+N=20 trees=230 alpha=28 nonalpha=202 unknown=0 disagreements=[]
+N=21 trees=296 alpha=30 nonalpha=266 unknown=0 disagreements=[]
+N=22 trees=384 alpha=32 nonalpha=336 unknown=16 disagreements=[(1, (1, 2, 2, 3, 4), None), (1, (1, 1, 1, 2, 2, 4), None), (1, (1, 1, 1, 2, 3, 3), None), (1, (1, 1, 2, 2, 2, 3), None), (2, (1, 1, 2, 3, 4), None), (2, (1, 2, 2, 3, 3), None), (2, (1, 1, 1, 1, 2, 4), None), (2, (1, 1, 1, 2, 2, 3), None), (3, (1, 1, 2, 2, 4), None), (3, (1, 1, 2, 3, 3), None), (3, (1, 2, 2, 2, 3), None), (3, (1, 1, 1, 1, 2, 3), None), (3, (1, 1, 1, 2, 2, 2), None), (4, (1, 1, 2, 2, 3), None), (4, (1, 1, 1, 1, 2, 2), None), (5, (1, 1, 1, 2, 3), None)]

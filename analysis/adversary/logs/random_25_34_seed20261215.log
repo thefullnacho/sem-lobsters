@@ -1,0 +1,120 @@
+UNKNOWN N=30 mode=z0 z=0 bs=(1, 1, 2, 2, 2, 3, 3, 4) alpha=None claim=False
+UNKNOWN N=33 mode=s3 z=1 bs=(6, 9, 10) alpha=None claim=False
+UNKNOWN N=34 mode=ones z=5 bs=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2) alpha=None claim=False
+UNKNOWN N=26 mode=s3 z=6 bs=(3, 4, 6) alpha=None claim=False
+UNKNOWN N=32 mode=ones z=1 bs=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2) alpha=None claim=False
+OK N=32 mode=s2 z=1 bs=(10, 15) alpha=False claim=False
+UNKNOWN N=34 mode=s3 z=7 bs=(6, 6, 8) alpha=None claim=False
+OK N=31 mode=s2 z=0 bs=(11, 14) alpha=False claim=False
+OK N=32 mode=z0 z=0 bs=(12, 14) alpha=False claim=False
+OK N=30 mode=bigfork z=6 bs=(1, 17) alpha=True claim=True
+UNKNOWN N=30 mode=ones z=8 bs=(1, 1, 1, 1, 1, 1, 1, 1, 1) alpha=None claim=False
+UNKNOWN N=26 mode=s3 z=7 bs=(2, 4, 6) alpha=None claim=False
+UNKNOWN N=33 mode=z0 z=0 bs=(1, 1, 1, 2, 2, 3, 3, 3, 4) alpha=None claim=False
+UNKNOWN N=30 mode=s3 z=1 bs=(7, 7, 8) alpha=None claim=False
+UNKNOWN N=31 mode=mixed z=6 bs=(5, 6, 7) alpha=None claim=False
+OK N=26 mode=s2 z=6 bs=(7, 7) alpha=False claim=False
+UNKNOWN N=34 mode=mixed z=1 bs=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2) alpha=None claim=False
+OK N=33 mode=mixed z=6 bs=(22,) alpha=True claim=True
+OK N=32 mode=s2 z=3 bs=(10, 13) alpha=False claim=False
+OK N=25 mode=zbig z=18 bs=(2,) alpha=True claim=True
+UNKNOWN N=30 mode=z0 z=0 bs=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2) alpha=None claim=False
+OK N=25 mode=zbig z=17 bs=(3,) alpha=True claim=True
+OK N=25 mode=bigfork z=2 bs=(1, 16) alpha=True claim=True
+OK N=31 mode=bigfork z=9 bs=(17,) alpha=True claim=True
+OK N=31 mode=bigfork z=5 bs=(21,) alpha=True claim=True
+UNKNOWN N=27 mode=s3 z=6 bs=(2, 3, 9) alpha=None claim=False
+UNKNOWN N=25 mode=mixed z=4 bs=(2, 3, 3, 5) alpha=None claim=False
+UNKNOWN N=25 mode=z0 z=0 bs=(1, 2, 3, 3, 3, 3) alpha=None claim=False
+OK N=25 mode=s2 z=7 bs=(6, 6) alpha=False claim=False
+UNKNOWN N=27 mode=ones z=6 bs=(1, 1, 1, 1, 1, 1, 1, 2) alpha=None claim=False
+OK N=32 mode=mixed z=1 bs=(26,) alpha=True claim=True
+UNKNOWN N=31 mode=zbig z=17 bs=(1, 3, 3) alpha=None claim=False
+UNKNOWN N=30 mode=s2 z=6 bs=(8, 10) alpha=None claim=False
+OK N=26 mode=z0 z=0 bs=(3, 7, 9) alpha=False claim=False
+UNKNOWN N=33 mode=z0 z=0 bs=(1, 1, 2, 2, 2, 2, 2, 4, 4) alpha=None claim=False
+UNKNOWN N=29 mode=s3 z=4 bs=(6, 6, 6) alpha=None claim=False
+OK N=28 mode=bigfork z=5 bs=(1, 16) alpha=True claim=True
+OK N=26 mode=bigfork z=5 bs=(1, 1, 12) alpha=False claim=False
+OK N=27 mode=s3 z=0 bs=(5, 7, 8) alpha=False claim=False
+OK N=25 mode=bigfork z=5 bs=(1, 13) alpha=True claim=True
+UNKNOWN N=25 mode=z0 z=0 bs=(1, 3, 3, 4, 5) alpha=None claim=False
+OK N=31 mode=s2 z=3 bs=(10, 12) alpha=False claim=False
+UNKNOWN N=31 mode=s3 z=1 bs=(5, 8, 10) alpha=None claim=False
+OK N=31 mode=s2 z=1 bs=(10, 14) alpha=False claim=False
+OK N=31 mode=bigfork z=8 bs=(1, 16) alpha=True claim=True
+OK N=33 mode=s2 z=4 bs=(11, 12) alpha=False claim=False
+UNKNOWN N=29 mode=z0 z=0 bs=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2) alpha=None claim=False
+UNKNOWN N=29 mode=s3 z=5 bs=(4, 5, 8) alpha=None claim=False
+OK N=27 mode=bigfork z=4 bs=(1, 16) alpha=True claim=True
+UNKNOWN N=28 mode=mixed z=7 bs=(1, 1, 2, 2, 2, 3) alpha=None claim=False
+OK N=27 mode=zbig z=16 bs=(2, 3) alpha=False claim=False
+OK N=26 mode=s3 z=1 bs=(5, 6, 7) alpha=False claim=False
+UNKNOWN N=34 mode=bigfork z=9 bs=(1, 18) alpha=None claim=True
+OK N=28 mode=s2 z=4 bs=(8, 10) alpha=False claim=False
+OK N=28 mode=bigfork z=0 bs=(1, 1, 19) alpha=False claim=False
+UNKNOWN N=31 mode=z0 z=0 bs=(3, 3, 4, 5, 7) alpha=None claim=False
+OK N=32 mode=z0 z=0 bs=(4, 10, 11) alpha=False claim=False
+UNKNOWN N=34 mode=mixed z=5 bs=(9, 14) alpha=None claim=False
+UNKNOWN N=29 mode=s2 z=7 bs=(6, 10) alpha=None claim=False
+UNKNOWN N=26 mode=mixed z=3 bs=(1, 1, 1, 2, 2, 2, 3) alpha=None claim=False
+OK N=28 mode=mixed z=7 bs=(16,) alpha=True claim=True
+UNKNOWN N=29 mode=z0 z=0 bs=(1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3) alpha=None claim=False
+UNKNOWN N=27 mode=mixed z=2 bs=(2, 3, 5, 7) alpha=None claim=False
+UNKNOWN N=32 mode=bigfork z=9 bs=(1, 1, 14) alpha=None claim=False
+OK N=28 mode=bigfork z=5 bs=(1, 16) alpha=True claim=True
+UNKNOWN N=34 mode=s2 z=4 bs=(11, 13) alpha=None claim=False
+OK N=32 mode=mixed z=4 bs=(9, 13) alpha=False claim=False
+OK N=30 mode=bigfork z=8 bs=(17,) alpha=True claim=True
+UNKNOWN N=31 mode=s2 z=6 bs=(8, 11) alpha=None claim=False
+UNKNOWN N=32 mode=mixed z=3 bs=(1, 1, 1, 1, 1, 1, 2, 2, 2, 3) alpha=None claim=False
+UNKNOWN N=33 mode=ones z=7 bs=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) alpha=None claim=False
+UNKNOWN N=30 mode=zbig z=13 bs=(1, 1, 1, 1, 1, 2) alpha=None claim=False
+UNKNOWN N=32 mode=mixed z=6 bs=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) alpha=None claim=False
+OK N=26 mode=s2 z=1 bs=(8, 11) alpha=False claim=False
+OK N=25 mode=s2 z=1 bs=(8, 10) alpha=False claim=False
+OK N=34 mode=zbig z=16 bs=(13,) alpha=True claim=True
+UNKNOWN N=34 mode=zbig z=15 bs=(1, 2, 2, 2, 3) alpha=None claim=False
+OK N=26 mode=bigfork z=0 bs=(1, 19) alpha=True claim=True
+UNKNOWN N=27 mode=mixed z=6 bs=(1, 1, 1, 1, 1, 1, 1, 2) alpha=None claim=False
+UNKNOWN N=33 mode=s3 z=2 bs=(6, 8, 10) alpha=None claim=False
+UNKNOWN N=31 mode=zbig z=19 bs=(1, 2, 2) alpha=None claim=False
+OK N=30 mode=zbig z=20 bs=(5,) alpha=True claim=True
+UNKNOWN N=34 mode=s3 z=0 bs=(8, 9, 10) alpha=None claim=False
+OK N=31 mode=z0 z=0 bs=(26,) alpha=True claim=True
+OK N=25 mode=zbig z=17 bs=(1, 1) alpha=True claim=True
+OK N=25 mode=zbig z=18 bs=(2,) alpha=True claim=True
+OK N=27 mode=bigfork z=3 bs=(1, 1, 15) alpha=False claim=False
+OK N=26 mode=s3 z=0 bs=(2, 8, 9) alpha=False claim=False
+UNKNOWN N=33 mode=mixed z=6 bs=(6, 7, 7) alpha=None claim=False
+UNKNOWN N=33 mode=s2 z=5 bs=(8, 14) alpha=None claim=False
+UNKNOWN N=32 mode=s3 z=4 bs=(5, 5, 11) alpha=None claim=False
+UNKNOWN N=26 mode=ones z=2 bs=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1) alpha=None claim=False
+OK N=27 mode=s2 z=5 bs=(6, 10) alpha=False claim=False
+OK N=29 mode=bigfork z=7 bs=(1, 15) alpha=True claim=True
+UNKNOWN N=30 mode=s3 z=4 bs=(5, 7, 7) alpha=None claim=False
+OK N=29 mode=zbig z=19 bs=(5,) alpha=True claim=True
+OK N=27 mode=zbig z=17 bs=(1, 1, 1) alpha=False claim=False
+UNKNOWN N=28 mode=zbig z=14 bs=(1, 1, 1, 3) alpha=None claim=False
+OK N=32 mode=s2 z=4 bs=(10, 12) alpha=False claim=False
+UNKNOWN N=33 mode=mixed z=1 bs=(3, 4, 4, 5, 7) alpha=None claim=False
+UNKNOWN N=29 mode=mixed z=1 bs=(6, 6, 9) alpha=None claim=False
+UNKNOWN N=31 mode=s2 z=6 bs=(9, 10) alpha=None claim=False
+UNKNOWN N=29 mode=z0 z=0 bs=(1, 1, 1, 1, 1, 2, 2, 3, 4) alpha=None claim=False
+UNKNOWN N=30 mode=ones z=3 bs=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2) alpha=None claim=False
+UNKNOWN N=33 mode=s2 z=6 bs=(10, 11) alpha=None claim=False
+UNKNOWN N=25 mode=z0 z=0 bs=(1, 1, 1, 1, 1, 1, 1, 1, 1, 2) alpha=None claim=False
+OK N=25 mode=s3 z=2 bs=(4, 6, 6) alpha=False claim=False
+OK N=28 mode=s2 z=4 bs=(8, 10) alpha=False claim=False
+UNKNOWN N=28 mode=z0 z=0 bs=(1, 1, 1, 1, 2, 2, 2, 2, 3) alpha=None claim=False
+UNKNOWN N=31 mode=s3 z=1 bs=(4, 5, 14) alpha=None claim=False
+UNKNOWN N=34 mode=bigfork z=5 bs=(1, 1, 20) alpha=None claim=False
+UNKNOWN N=34 mode=zbig z=17 bs=(1, 2, 2, 4) alpha=None claim=False
+OK N=30 mode=bigfork z=8 bs=(1, 15) alpha=True claim=True
+OK N=27 mode=zbig z=11 bs=(11,) alpha=True claim=True
+OK N=29 mode=bigfork z=2 bs=(1, 20) alpha=True claim=True
+UNKNOWN N=25 mode=z0 z=0 bs=(3, 3, 5, 6) alpha=None claim=False
+OK N=29 mode=z0 z=0 bs=(24,) alpha=True claim=True
+UNKNOWN N=25 mode=ones z=6 bs=(1, 1, 1, 1, 1, 1, 2) alpha=None claim=False
+OK N=31 mode=zbig z=24 bs=(2,) alpha=True claim=True
+OK N=30 mode=zbig z=23 bs=(2,) alpha=True claim=True
