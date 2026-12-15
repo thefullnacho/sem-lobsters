@@ -8,7 +8,7 @@
 
 using Key = unsigned long long;
 using M = unsigned;
-constexpr int MAX=27;
+constexpr int MAX=31;  // 32-bit label masks; keys are 2n <= 62 bits
 struct Search {
     int n, lab[MAX]{},parent[MAX]{},side[MAX]{};
     M adj[MAX]{},child[MAX]{},next[MAX]{};

@@ -9,14 +9,19 @@
 #include <vector>
 using U=uint64_t;
 using Mask=uint32_t;
-constexpr int N=25;
+#ifndef ORDER
+#define ORDER 25  // build other orders with -DORDER=K, 4 <= K <= 31
+#endif
+constexpr int N=ORDER;
+static_assert(N>=4 && N<=31);
+constexpr int PAD=(8-(34+N)%8)%8;
 struct Input { U key,odd,sem; };
 struct Record {
     U key,nodes,cpu_ns;
     uint32_t first,attempts;
-    uint8_t label[N],root,stage,pad[5];
+    uint8_t label[N],root,stage,pad[PAD?PAD:8];
 };
-static_assert(sizeof(Record)==64);
+static_assert(N!=25 || sizeof(Record)==64);  // order-25 layout unchanged
 U now(){
     timespec t;
     clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t);
@@ -37,7 +42,7 @@ struct Search {
     explicit Search(U key):state(key^0x9e3779b97f4a7c15ULL){
         int stack[N],start[N],prev[N]{},depth=0,n=0;
         U code[N]{};
-        for(int i=49;i>=0;--i){
+        for(int i=2*N-1;i>=0;--i){
             if(key>>i&1){
                 if(n>=N || (!depth && n)) std::abort();
                 if(depth){
@@ -111,7 +116,7 @@ struct Search {
     bool attempt(int root,unsigned cap,Record &out){
         label[root]=0;
         nodes=0;limit=cap;
-        bool ok=dfs<order>(24,children[root],(1u<<N)-2);
+        bool ok=dfs<order>(N-1,children[root],(1u<<N)-2);
         out.nodes+=nodes;
         if(!out.attempts)out.first=nodes;
         ++out.attempts;
@@ -130,14 +135,14 @@ Record solve(U key,int mode){
     Search s(key);
     bool ok=mode==1?s.attempt<1>(0,4096,out):s.attempt<0>(0,4096,out);
     if(ok) out.stage=1;
-    for(int j=0;!ok && j<25;j++){
-        int root=(j*7+1)%25;
+    for(int j=0;!ok && j<N;j++){
+        int root=(j*7+1)%N;
         s.reroot(root);
         ok=s.attempt<0>(root,8192,out);
         if(ok)out.stage=2;
     }
     for(int j=0;!ok && j<256;j++){
-        int root=s.random()%25;
+        int root=s.random()%N;
         s.reroot(root);
         ok=s.attempt<2>(root,32768,out);
         if(ok)out.stage=3;
