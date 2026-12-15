@@ -39,16 +39,36 @@ Ten trees from the sample, run with 2 workers while the order-27 run held 30 cor
 Mirror alone does not help here, but with the sum equation the combination is about 10x
 faster. Ten trees and a busy machine prove nothing yet.
 
-## Benchmark, after the order-27 run finishes
+## Benchmark (2026-12-15, after the order-27 run)
 
-Fixed-seed stratified sample of 480 trees from the run so far:
-`~/graceful25/alpha/bench27/sample.sat` (SHA256SUMS beside it).
+**Setup.**
+- **Sample.** 480 trees drawn with a fixed seed from the run's first 73,788 results: `~/graceful25/alpha/bench27/sample.sat`, with SHA256SUMS beside it. Report in `report.txt`.
+- **Run.** 900 s cap, 30 workers, the machine otherwise idle.
+- **Baseline.** The run's own recorded times, which were also taken under a 30-worker load.
+- **Hours.** All figures are summed CPU hours per stratum.
 
-```sh
-cd ~/graceful25/alpha/bench27
-cut -d';' -f5- sample.sat | python3 -B ~/sem-lobsters/analysis/alpha_sat_fast.py 900 30 > all.out
-python3 -B ~/sem-lobsters/analysis/sat_bench.py compare sample.sat all.out
-```
+| Stratum | Trees | Run (alpha_sat.py) | All on | No prefilter | No mirror | No sum |
+|---|---:|---:|---:|---:|---:|---:|
+| Timeouts, not parity | 40 | 10.00 h (all capped) | 0.06 h | 0.06 h | 0.10 h | 7.76 h (10 still capped) |
+| Timeouts, parity | 20 | 5.00 h | 0.00 h | 0.00 h | 0.00 h | 0.00 h |
+| UNSAT 100-900 s | 120 | 7.55 h | 0.14 h | 0.14 h | 0.22 h | 3.21 h |
+| UNSAT 10-100 s | 120 | 0.97 h | 0.08 h | 0.08 h | 0.11 h | 0.48 h |
+| UNSAT under 10 s | 60 | 0.05 h | 0.03 h | 0.03 h | 0.03 h | 0.03 h |
+| SAT | 120 | 0.10 h | 0.06 h | 0.06 h | 0.06 h | 0.11 h |
+| **Total** | 480 | **23.67 h** | **0.36 h** | 0.36 h | 0.52 h | 11.60 h |
+| Wall | | | 49 s | 49 s | 71 s | 1,526 s |
 
-Repeat with `--no-mirror`, `--no-sum` and `--no-prefilter` for the ablation. Any SAT/UNSAT
-disagreement with the recorded run is a bug, and the speedups stay off until it is explained.
+**Disagreements.** Zero, in every variant. No tree flipped between SAT and UNSAT.
+
+**What each piece contributes.**
+- **The sum equation does almost all of it.** With everything on, the sample costs about 65 times less CPU than in the run. Every one of the 60 run timeouts is decided, the slowest in about 31 s. Without the sum equation, 10 of the 40 non-parity timeouts still hit the cap.
+- **The mirror break** adds about 1.5x on top of the sum equation, and about 2x on its own on the slow UNSAT trees.
+- **The prefilter** adds nothing once the sum equation is on. The sum's reachability pass already decides the parity trees, and the diameter-4 and pendant-path trees are quick for it anyway. The prefilter still documents why a tree was decided without search.
+- **SAT trees** are slightly faster, so finding labelings is not slowed.
+
+**Recommendation.** Use `alpha_sat_fast.py` with all options for future orders, and keep the old encoding as a cross-check on a sample.
+
+**Soundness evidence for its UNSAT answers.**
+- the two symmetry and equation arguments in the docstring;
+- every tree of orders 7-17 agrees with the archive;
+- 0 disagreements on the 420 sample trees the run had already decided.
