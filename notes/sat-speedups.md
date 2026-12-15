@@ -6,7 +6,7 @@ timeouts), 6% on other timeouts, 3% finding labelings. `analysis/alpha_sat_fast.
 drop-in replacement with three additions, each switchable off for ablation:
 
 1. **Prefilter** (`analysis/alpha_prefilter.py`): parity (Brinkmann et al. 2012, Cor. 4.2),
-   diameter-4 non-caterpillars (Stefanec 2009), and the pendant-path theorem
+   diameter-4 non-caterpillars (Huang, Kotzig and Rosa 1982), and the pendant-path theorem
    ([diameter5.md](diameter5.md)). No search.
 2. **Mirror symmetry break.** Within-class reversal maps alpha-labelings to
    alpha-labelings and swaps the vertex pairs at labels (0, m) and (lam, lam+1). An

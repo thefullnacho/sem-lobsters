@@ -1,6 +1,6 @@
 """Validate alpha_fix (C) against (1) an independent brute force over all labellings, every tree with
 n <= 9, and (2) known facts: caterpillars are alpha; diameter-4 non-caterpillars are not
-(Huang-Kotzig-Rosa 1982 / Stefanec 2009), every tree with n <= 12."""
+(Huang-Kotzig-Rosa 1982), every tree with n <= 12."""
 import itertools, subprocess, sys
 import networkx as nx
 from barrientos import alpha_check

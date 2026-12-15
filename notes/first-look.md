@@ -146,6 +146,9 @@ Note: the tree is a lobster, so check the alpha-lobster literature for it before
   all 58 such trees up to 12 vertices, none alpha. With k = 1, a pendant that is a star hung by its centre
   (P2, P3mid, K13centre) gives exactly such a tree, so those can never be alpha; their SEM labellings
   are non-alpha.
+  - Correction (2026-12-15): the theorem is Huang, Kotzig and Rosa 1982 (Utilitas Math. 21C, 31-48), as
+    restated by Edwards-Howard (Prop. 2), Van Bussel 2000 (Thm 1.16) and Cavalier 2009 (Thm 3.10).
+    Stefanec 2009 is a later restatement. See [literature-hkr.md](literature-hkr.md).
 - Luiz, Campos, Richter 2019 (alpha-lobsters): keywords include maximum degree 3, likely not our stars.
 - Krisnawati et al.: SEM deficiency of subdivided double stars, not alpha.
 - Barrientos 2019 (lobsters): joins diameter-4 caterpillars centre to centre; our shape does not fit.

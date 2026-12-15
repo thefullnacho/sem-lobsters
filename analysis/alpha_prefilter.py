@@ -2,7 +2,7 @@
 
 Each test is a theorem, so a hit decides the tree without a solver:
   parity   Brinkmann et al. 2012, Cor. 4.2 (same test as parity_block.py)
-  diam4    a diameter-4 tree that is not a caterpillar (Stefanec 2009)
+  diam4    a diameter-4 tree that is not a caterpillar (Huang, Kotzig, Rosa 1982)
   pendant  the diameter-5 pendant-path theorem of notes/diameter5.md: a center whose
            other neighbours are leaves and forks (vertices whose other neighbours are
            all leaves), plus one pendant path c-p-q-r, with >= 3 forks, or exactly 2

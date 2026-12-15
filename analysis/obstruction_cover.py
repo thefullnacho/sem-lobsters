@@ -2,7 +2,7 @@
 
 Certificates (each a theorem, no search):
   parity  Brinkmann et al. 2012, Cor. 4.2 (analysis/parity.py; same test as parity_block.py)
-  diam4   diameter-4 trees that are not caterpillars have no alpha-labeling (Stefanec 2009;
+  diam4   diameter-4 trees that are not caterpillars have no alpha-labeling (Huang-Kotzig-Rosa 1982;
           includes the legs-plus-leaves spider lemma of notes/spiders.md and the comets)
 Also reports, for the residue, the most pendant 2-edge legs at one vertex.
 

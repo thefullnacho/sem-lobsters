@@ -24,7 +24,7 @@ The 600 s cap did not apply in this run: pysat's CaDiCaL raises NotImplementedEr
 
 - All 13,910 SAT labelings re-checked by separate code (bijection onto 0..25, differences 1..25, a threshold separating every edge), on top of the check alpha_sat.py runs before printing.
 - Agreement with Brinkmann's exact outcomes on every tree of the 1,500 sample that both decided: 1,233 of 1,233.
-- All 1,801 diameter-4 non-caterpillars, which have no alpha-labeling by Stefanec (2009), came out UNSAT.
+- All 1,801 diameter-4 non-caterpillars, which have no alpha-labeling by Huang, Kotzig and Rosa (1982), came out UNSAT.
 - The non-alpha count matches Brinkmann et al. (2012) in total and in every maximum-degree class, an independent check from a different method. No DRAT proofs were logged.
 
 ## Shape of the 58,241

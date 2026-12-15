@@ -3,7 +3,7 @@
 Order 25 is fully decided: 36,903 non-α trees (~/graceful25/alpha/full25/non25.txt). [obstruction_cover.py](../analysis/obstruction_cover.py) applies the two cheap obstructions that need no search:
 
 - **Parity**: Brinkmann et al. 2012, Cor. 4.2 ([sat-timeouts27.md](sat-timeouts27.md)).
-- **Diameter 4, not a caterpillar**: Stefanec 2009. This contains the spider lemma of [spiders.md](spiders.md) and the Rosa–Širáň comets.
+- **Diameter 4, not a caterpillar**: Huang, Kotzig and Rosa 1982. This contains the spider lemma of [spiders.md](spiders.md) and the Rosa–Širáň comets.
 
 | | trees | share of non-α | share of SAT time on non-α (150,105 s) |
 |---|---:|---:|---:|
@@ -32,7 +32,7 @@ Diameter separates them better:
 | unexplained non-α | 12.2% | 36.4% | 18.3% | 22.6% | 4.6% | 4.5% | 1.3% |
 | hard α | 0.7% | 19.6% | 13.8% | 35.4% | 11.1% | 14.8% | 4.7% |
 
-Among hard trees at diameter 5, 4,290 are non-α and only 108 are α. A diameter-5 obstruction, the next step after Stefanec's diameter 4, is the most promising target for the next cheap certificate. [first-look.md](first-look.md) already has diameter-5 non-α families and Brinkmann's Lemma 5.1 route.
+Among hard trees at diameter 5, 4,290 are non-α and only 108 are α. A diameter-5 obstruction, the next step after the Huang–Kotzig–Rosa diameter 4, is the most promising target for the next cheap certificate. [first-look.md](first-look.md) already has diameter-5 non-α families and Brinkmann's Lemma 5.1 route.
 
 ## Reading
 

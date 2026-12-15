@@ -20,7 +20,7 @@ Brinkmann found 50 of the 255 missed alpha-labelings in under 0.1 s. So alpha_ed
 
 ## Diameter 4 is a check against known theory
 
-Every diameter-4 tree that is not a caterpillar has no alpha-labeling (Stefanec 2009, see [first-look](first-look.md)). Counting partitions gives exactly 1,801 such trees on 26 vertices. The leftovers contain all 1,801 and no diameter-4 caterpillar. No caterpillar appears among the leftovers at any diameter, consistent with every caterpillar having an alpha-labeling.
+Every diameter-4 tree that is not a caterpillar has no alpha-labeling (Huang, Kotzig and Rosa 1982, see [first-look](first-look.md)). Counting partitions gives exactly 1,801 such trees on 26 vertices. The leftovers contain all 1,801 and no diameter-4 caterpillar. No caterpillar appears among the leftovers at any diameter, consistent with every caterpillar having an alpha-labeling.
 
 ## Shape
 

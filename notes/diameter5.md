@@ -1,6 +1,6 @@
 # Diameter 5: toward the next obstruction after diameter 4
 
-Diameter-4 trees are settled: α exactly when the tree is a caterpillar (Stefanec 2009). At order 25, diameter 5 holds 4,290 of the 35,219 unexplained non-α trees, against only 108 hard α-trees, so it was the natural next target ([obstructions25.md](obstructions25.md)). A web search found no characterization of α-labelings at diameter 5. All diameter-5 trees are known to be graceful (Hrnčiar and Haviar 2001) and odd-graceful (Barrientos).
+Diameter-4 trees are settled: α exactly when the tree is a caterpillar (Huang, Kotzig and Rosa 1982). At order 25, diameter 5 holds 4,290 of the 35,219 unexplained non-α trees, against only 108 hard α-trees, so it was the natural next target ([obstructions25.md](obstructions25.md)). A web search found no characterization of α-labelings at diameter 5. All diameter-5 trees are known to be graceful (Hrnčiar and Haviar 2001) and odd-graceful (Barrientos).
 
 ## Data
 
@@ -27,7 +27,7 @@ Non-α is driven by imbalance: one center with a single fork, the other with man
 
 **If c1 carries only a pendant 2-path, side [1|0], the tree has no α-labeling exactly when c2 has at least 3 forks, or at least 2 forks with at least 2 leaves each.**
 
-There are 0 exceptions among all 4,484 such shapes on 7–26 vertices; 4,064 of them are non-α. At order 25 this covers 753 of the 4,290 diameter-5 non-α trees. It is the same pattern as Stefanec's diameter-4 rule, too many forks at one hub, shifted by the pendant path. Proved below.
+There are 0 exceptions among all 4,484 such shapes on 7–26 vertices; 4,064 of them are non-α. At order 25 this covers 753 of the 4,290 diameter-5 non-α trees. It is the same pattern as the Huang–Kotzig–Rosa diameter-4 rule, too many forks at one hub, shifted by the pendant path. Proved below.
 
 ## Why there is no one-line rule
 
@@ -87,5 +87,5 @@ So every fork leaf is either a low leaf on W* or the single h-leaf. The forks ar
 - Its own decider, written from scratch and validated on all 13,187 trees up to 15 vertices, agrees exhaustively on all 1,194 family shapes on 6–21 vertices, and on 27 decided random cases at orders 25–33.
 - At order 22 its search left 16 claimed-non-α shapes undecided. Both alpha_sat.py and alpha_sat_fast.py (prefilter off, so the theorem is not used) prove all 16 UNSAT in under 0.5 s each; inputs and outputs are in ~/graceful25/diam5/adv22. So order 22 is now exhaustive as well, with SAT as a second, structurally different decider.
 - Every α-labeling of every family tree up to 13 vertices (over 470,000) has the structure the proof says is forced.
-- Literature: 11 searches found no prior statement and nothing contradicting the rule. The nearest result, Shiue and Lu 2012 Thm 2.3, needs a central vertex, and these trees have a central edge. Rosa 1967, Huang–Kotzig–Rosa 1982 and Bermond–Sotteau 1976 were not seen in the original, so this is not a novelty claim.
+- Literature: 11 searches found no prior statement and nothing contradicting the rule. The nearest result, Shiue and Lu 2012 Thm 2.3, needs a central vertex, and these trees have a central edge. Rosa 1967, Huang–Kotzig–Rosa 1982 and Bermond–Sotteau 1976 were not seen in the original, so this is not a novelty claim. Five secondary sources restating Rosa and HKR were read afterwards; none implies or contradicts the rule ([literature-hkr.md](literature-hkr.md)).
 - It found one written gap, Step 3 (ii), which was true but not argued, and minor wording issues. (ii), the wording of (iii) and the a = 0 edge case are now written out above.
