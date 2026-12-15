@@ -48,7 +48,7 @@ So minimum inversions and α-deficit agree in direction for almost every pair, b
 
 - [higher_check.py](../../analysis/higher_check.py) rechecks every saved labeling with no solver code: decode, re-encode, gracious validity, and a direct pairwise inversion count. All 4,075 pass. Keys match the archive one-to-one at each order.
 - inversion_masks.cpp as committed reproduces all three .pairs files byte-for-byte after sorting, with 4 OpenMP threads.
-- Optimality rests on the exhaustive search. Two variants are rerunning the search: one always places the largest remaining difference first, and one has sibling-symmetry pruning turned off and also tries zero inversions. At commit time, 415 trees at orders 18–19 and 27 of the 110 trees with I ≥ 3 had been compared, with 0 disagreements. Final counts will be added here.
+- Optimality rests on the exhaustive search. Two variants are rerunning the search: one always places the largest remaining difference first, and one has sibling-symmetry pruning turned off and also tries zero inversions. The largest-first variant agreed on every minimum at orders 18 and 19 (1,251 and 2,080 trees). The unpruned variant agreed on all 110 trees with I ≥ 3 at orders 17–19, including every tree in a reversal. There were 0 disagreements and no timeouts. Order 17 was already covered by Astra's largest-first run (desc17).
 
 Local files and SHA256SUMS are in ~/graceful25/higher.ayw02Q.
 
