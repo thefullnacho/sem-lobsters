@@ -22,3 +22,13 @@ For this check we counted rooted components directly. For each possible hub, rem
 ```sh
 python3 analysis/leaf_repeat_check.py ~/graceful25/alpha ~/graceful25/geometry
 ```
+
+## Order 27 (2026-12-15): the rule fails once
+
+The rule was tested unchanged on the complete order-27 non-α set: 92,696 trees, with depths as scored in [results27.md](results27.md). There are 37 trees at depth 4 or more.
+- **36 satisfy the rule.**
+- **One does not:** key 16212962149046888, at depth 4. It is a diameter-4 hub of degree 10, with 6 forks (each a child with two leaf children) and 4 two-edge legs. Its largest group of identical nontrivial branches is the 6 forks.
+
+The deepest trees still lean heavily on repeated branches, but "at least seven" is not a law. The threshold was chosen after looking at order 26, and this is the first order it was not fitted to. The tree is diameter 4 and not a caterpillar, so it has no α-labeling by Huang–Kotzig–Rosa.
+
+Check: `features()` from `analysis/branch_effort.py` on the depth ≥ 4 rows of ~/graceful25/inv27/27.csv.
