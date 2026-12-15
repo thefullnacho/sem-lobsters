@@ -35,7 +35,7 @@ Restrict to the [pendant three-edge path family](../../diameter5.md) in commit 6
 
 ## Reproduction
 
-[Raw deficit outcomes](20.raw) are center key and deficit. Brinkmann's solver finished 3,372 trees under a 30-second wall cap per tree. The two −1 entries are timeouts, keys 934584883608 and 989560465000. After subtracting all solved cases by maximum degree from [Brinkmann et al., p. 172](https://dmtcs.episciences.org/569/pdf), only one deficit-3 case each at degrees 10 and 9 remains. This inference assumes the published table and complete distinct archive. Neither case participates in a reversal.
+[Raw deficit outcomes](20.raw) are center key and deficit. Brinkmann's solver finished 3,372 trees under a 30-second wall cap per tree. The two −1 entries are timeouts, keys 934584883608 and 989560465000. After subtracting all solved cases by maximum degree from [Brinkmann et al., p. 172](https://dmtcs.episciences.org/569/pdf), only one deficit-3 case each at degrees 10 and 9 remains. This inference assumes the published table and complete distinct archive. Neither case participates in a reversal. A later direct run of the same solver with a 2-hour cap returned deficit 3 for both (193 s and 121 s), so the inference is confirmed without the table.
 
 [Checked witnesses](20.pairs) give center key, deficit, minimum I, then labels in preorder. The checker validates every witness and recomputes pair counts. Minimality relies on the exhaustive search. To reproduce from the repository root with the archived inputs, run the following. To use saved raw outcomes instead of redoing Brinkmann's searches, replace the higher_deficit.py command with a copy of 20.raw to the work directory.
 
