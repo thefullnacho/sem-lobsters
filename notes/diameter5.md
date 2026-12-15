@@ -4,7 +4,7 @@ Diameter-4 trees are settled: α exactly when the tree is a caterpillar (Stefane
 
 ## Data
 
-A diameter-5 tree is a central edge c1–c2. Each center carries forks (a neighbor with b ≥ 1 leaves) and z pendant leaves. Write a side as [fork leaf counts | z]. [diam5.py](../analysis/diam5.py) builds every diameter-5 shape on 7–26 vertices and marks non-α from the archived Brinkmann lists. That gives 131,583 shapes, 18,280 non-α; the order-25 count of 4,290 matches. Data: ~/graceful25/diam5/d5.pkl.
+A diameter-5 tree is a central edge c1–c2. Each center carries forks (a neighbor with b ≥ 1 leaves) and z pendant leaves. Write a side as [fork leaf counts | z]. [diam5.py](../analysis/diam5.py) builds every diameter-5 shape on 7–26 vertices and marks non-α from the archived Brinkmann lists. That gives 131,583 shapes, 20,630 non-α; the order-25 count of 4,290 matches. Data: ~/graceful25/diam5/d5.pkl.
 
 Non-α share by number of forks on the two sides, orders 20–26:
 
