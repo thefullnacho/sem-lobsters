@@ -29,3 +29,29 @@ python3 -B analysis/deficit_examples.py
 ```
 
 The next test is to look for a reversal or a deficit-2 tree with fewer than three inversions at order 17. Neither pattern was used to select the initial census.
+
+## Orders 17–19: the ordering breaks
+
+Astra extended the census to every archived non-α tree at orders 17, 18 and 19 (744, 1,251 and 2,080 trees). It used Brinkmann's deficits ([driver](../../analysis/higher_deficit.py)) and a faster exact minimizer ([inversion_masks.cpp](../../analysis/inversion_masks.cpp)), then stalled before committing. The minimizer tries candidate low sets in increasing inversion order and returns the first that admits a gracious labeling. Brinkmann's deficit is positive for every tree, so zero is skipped.
+
+| order | (deficit, minimum I): trees | higher | tie | reversal |
+|---|---|---:|---:|---:|
+| 17 | (1,1) 671, (1,2) 54, (1,3) 5, (2,3) 7, (2,4) 5, (2,5) 1, (2,7) 1 | 10,185 | 35 | 0 |
+| 18 | (1,1) 1,132, (1,2) 89, (1,3) 5, (1,5) 1, (2,3) 11, (2,4) 8, (2,5) 3, (2,6) 1, (2,7) 1 | 29,371 | 58 | 19 |
+| 19 | (1,1) 1,885, (1,2) 134, (1,3) 17, (1,4) 4, (2,3) 17, (2,4) 13, (2,5) 6, (2,6) 2, (2,7) 1, (3,12) 1 | 81,230 | 341 | 68 |
+
+The first reversal is at order 18. A hub carries five pendant 2-paths and one neighbor with six leaves: `((.)(.)(.)(.)(.)(......))`, key 61847530152. Its α-deficit is 1, but it needs 5 inversions. Eleven deficit-2 trees at the same order need only 3, among them the hub with five pendant 2-paths plus a 2-leaf and a 3-leaf fork (key 61847529896). The [independent enumerator](../../analysis/deficit_examples.py) confirms both values on both shapes. At order 19, four deficit-1 trees need 4 inversions and 17 deficit-2 trees need 3. Those four are `(.((..))((.)(.)(.)(.)(.)(.)))`, `((((.)))(((.)(.)(.)(.)(.)(.))))`, `((.)(.)(.)(...)(...)(...))` and `((.)(...)(...)(...)(...))`.
+
+So minimum inversions and α-deficit agree in direction for almost every pair, but they are different measures. Inversions grow faster on hubs with many leafy forks than the deficit does. The only deficit-3 tree at order 19 is the spider with nine 2-edge legs. Its deficit 3 is taken from the Rosa–Širáň formula, because Brinkmann's program was too slow on it. It needs 12 inversions, exactly the spider identity (k−1)(k−2x)/6 at k = 9 with the hub labeled 0.
+
+### Audit (Claude, 2026-12-14)
+
+- [higher_check.py](../../analysis/higher_check.py) rechecks every saved labeling with no solver code: decode, re-encode, gracious validity, and a direct pairwise inversion count. All 4,075 pass. Keys match the archive one-to-one at each order.
+- inversion_masks.cpp as committed reproduces all three .pairs files byte-for-byte after sorting, with 4 OpenMP threads.
+- Optimality rests on the exhaustive search. Two variants are rerunning the search: one always places the largest remaining difference first, and one has sibling-symmetry pruning turned off and also tries zero inversions. At commit time, 415 trees at orders 18–19 and 27 of the 110 trees with I ≥ 3 had been compared, with 0 disagreements. Final counts will be added here.
+
+Local files and SHA256SUMS are in ~/graceful25/higher.ayw02Q.
+
+```sh
+python3 -B analysis/higher_check.py ~/graceful25/higher.ayw02Q ~/graceful25/history.t4xfXA 17 18 19
+```

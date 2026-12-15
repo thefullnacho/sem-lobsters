@@ -1,4 +1,4 @@
-"""Independent enumeration for the two order-14 examples. No solver imports."""
+"""Independent enumeration for the order-14 and order-18 examples. No solver imports."""
 
 from itertools import combinations, permutations
 
@@ -18,6 +18,15 @@ def possible(tips, inversions, missing):
             lows = labels - set(mids)
             for hub in lows:
                 if hub >= min(mids):
+                    continue
+                total = (
+                    sum(mids)
+                    - h * hub
+                    + sum(x * t for x, t in zip(mids, tips))
+                    - sum(lows)
+                    + hub
+                )
+                if abs(total - n * (n - 1) // 2) > missing * (n - 2):
                     continue
                 diffs = {x - hub for x in mids}
 
@@ -40,7 +49,14 @@ def possible(tips, inversions, missing):
     return False
 
 
-for tips, d in [([0, 3, 3, 3], 1), ([1, 1, 1, 1, 1, 2], 2)]:
+for tips, d, inv in [
+    ([0, 3, 3, 3], 1, 3),
+    ([1, 1, 1, 1, 1, 2], 2, 3),
+    ([1] * 5 + [6], 1, 5),
+    ([1] * 5 + [2, 3], 2, 3),
+]:
     assert not possible(tips, 0, d - 1) and possible(tips, 0, d)
-    assert not any(possible(tips, i, 0) for i in [1, 2]) and possible(tips, 3, 0)
-    print(tips, d, 3)
+    assert not any(possible(tips, i, 0) for i in range(1, inv)) and possible(
+        tips, inv, 0
+    )
+    print(tips, d, inv, flush=True)
