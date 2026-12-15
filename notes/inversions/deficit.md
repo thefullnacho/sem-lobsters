@@ -55,3 +55,5 @@ Local files and SHA256SUMS are in ~/graceful25/higher.ayw02Q.
 ```sh
 python3 -B analysis/higher_check.py ~/graceful25/higher.ayw02Q ~/graceful25/history.t4xfXA 17 18 19
 ```
+
+[Order 20 and a proof of the five-inversion jump at 18](order20/README.md) extend this comparison and check the diameter-five pendant-path family separately.

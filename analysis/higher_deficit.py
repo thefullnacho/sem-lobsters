@@ -1,5 +1,6 @@
 """Compute Brinkmann deficits for archived orders, in canonical input order."""
 
+import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -19,9 +20,15 @@ for order in map(int, sys.argv[3:]):
         # Rosa and Siran comet formula for the sole slow order-19 case.
         if n == 19 and k == int("1" + "1100" * 9 + "0", 2):
             return 3
-        return deficit(work / "brink", graph(k, n))
+        try:
+            return deficit(work / "brink", graph(k, n))
+        except subprocess.TimeoutExpired:
+            if n != 20:
+                raise
+            return -1  # Resolve against degree table in twenty.py.
 
-    with ThreadPoolExecutor(5) as pool, (work / f"{order}.def").open("w") as f:
+    suffix = "raw" if order == 20 else "def"
+    with ThreadPoolExecutor(5) as pool, (work / f"{order}.{suffix}").open("w") as f:
         for k, d in zip(keys, pool.map(measure, keys)):
-            assert d > 0
+            assert d > 0 or (order == 20 and d == -1)
             print(k, d, file=f, flush=True)
