@@ -23,11 +23,11 @@ Non-α share by number of forks on the two sides, orders 20–26:
 
 Non-α is driven by imbalance: one center with a single fork, the other with many. At order 25, 3,941 of the 4,290 non-α trees have a single-fork side.
 
-## An exact rule for one family (conjecture, checked through order 26)
+## An exact rule for one family (proved below)
 
 **If c1 carries only a pendant 2-path, side [1|0], the tree has no α-labeling exactly when c2 has at least 3 forks, or at least 2 forks with at least 2 leaves each.**
 
-There are 0 exceptions among all 4,484 such shapes on 7–26 vertices; 4,064 of them are non-α. At order 25 this covers 753 of the 4,290 diameter-5 non-α trees. It is the same pattern as Stefanec's diameter-4 rule, too many forks at one hub, shifted by the pendant path. It is not yet proved.
+There are 0 exceptions among all 4,484 such shapes on 7–26 vertices; 4,064 of them are non-α. At order 25 this covers 753 of the 4,290 diameter-5 non-α trees. It is the same pattern as Stefanec's diameter-4 rule, too many forks at one hub, shifted by the pendant path. Proved below.
 
 ## Why there is no one-line rule
 
@@ -37,27 +37,48 @@ There are 0 exceptions among all 4,484 such shapes on 7–26 vertices; 4,064 of 
 
 ## Next
 
-1. Prove the [1|0] rule. It is the diameter-5 analog of the spider lemma and the cleanest target.
+1. Done: the [1|0] rule is proved (below).
 2. Fit the [1|z1] and [a|z1] families one at a time, using both z1 and z2.
 3. Diameter-5 trees cost little SAT time (2,117 s of 150,105 s at order 25). A rule here is about explaining non-α, not speed.
 
-## Proof attempt for the pendant-path rule (partial, 2026-12-15)
+## Theorem: the pendant-path rule (proof, 2026-12-15)
 
-Setup. Write the tree as center c with forks w_1..w_s (b_j ≥ 1 leaves each, B = Σ b_j), z pendant leaves, and the pendant path c–p–q–r.
-- The colour classes are X = {c, q} ∪ fork leaves, with |X| = x = B + 2, and Y = {p, r} ∪ forks ∪ c's leaves.
-- Complementing (f ↦ m − f) swaps the low and high class, so assume X is low: X gets labels 0..x−1 and Y gets x..m.
+**Theorem.** Let T be a tree with a vertex c carrying s ≥ 1 forks w_1..w_s (fork w_j has b_j ≥ 1 leaves), z ≥ 0 pendant leaves, and a pendant path c–p–q–r. Then T has an α-labeling if and only if s = 1, or s = 2 and some fork has exactly one leaf.
 
-**Step 1 (holds).** Let a = f(c) and ρ = f(r). The center c is adjacent to every vertex of Y except r, so its edges give every difference in x−a..m−a except the hole h = ρ − a. The other x edges (q–p, q–r and the B fork-leaf edges) must therefore give exactly three things:
-- the small block S = {1..x−a−1}
-- the big block G = {m−a+1..m}
-- the hole h, which lies strictly between S and G
+These are exactly the diameter-5 trees with a [1|0] side; c and p are the two centers. The statement does not depend on z.
 
-An edge with its difference in G has its X end labeled below a. An edge with its difference in S has its X end labeled above a. The X labels below a are a vertices, and those above a are x−a−1 vertices. Counting degrees (leaves 1, q 2) gives two facts:
-- The hole edge's X end lies on the same side of a as q.
-- The side without q is used exactly by its block.
+**Setup.**
+- The colour classes are X = {c, q} ∪ fork leaves, with x = |X| = B + 2 where B = Σ b_j, and Y = {p, r} ∪ forks ∪ c's leaves.
+- Labels run 0..m with m = n − 1. An α-labeling gives one class 0..|low| − 1. Complementing (f ↦ m − f) gives another α-labeling, so assume X gets {0..x−1} and Y gets {x..m}.
+- *Mirror.* Sending X labels u ↦ x−1−u and Y labels y ↦ m+x−y maps each difference d to m+1−d. That is again an α-labeling of T with X low.
 
-**Step 2 (holds).** On the side without q, a sum argument forces the whole block onto one Y vertex. For example, if q is labeled above a, the a big edges have X labels 0..a−1 and Σ(u + d) = a·m, so every big edge ends at the Y vertex labeled m. These are fork-leaf edges, so that vertex is a single fork carrying all the low-labeled leaves. The same argument applies symmetrically to the small block with the vertex labeled x when q is below a. This is the spider lemma's forcing argument again.
+**Step 1.** Let a = f(c) and ρ = f(r). The center c is adjacent to every vertex of Y except r, so c's edges give every difference in {x−a..m−a} except h = ρ − a. The remaining x edges (q–p, q–r and the B fork-leaf edges) must give exactly:
+- the small block S = {1..x−a−1}, with k = x−a−1 elements
+- the big block G = {m−a+1..m}, with a elements
+- the value h, which lies strictly between them
 
-**Step 3 (one subcase closed).** Take q above a, with the hole edge being q's own edge. Then every small edge must end at the Y vertex labeled x. That vertex is p or r, which have no leaves, so x − a − 1 ≤ 1 and every fork leaf hangs on the fork labeled m. That gives s = 1, so non-α follows for s ≥ 2 in this subcase.
+An edge (u, y) with u ∈ X, y ∈ Y and difference in G has u < a. One with difference in S has u > a. The X labels other than a split into a "low" labels below a and k "high" labels above a. Leaves have degree 1 and q has degree 2, so the edges with a low endpoint are G plus one extra edge if q is low, and similarly for high. The extra edge can only carry h. So the h-edge has its X end on q's side, and the other side is used exactly by its own block. By the mirror, which swaps S and G and sends a to x−1−a, assume q is high.
 
-**Open.** Two cases remain: the hole edge from a leaf on q's side, and the mirror case with q labeled below a. There, q's second edge leaves a slack f(q) − e (e is the hole edge's X label), and the small block can spread over several forks with labels x, x+1, …. The count needs a sharper argument than the sum bound to reach "≥ 3 forks, or 2 forks with ≥ 2 leaves". The α direction (s ≤ 2 with a 1-leaf fork) also needs an explicit construction; the witnesses in the archive can suggest one. Until both are done, the rule stays a conjecture, tested by the frozen order-27 forecast.
+**Step 2 (low side).** The a low labels 0..a−1 are leaves, each with one G-edge. Summing, Σ y = Σ u + Σ d = a(a−1)/2 + (a·m − a(a−1)/2) = a·m. Since every y ≤ m, every one of these edges ends at the Y vertex labeled m, which is therefore one fork W* carrying all low leaves (if a ≥ 1).
+
+**Step 3 (high side).** The high side holds q (label g) and k − 1 leaves. Its k + 1 edge ends carry the k small edges and the h-edge, whose X label is e. Then Σ over small edges of (y − x) = g − e ≥ 0.
+
+*Case h-edge = q's edge (e = g).* Every small edge has y = x. Since q's other edge is small, the vertex labeled x is p or r, which carry no leaves. So the high side has no leaves (k = 1), every fork leaf is on W*, and s = 1.
+
+*Case h-edge from a leaf labeled e.* Both of q's edges are small and go to p and r, which have different labels, so g − e ≥ 1, i.e. e < g.
+- (i) The N = e−a−1 leaves labeled below e need differences ≥ x−e+1, and S has exactly N such values. They take them all, and summing gives Σ(y − x) = 0, so they all end at the vertex labeled x.
+- (ii) The leaves labeled above g take the differences 1, 2, … in order (a tight counting argument), and they too all end at the vertex labeled x.
+- (iii) The middle part holds the leaves labeled e+1..g−1 (M − 1 of them, with M = g − e) and q twice, with differences x−g..x−e. Write d = x−e−M+i with i = 0..M. Leaf e+j needs i ≥ M−j, so all middle leaves need i ≥ 1. Only M values have i ≥ 1, so q must take i = 0, and q is adjacent to the vertex labeled x. Hence that vertex is p or r, and (i) and (ii) must be empty: e = a+1 and g = x−1.
+- (iv) Now no middle leaf may end at x. By induction leaf e+j takes i = M−j+1 and ends at the vertex labeled x+1. That leaves q with i ∈ {0, 1}, so q is also adjacent to the vertex labeled x+1. If M ≥ 2, that vertex is a fork adjacent to q, which is impossible. So M = 1: the high side is exactly the h-leaf (label a+1) and q (label a+2).
+
+So every fork leaf is either a low leaf on W* or the single h-leaf. The forks are W* and possibly the h-leaf's fork, which then has exactly one leaf. That gives s ≤ 2, and if s = 2 some fork has one leaf. This proves "only if".
+
+**Construction ("if").**
+- s = 1: T is a caterpillar, so it is α (Rosa).
+- s = 2 with forks W1 (b leaves) and W2 (1 leaf), following the forced structure, with m = b+z+6:
+  - W1's leaves get 0..b−1, c gets b, W2's leaf gets b+1, q gets b+2
+  - p gets b+3, r gets b+4, W2 gets b+5, W1 gets m, and c's leaves get b+6..m−1
+  - the differences are q: {1, 2}; c: {3} ∪ {5..z+6}; W2's leaf: 4; W1's leaves: {z+7..m}, which is exactly 1..m with X below Y
+  - checked by computer for b, z < 40 ∎
+
+**Checks.** An independent referee (2026-12-15) re-derived every step and found no gap. Its own exhaustive search agrees on all 128 family trees on 6–14 vertices (73 α, 55 not), and a permutation brute force agrees up to 10 vertices; that code is in ~/graceful25/diam5/referee. The rule also matches all 4,484 shapes of this family on 7–26 vertices with zero exceptions. The proof reuses the spider lemma's forcing idea: a block of extreme differences must pile onto one vertex. The frozen order-27 forecast ([predictions27-diam5.md](predictions27-diam5.md)) is now a check on the order-27 pipeline rather than on the rule. Novelty is not checked; the search found no α characterization at diameter 5.

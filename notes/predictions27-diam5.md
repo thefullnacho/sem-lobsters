@@ -17,3 +17,5 @@ python3 -B analysis/diam5_pendant.py score 27 notes/predictions27-diam5.csv NONA
 ```
 
 The same scorer on order 25 (non25.txt) gives 753 of 753 with no false predictions; 7–26 were checked in-sample. Training data: orders 7–26, 4,484 shapes, 0 exceptions.
+
+**Update 2026-12-15.** The rule is now proved ([diameter5.md](diameter5.md#theorem-the-pendant-path-rule-proof-2026-12-15)), after the freeze. A miss would now point to an error in the order-27 classification or in the proof, not to a wrong guess.
