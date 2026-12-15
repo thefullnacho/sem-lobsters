@@ -163,3 +163,6 @@ Next, evaluate neighbor fractions available before SAT on a separate order for s
 
 ## 2026-12-14 inversion geometry
 [Comparison, bounds and order-27 forecasts](notes/inversions/README.md). Audited 95,144 non-α trees at orders 25–26. Common-budget medians increase at every depth, but matching on three structural features largely removes the pairwise advantage. Five of six depth-five minima proved, three-edge tail still bounded by 1–13. Local run ~/graceful25/inv.OTiff8. Next score the frozen comparisons once the order-27 non-α set is complete. No change to the live search.
+
+## 2026-12-14 exact inversion and α-deficit comparison
+[Paired census](notes/inversions/deficit.md) covers 1,000 non-α trees through order 16. At equal order, 4,740 strict agreements, 23 ties and no reversals. A separate enumerator confirmed the two order-14 trees with minimum three inversions and different deficits. Five larger pilots timed out. Local files in ~/graceful25/deficit.Y2kaNC. Next test for reversals at order 17.
