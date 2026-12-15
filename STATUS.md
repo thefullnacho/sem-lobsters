@@ -182,3 +182,4 @@ Next, evaluate neighbor fractions available before SAT on a separate order for s
 
 ## 2026-12-15 diameter 5 (notes/diameter5.md)
 All 131,583 diameter-5 shapes on 7–26 vertices are classified from the archived lists; no published α characterization was found. Non-α comes from imbalance, one center with a single fork. Exact conjectured rule with 0 exceptions through 26: a pendant 2-path on one center gives non-α iff the other center has ≥3 forks or ≥2 forks with ≥2 leaves (753 of 4,290 at order 25). The general case depends on both full leaf profiles and is not monotone. Next: prove the pendant-path rule.
+- 2026-12-15: froze the order-27 forecast for the diameter-5 pendant-path rule ([predictions27-diam5.md](notes/predictions27-diam5.md)): 1,254 shapes, 1,212 predicted non-α. Score after the order-27 timeouts are decided.
