@@ -20,7 +20,7 @@ drop-in replacement with three additions, each switchable off for ablation:
 
 ## Soundness
 
-`analysis/sat_soundness.py` decides every tree of orders 7-17 (77,233 trees) with each variant (all on,
+`analysis/sat_soundness.py` decides every tree of orders 7-17 (81,123 trees) with each variant (all on,
 baseline, mirror only, sum only) and compares with the archived non-alpha lists: 0
 disagreements. Every SAT answer is
 still checked labeling by labeling, as before.
