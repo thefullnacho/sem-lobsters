@@ -159,3 +159,4 @@ Next, evaluate neighbor fractions available before SAT on a separate order for s
 
 ## 2026-12-14 gracious gap closed at 7–24
 [notes/gracious/gap.md](notes/gracious/gap.md): every tree on 7–24 vertices has an independently checked gracious (so odd-graceful) labeling; with 25–27 this covers every tree up to 27 vertices (order 27 stages 1–2 uncertified). Published bound found: 20 edges (Grannell, Griggs, Holroyd, via Gallian). Witnesses in ~/graceful25/gracious-gap. Order-27 decide chain still running.
+- 2026-12-14 20:24: 39 order-25 timeouts rerun at 4 h: 36 UNSAT, 3 still timed out, none SAT. Baseline stands (addendum in predictions27-nonalpha.md).

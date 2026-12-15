@@ -72,3 +72,12 @@ Compare the JSON against the table by hand, using exact fractions before roundin
 - largest share is largest / trees
 - the cut is the single entry in minimizers
 - escape is the length of shells
+
+## Addendum, 2026-12-14 20:24 (no forecast changed)
+
+The 4-hour SAT rerun on the 39 order-25 timeouts finished:
+- **UNSAT:** 36
+- **Still timed out at 14,400 s:** 3
+- **SAT:** none
+
+So 36,900 of the 36,903 order-25 non-α trees now have a direct SAT decision. The last 3 rest on subtraction from Brinkmann et al. alone. Nothing contradicts Brinkmann's table, and the baseline stands. Results are in ~/graceful25/alpha/full25/t39.sat.
