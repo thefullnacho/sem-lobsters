@@ -4,22 +4,30 @@ Diameter-4 trees are settled: α exactly when the tree is a caterpillar (Huang, 
 
 ## Data
 
-A diameter-5 tree is a central edge c1–c2. Each center carries forks (a neighbor with b ≥ 1 leaves) and z pendant leaves. Write a side as [fork leaf counts | z]. [diam5.py](../analysis/diam5.py) builds every diameter-5 shape on 7–26 vertices and marks non-α from the archived Brinkmann lists. That gives 131,583 shapes, 20,630 non-α; the order-25 count of 4,290 matches. Data: ~/graceful25/diam5/d5.pkl.
+A diameter-5 tree is a central edge c1–c2. Each center carries forks (a neighbor with b ≥ 1 leaves) and z pendant leaves. Write a side as [fork leaf counts | z]. [diam5.py](../analysis/diam5.py) builds every diameter-5 shape on 7–26 vertices and marks non-α from the archived lists. That gives 131,583 shapes, 20,466 non-α; the order-25 count of 4,290 matches. Data: ~/graceful25/diam5/d5v2.pkl. Statistics below: [diam5_stats.py](../analysis/diam5_stats.py).
+
+**Correction (2026-12-15).** The first version read `history.t4xfXA/N.input` as the non-α list at every order. At orders 22–24 that file is only the candidate set left after the solver stages ([history README](geometry/history/README.md)), so it overcounted. Every diameter-5 candidate there (1,630, 2,301 and 3,248 trees) was decided by `alpha_sat_fast.py --no-prefilter`: 17, 42 and 105 have α-labelings. That changed these figures:
+- non-α total: 20,630 to 20,466;
+- conflicting classes: 271 to 237;
+- upward moves back to α: 26,686 of 128,612 to 25,750 of 126,920;
+- the fork table: (1,2) 10.3% to 10.2%, (1,5) 55.7% to 55.4%, (2,6) 24.4% to 22.4%, (3,7) 25.4% to 22.8%.
+
+The pendant-path family is unchanged: all 1,397 family candidates at 22–24 are UNSAT. The (3,3)-to-(5,5) row could not be reproduced as first written (14,996 trees); it is now defined as both fork counts in 3..5.
 
 Non-α share by number of forks on the two sides, orders 20–26:
 
 | forks (fewer, more) | trees | non-α |
 |---|---:|---:|
 | (1,1) | 4,142 | 0% |
-| (1,2) | 16,256 | 10% |
+| (1,2) | 16,256 | 10.2% |
 | (1,3) | 17,304 | 23% |
-| (1,5) | 6,681 | 56% |
+| (1,5) | 6,681 | 55.4% |
 | (1,8) | 359 | 98% |
 | (2,2) | 11,469 | 1.4% |
-| (2,6) | 1,585 | 24% |
+| (2,6) | 1,585 | 22.4% |
 | (2,8) | 109 | 93% |
-| (3,3) to (5,5) | 14,996 | 0.0% |
-| (3,7) | 114 | 25% |
+| both in 3..5 | 14,366 | 0.0% |
+| (3,7) | 114 | 22.8% |
 
 Non-α is driven by imbalance: one center with a single fork, the other with many. At order 25, 3,941 of the 4,290 non-α trees have a single-fork side.
 
@@ -31,8 +39,8 @@ There are 0 exceptions among all 4,484 such shapes on 7–26 vertices; 4,064 of 
 
 ## Why there is no one-line rule
 
-- Status depends on the full leaf profile of both sides. Fork count, leaf total, minimum and maximum together still leave 271 conflicting classes; only the full sorted profile has none.
-- It is not monotone. Adding a leaf or a fork on the large side turns a non-α tree back into an α-tree 26,686 times out of 128,612 upward moves. More leaves give the labeling room, so this is a balance between the sides, not a "too many forks" cutoff.
+- Status depends on the full leaf profile of both sides. Fork count, leaf total, minimum, maximum and pendant leaves on each side together still leave 237 conflicting classes; only the full sorted profile has none.
+- It is not monotone. Adding a leaf to a fork, a pendant leaf or a new one-leaf fork, on either side, turns a non-α tree back into an α-tree 25,750 times out of 126,920 upward moves. More leaves give the labeling room, so this is a balance between the sides, not a "too many forks" cutoff.
 - For a single-fork side [1|z1], the threshold moves with z1. For z1 = 0 and 1 the blocking profiles are roughly "the j-th largest fork has at least z1 + 4 − j leaves, for some j ≥ 2". But z2 also matters ((3,3) at z1 = 1 is α with z2 = 0 and non-α with z2 ≥ 1), and parity-type exceptions appear for larger z1.
 
 ## Next

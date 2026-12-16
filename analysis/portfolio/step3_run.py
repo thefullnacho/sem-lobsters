@@ -89,9 +89,31 @@ def cost(r):
     return r["work"] * RATE[r["solver"]]
 
 
+COMPLETE = ("alpha_sat_fast", "alpha_sat", "brinkmann", "alpha_fix", "alpha_prefilter", "alpha_edge")
+
+
+def truth(d, rows):
+    """Alpha status per tree: every decided alpha answer must agree, and with the sample's label when known."""
+    seen = {}
+    for path in sorted((d / "runs").glob("*.jsonl")):
+        for line in open(path):
+            r = json.loads(line)
+            if r["problem"] == "alpha" and r["solver"] in COMPLETE and r["outcome"] != "BUDGET":
+                seen.setdefault(r["tree"], set()).add(r["outcome"] == "FOUND")
+    out = {}
+    for i, n, src, alpha, tree in rows:
+        v = seen.get(tree, set())
+        assert len(v) == 1, (tree, v)
+        a = int(v.pop())
+        assert alpha == "-1" or int(alpha) == a, (tree, alpha, a)
+        out[tree] = str(a)
+    return out
+
+
 def table(d):
     rows = load_sample(d)
-    ids = {r[4]: (r[0], r[1], r[2], r[3]) for r in rows}
+    known = truth(d, rows)
+    ids = {r[4]: (r[0], r[1], r[2], known[r[4]]) for r in rows}
     out = []
     for path in sorted((d / "runs").glob("*.jsonl")):
         for line in open(path):

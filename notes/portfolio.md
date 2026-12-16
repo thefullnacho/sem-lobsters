@@ -87,3 +87,64 @@ Not wrapped, because they are experiments rather than solvers:
 - og_direct prints UNLABELED both when it exhausts every edge and when it hits its cap. The portfolio therefore reports BUDGET, even though an exhausted run would prove NONE. Odd-graceful labelings are conjectured to exist for every tree, so this has not mattered yet.
 - brinkmann's deficit-0 answers are FOUND with `certified: false`, because the program prints no labeling.
 - SAT work is in seconds, not conflicts.
+
+## Step 3: matched-budget reruns (2026-12-15)
+
+**Sample.** [step3_sample.py](../analysis/portfolio/step3_sample.py), fixed seed. For each order 22–26 it takes:
+- 400 two-stage leftovers, from the pinned recipe used at order 27. Orders 22–24 were regenerated here: 9,911, 17,080 and 29,520 leftovers.
+- 200 trees drawn uniformly from all trees of that order, by index into gen_layout's output.
+
+That is 3,000 trees, 1,577 of them without an α-labeling.
+
+**Budget.** About 10 s of one core per tree, for every solver ([step3_run.py](../analysis/portfolio/step3_run.py)).
+- SAT and Brinkmann get a wall-clock cap.
+- Count-based searches get a work cap. It is converted at the single-core rate measured on order-25 sample trees:
+
+| Solver | Seconds per work unit |
+|---|---|
+| alpha_edge | 8.2e-8 per node |
+| alpha_fix | 1.25e-8 per node |
+| gracious | 2.7e-8 per call |
+| og_direct | 1.15e-8 per node |
+| og_restart | 2.3e-7 per node |
+| sem_direct | 3.2e-8 per node |
+| sem_core | 1.3e-7 per draw |
+
+- graceful_search keeps its fixed schedule.
+
+**Cost of a solve.** The solver's own per-tree seconds where it reports them, otherwise work times the rate. Data is in ~/graceful25/portfolio/step3 (`runs/`, `cost.tsv` with 77,468 rows, `par2.txt`, SHA256SUMS).
+
+**Two bugs found and fixed during the run.**
+- The graceful adapter misread the record size at orders 22 and 30, when the padding is zero. The checker stopped the run, nothing wrong was written, and it resumed after the fix.
+- The sample first took α status at 22–24 from `history.t4xfXA/N.input`. At those orders that file is only the candidate set (see [the history note](geometry/history/README.md)), so 100 α trees were labeled non-α. That showed up as 296 "disagreements". The table now takes α status from the solvers' own answers and asserts that every decided α answer from the six α solvers agrees. They do, and they match the archive at 25 and 26. The same mislabeling affected the diameter-5 statistics, which are corrected in [diameter5.md](diameter5.md).
+
+**Results.** Mean seconds per tree, scored PAR2: an unsolved tree counts 20 s. "Solved" for α means decided either way; for the other problems it means a labeling found.
+
+| Problem | Solver | Mean s | Solved | Mean s, α trees | Mean s, non-α trees |
+|---|---|---:|---:|---:|---:|
+| α | alpha_sat_fast | 0.419 | 3,000 | 0.362 | 0.471 |
+| α | alpha_sat | 0.900 | 2,963 | 0.361 | 1.386 |
+| α | brinkmann | 2.707 | 2,675 | 1.457 | 3.835 |
+| α | alpha_edge (finds only) | 13.17 | 1,024 | 5.609 | 20 |
+| α | alpha_prefilter (proves only) | 19.16 | 126 | 20 | 18.40 |
+| α | alpha_fix | 19.33 | 120 | 18.75 | 19.85 |
+| α | **best per tree** | **0.181** | 3,000 | 0.081 | 0.270 |
+| graceful | graceful_search | 0.0000 | 3,000 | | |
+| graceful | gracious | 0.0004 | 3,000 | | |
+| odd | gracious (derived) | 0.0004 | 3,000 | | |
+| odd | og_restart | 0.045 | 3,000 | | |
+| odd | og_direct | 0.170 | 2,991 | | |
+| SEM | sem_core | 0.057 | 2,995 | 0.115 | 0.004 |
+| SEM | sem_direct | 0.348 | 2,978 | 0.073 | 0.596 |
+| SEM | **best per tree** | **0.0004** | 3,000 | 0.0004 | 0.0004 |
+
+**What it says.**
+- **α.** alpha_sat_fast is the best single solver: it decides all 3,000 at 0.42 s per tree. Picking the best solver for each tree would cost 0.18 s, so a selector has at most 2.3x to gain. That comes mostly from sending α trees to alpha_edge first (0.081 s against 0.362 s).
+- **Graceful, gracious, odd-graceful.** Every tree is solved almost instantly by graceful_search or gracious. There is nothing left to select.
+- **SEM.** This has the largest headroom, more than 100x on paper. The best single solver costs 0.057 s per tree; the best route per tree costs 0.0004 s, by deriving SEM from a fast α-labeling or from sem_core on non-α trees. That is cheap in absolute terms either way.
+- **The expensive tail is still proving non-α.** That is where step 4 matters, and it needs the cheap α-finders tried before the prover.
+
+**Caveats.**
+- Rates were measured once, at order 25, single-threaded. Batch solvers ran with 30 threads, so the converted seconds are estimates.
+- Derived routes (an α solver giving SEM) carry the full α cost.
+- The 10 s cap censors only a few trees (37 for alpha_sat). PAR2 is one scoring choice among several.

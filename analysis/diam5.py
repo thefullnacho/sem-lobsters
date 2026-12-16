@@ -2,8 +2,11 @@
 
 A diameter-5 tree has a central edge c1-c2. Each side is the sorted tuple of leaf counts of
 the centre's other neighbours (0 = a pendant leaf at the centre); at least one entry per side
-is positive. Non-alpha status comes from the archived Brinkmann lists
-(~/graceful25/history.t4xfXA/N.input). Writes a pickle {n: (all shapes, non-alpha shapes)}.
+is positive. Non-alpha status comes from ~/graceful25/history.t4xfXA/N.input. That file is the
+complete non-alpha list at orders 7-21, 25 and 26. At 22-24 it is only the candidate set left
+after the solver stages (notes/geometry/history/README.md), so there every diameter-5 candidate
+was decided by alpha_sat_fast.py --no-prefilter (~/graceful25/diam5/fix2224/candN.sat), and the
+SAT ones are dropped. Writes a pickle {n: (all shapes, non-alpha shapes)}.
 
 Usage: python3 -B analysis/diam5.py OUT.pkl
 """
@@ -41,7 +44,14 @@ def sides(budget):
 res={}
 for n in range(7,27):
     non=set()
+    alpha=set()
+    if 22<=n<=24:
+        for line in open(f'/home/alex/graceful25/diam5/fix2224/cand{n}.sat'):
+            out,_,_,tree=line.strip().split(';',3)
+            assert out in ('SAT','UNSAT'), line
+            if out=='SAT': alpha.add(tree)
     for line in open(f'/home/alex/graceful25/history.t4xfXA/{n}.input'):
+        if line.strip() in alpha: continue
         t=desc(parse(line))
         if t: non.add(t)
     allD=set()
