@@ -380,3 +380,7 @@ python3 check_construction.py 150 150
 python3 forced_structure.py 13
 # logs: analysis/adversary/logs/
 ```
+
+## Addendum (2026-12-15, main session)
+
+The archive cross-check in section 2 treated `~/graceful25/history.t4xfXA/N.input` as the complete non-α list at every order. At orders 22–24 it is only the set of candidates left after the solver stages; see notes/geometry/history/README.md. All 1,397 family trees among those candidates were then decided by `alpha_sat_fast.py --no-prefilter`, and every one is UNSAT. The cross-check's conclusion stands, and orders 23 and 24 are now confirmed by SAT as well (notes/diameter5.md).
