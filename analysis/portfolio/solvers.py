@@ -327,7 +327,8 @@ def run_graceful_search(trees, budget, workers):
         data = b"".join(struct.pack("<QQQ", k, 0, 0) for k in keys)
         p = subprocess.run([str(exe)], input=data, capture_output=True, check=True,
                            env={**os.environ, "OMP_NUM_THREADS": str(workers)})
-        size = 32 + n + 2 + (8 - (34 + n) % 8) % 8
+        pad = (8 - (34 + n) % 8) % 8
+        size = 32 + n + 2 + (pad or 8)  # graceful25.cpp: pad[PAD?PAD:8]
         assert len(p.stdout) == size * len(group)
         for i, (t, k) in enumerate(zip(group, keys)):
             r = p.stdout[i * size:(i + 1) * size]
