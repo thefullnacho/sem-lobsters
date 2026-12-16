@@ -49,3 +49,28 @@ They test the hypothesis, not a confidence level. A hit supports "progressively 
 **Order 28.** If order 28 is ever classified, the same three forecasts apply to the window 23–28 with no refit, scored by the same file.
 
 **Exploration, not scored.** After scoring, look at the hardest residue trees. Ask whether another linear invariant blocks them the way parity does, for example the sum equation taken modulo 3 or 4. Any rule found that way is a candidate and gets its own frozen test.
+
+## Results (scored 2026-12-15, after the freeze)
+
+The measurement ran residue_measure.py with a 600 s cap on every candidate at orders 22–24 and every non-α tree at 25–27. No tree hit the cap. At 22–24 the UNSAT counts equal the archive's true non-α counts exactly (8,971, 14,461 and 22,940); the SAT candidates (2,313, 5,777 and 13,616) are not part of the residue. The scorer ran unchanged (hashes checked against the ones above). Raw output and the scorer's printout are in `~/graceful25/residue/main` (`N.meas`, `score.txt`, `SHA256SUMS`).
+
+| Order | non-α | certified | k | residue | c (top 1%) | median conflicts | ρ (trained on N−1) |
+|---|---|---|---|---|---|---|---|
+| 22 | 8,971 | 1,033 | 0.115 | 7,938 | 0.051 | 7,115 | |
+| 23 | 14,461 | 1,446 | 0.100 | 13,015 | 0.057 | 8,348 | 0.821 |
+| 24 | 22,940 | 1,712 | 0.075 | 21,228 | 0.056 | 10,551 | 0.826 |
+| 25 | 36,903 | 2,437 | 0.066 | 34,466 | 0.061 | 11,816 | 0.767 |
+| 26 | 58,241 | 2,762 | 0.047 | 55,479 | 0.059 | 15,369 | 0.805 |
+| 27 | 92,696 | 4,083 | 0.044 | 88,613 | 0.062 | 21,180 | 0.807 |
+
+| | Result | Why |
+|---|---|---|
+| F1 | **miss** | ρ_27 = 0.807 is below ρ_23 = 0.821, and the trend is −0.50 |
+| F2 | **hit** | c_27 = 0.062 > c_22 = 0.051, and the trend is 0.89 |
+| F3 | **hit** | k falls at every step, 0.115 to 0.044, and ends under 0.10 |
+
+**Reading, not scored.**
+- F1 missed because predictability stopped rising, not because it fell apart. ρ sits near 0.8 across 23–27, above every order-15–19 value (0.57–0.70). Eight shape features rank residue difficulty well, but at these orders adding vertices does not make them rank it better. "Progressively more predictable" is not supported. "Predictable at a stable level" is what the data shows, and that is a pattern seen after looking, so it would need its own frozen test (for example on order 28).
+- F2 hit against its own baseline. At 14–19 the hardest 1% showed no trend; at 22–27 its share rises from 5.1% to 6.2%. The rise is small. Difficulty is concentrating slowly, not sharply.
+- F3 hit as expected. The proved rules decide under 5% of non-α trees at 27. Median residue conflicts triple from 22 to 27.
+- Order 28, if classified, scores the same three forecasts on 23–28 with no refit.
