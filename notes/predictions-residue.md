@@ -74,3 +74,23 @@ The measurement ran residue_measure.py with a 600 s cap on every candidate at or
 - F2 hit against its own baseline. At 14–19 the hardest 1% showed no trend; at 22–27 its share rises from 5.1% to 6.2%. The rise is small. Difficulty is concentrating slowly, not sharply.
 - F3 hit as expected. The proved rules decide under 5% of non-α trees at 27. Median residue conflicts triple from 22 to 27.
 - Order 28, if classified, scores the same three forecasts on 23–28 with no refit.
+
+## Order 28 (scored 2026-12-16)
+
+Order 28 was classified in ~/graceful25/alpha/full28 ([run script](runs/full28-run.sh)). There were 2,023,443,032 trees. The two pinned alpha_edge stages labelled all but 312,334 of them. residue_measure.py, unchanged (hash c253315a…a8a1), then decided every leftover with a 600 s cap. No tree hit the cap. The result was 167,371 SAT and 144,963 UNSAT: 2,827 diam4, 1,530 pendant and 140,606 by search. The run took 12.9 h (stages 8.0 h, measurement 4.9 h).
+
+**Scoring mechanics.** residue_study.py hardcodes `ORDERS = range(22, 28)`, so the frozen file cannot read order 28 by itself. A one-line wrapper imports the unchanged module (hash 85ca0e0d…c3af), sets `ORDERS`, and calls its `main()`. There is no refit and no other change. "The window 23–28" can be read two ways. Reading 1 slides the whole study by one: ORDERS 23–28, so ρ covers 24–28 and c and k cover 23–28. Reading 2 keeps ρ from 23 and c and k from 22: ORDERS 22–28. Both were run, and the verdicts agree. Output: `~/graceful25/residue/w28/score.txt`.
+
+| Order | non-α | certified | k | residue | c (top 1%) | median conflicts | ρ (trained on N−1) |
+|---|---|---|---|---|---|---|---|
+| 28 | 144,963 | 4,357 | 0.030 | 140,606 | 0.063 | 27,212 | 0.805 |
+
+| | Reading 1 (23–28) | Reading 2 (22–28) | Result |
+|---|---|---|---|
+| F1 | trend −0.30, ρ_28 0.805 < ρ_24 0.826 | trend −0.54, ρ_28 0.805 < ρ_23 0.821 | **miss** |
+| F2 | trend 0.89, c_28 0.063 > c_23 0.057 | trend 0.93, c_28 0.063 > c_22 0.051 | **hit** |
+| F3 | k falls every step to 0.030 | k falls every step to 0.030 | **hit** |
+
+Same verdicts as at 27, now on a seventh order. Predictability does not rise, but it stays put: ρ_28 = 0.805, inside the 0.77–0.83 band of 23–27. That stable level was never frozen as a forecast, so this is a second observation of a pattern seen after looking, not a test of it. The hardest 1% now holds 6.3% of conflicts, and the proved rules decide 3% of non-α trees.
+
+**What is checked.** The SAT side is being checked by labelings: alpha_sat_fast relabels all 167,371 SAT trees, and `analysis/check_sat_labels.py` checks each labeling with barrientos.alpha_check. That check was still running when this section was written. The UNSAT search answers are CaDiCaL verdicts with no proof certificate. That is a weaker standard than orders 25–27, whose non-α lists came from the archived runs. The count 144,963 is the number of non-α trees at order 28 if those verdicts are right. Growth from 27 is 1.56x, in line with 1.58–1.61x at 23–27.

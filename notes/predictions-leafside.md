@@ -37,3 +37,13 @@ The thresholds were chosen after seeing s_top and s_rest at orders 22, 24 and 27
 On the baseline, G1 holds at 6 of 6 orders, G2 at 5 of 6 and G3 at 5 of 6. Order 25 is the weak point for both G1 and G2. These are not easy bars.
 
 **What it needs.** Order 28 has to be classified first: every order-28 tree decided α or non-α, then residue_measure.py run on the non-α list. That is a large compute run, and none is scheduled. Until it exists this forecast stays open.
+
+## Result (scored 2026-12-16)
+
+The scorer ran unchanged (hash 9228937505…710a) on `~/graceful25/alpha/full28/28.meas`, which is described in [predictions-residue.md](predictions-residue.md#order-28-scored-2026-12-16).
+
+| Order | residue | s_top | s_rest | ratio | r_med | G1 | G2 | G3 |
+|---|---|---|---|---|---|---|---|---|
+| 28 | 140,606 | 0.286 | 0.128 | 2.23 | 1.276 | **miss** | **miss** | **hit** |
+
+The heavy-tail claim failed at 28. One-sided trees are 28.6% of the hardest 1%, under the 30% bar, and 2.2x their share elsewhere, under the 2.5x bar. They are still overrepresented, at more than twice their share, but by less than the forecast said. The milder claim, a higher median, held. Order 28 looks like order 25 (0.316, 2.22), the baseline's weak point. Over 22–28 the top-1% share falls from 0.54 to 0.29, with 26 and 27 as a bounce. The pattern is real but fading, not a fixed law of the tail.
