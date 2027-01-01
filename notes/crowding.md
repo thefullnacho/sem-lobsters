@@ -40,7 +40,7 @@ Put s = f on the low class and s = m − f on the high class, with m = a+b−1. 
 
 *Count.* There are a+b−1 edges and b−t of them are at v, so a−1+t are not. Exactly t of those are middle, which leaves a−1 charged edges. In detail, y ∈ B has d(y) − 1 edges off v if it is adjacent to v, and d(y) if v misses it. So the edges off v include at least d(y) − 1 at every y.
 
-*Lower bound.* Suppose each edge off v costs at least the weight of its column, and weights are nonnegative. The charged cost is then at least the sum of the a−1 smallest weights among all a−1+t edges off v, that is, the full multiset with its t largest members deleted. Keep only d(y) − 1 copies at each y. That is a submultiset, and deleting the t largest from a submultiset of nonnegative numbers cannot give a larger sum. So the charged cost is at least the sum of the multiset with d(y) − 1 copies of the weight at y, with its t largest deleted. This is slightly wasteful, because the t extra edges at missed vertices are dropped. Counting them on the t cheapest columns is also sound, but it blocked no further pattern or tree at orders 7–18 or 22–28, so the simpler form is kept.
+*Lower bound.* Suppose each charged edge costs at least the weight of its column, and weights are nonnegative. The charged cost is then at least the sum of the a−1 smallest weights among all a−1+t edges off v, that is, the full multiset with its t largest members deleted. Keep only d(y) − 1 copies at each y. That is a submultiset, and deleting the t largest from a submultiset of nonnegative numbers cannot give a larger sum. So the charged cost is at least the sum of the multiset with d(y) − 1 copies of the weight at y, with its t largest deleted. This is slightly wasteful, because the t extra edges at missed vertices are dropped. Counting them on the t cheapest columns is also sound, but it blocked no further pattern or tree at orders 7–18 or 22–28, so the simpler form is kept.
 
 The weights are as follows.
 
@@ -67,6 +67,7 @@ The weights are as follows.
 
 - **By pattern it looks better than it is.** At 28 it explains 3,380 of the 4,573 blocked patterns but only 5,687 of the 49,414 blocked trees (11.5%). The patterns it misses carry most of the trees.
 - **It reaches none of the hardest 1%** at the orders above.
+- **It only bites when the hub misses 0, 1 or 2.** At order 28 it blocks 2,827 patterns with t = 0, 489 with t = 1, 64 with t = 2 and none beyond. But 40% of the sieve-blocked trees have t ≥ 3.
 - **The gap is in the same place.** Every sieve-blocked residue tree at order 28 has a hub missing at most 6 vertices of the other class, and 84% miss at most 3. Having such a hub is not enough: many open trees have one too.
 
 | Hub misses t, order 28 | 1 | 2 | 3 | 4 | 5 | 6 | 7–9 |
