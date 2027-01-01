@@ -134,3 +134,15 @@ The 725 capped degree pairs are all decided, and **all 725 are blocked**. So the
 - For 667 of the 725, the block rests on the new encoding alone. No solver block has a proof log.
 
 Final keys and scores are in `~/graceful25/residue/degree/final`.
+
+## Proofs for every block (2026-12-31)
+
+All 16,886 blocked degree pairs at orders 22–28 are now certified, which replaces the earlier statements here that the blocks have no proof logs.
+
+- **16,735** have a solver proof that [rup_check.cpp](../analysis/rup_check.cpp) verified. That checker was written from scratch and shares no code with a solver. The longest proof has 2,370,652 steps.
+- **150** have a total sum that no placement can reach. Two separate exact computations agree.
+- **1** is proved in eight cases, by the position of its largest degree, each with its own checked proof. The mirror covers the other positions.
+
+**What is still trusted.** The proofs show that the formulas have no solution. That each formula states the degree conditions rests on agreement between the two encodings (79,127 pairs), the solver-free enumeration through order 13, and the 236,522 known α trees that pass. The proof files were checked and then discarded; [degree_prove.py](../analysis/degree_prove.py) regenerates them. Results are in `~/graceful25/residue/degree/proof`.
+
+**What follows.** The 49,414 blocked residue trees at order 28 are shown to be non-α without relying on the original solver verdicts. The other 91,192 still rest on those.
