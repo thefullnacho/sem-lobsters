@@ -62,3 +62,19 @@ Grade each separately. H1 says degrees explain a good part of what the proved ru
 
 - degree_block.py SHA-256 `107e9ad4c1016921bf7a258299ddb978ec376d49520ae6cc894e450de74a9900`
 - degree_score.py SHA-256 `dc5437d4300ab871b3f38e44a2f1f42346e6a36087424401c4c060e7eaa73994`
+
+## Addendum after an outside review (2026-12-31, before any order 22–28 outcome was read)
+
+An outside review of b8b1af5 found the sieve sound and raised the points below. The test, the scorer, the forecasts and their bars are unchanged.
+
+**Corrections to "Why this is not the test first proposed".**
+- "That can never block a tree" was too strong. Two things are proved. First, some labeling brings the j smallest edge sums to a total of at most j(j−1)/2. Here the degrees must be those inside the chosen subtree, not the whole tree. Second, the total over all edges has its target inside its range. The upper side for j < m is not proved. The review found no range failure on the 300 trees it enumerated in full (orders 4–11).
+- The *exact* total-sum test, which asks whether distinct labels can hit the target and not just bracket it, is a real obstruction. It was not ruled out. At orders 4–13 it blocks 9 degree pairs (1 at order 7, 1 at 9, 3 at 11, 4 at 13), and the sieve blocks all 9 among its 105. The sieve always contains it, since the antidiagonal condition fixes the total.
+
+**Extras, reported but not scored** ([degree_extra.py](../analysis/degree_extra.py)):
+1. Capped trees counted separately at each order.
+2. H3's medians with capped trees in the open group, as scored, and with them dropped.
+3. H3 inside groups matched on leaf count, maximum degree and diameter, with the number of groups that reverse. A raw H3 hit alone does not show that degrees explain difficulty.
+4. The .meas files at 25–27 have no α rows, so the scorer's void check does nothing there. The α trees found by SAT at those orders are checked instead. One blocked α tree voids the study.
+
+H1's bar of 0.25 sits just under the lowest baseline share (0.254), so it is a weak bar.

@@ -1,9 +1,9 @@
-"""Independent check of degree_block.decide on every tree up to NMAX vertices, no SAT here.
+"""Independent check of degree_block.decide with no SAT solver, for small orders (up to about 13).
 
-usage: degree_block_check.py trees KEYS_OUT_FILE NMAX   (trees: "n;edges" lines)
+usage: degree_block_check.py KEYS_FILE   (degree_block.py output for the trees to check)
 Enumerates all ways to pick one cell per antidiagonal, collecting every class-degree pair that occurs,
-and compares with degree_block.py's answers. Also checks the per-j claim of notes/predictions-degree.md:
-for each class split the minimum and maximum of the total sum bracket m(m-1)/2.
+and compares with degree_block.py's answers. Also checks that
+the smallest and largest total sums bracket m(m-1)/2. It does not check the per-j ranges.
 """
 import sys
 from collections import Counter
