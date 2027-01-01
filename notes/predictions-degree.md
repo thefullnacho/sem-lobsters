@@ -78,3 +78,33 @@ An outside review of b8b1af5 found the sieve sound and raised the points below. 
 4. The .meas files at 25–27 have no α rows, so the scorer's void check does nothing there. The α trees found by SAT at those orders are checked instead. One blocked α tree voids the study.
 
 H1's bar of 0.25 sits just under the lowest baseline share (0.254), so it is a weak bar.
+
+## Results (scored 2026-12-31)
+
+Both frozen files ran unchanged (hashes match). All 79,852 degree pairs ran with no errors. Output is in `~/graceful25/residue/degree` (`N.keys`, `score.txt`, `extraN.txt`, `SHA256SUMS`).
+
+| Order | residue | blocked | share | capped | share if every capped tree were blocked | top-1% share | median conflicts, blocked / open+capped |
+|---|---|---|---|---|---|---|---|
+| 22 | 7,938 | 2,700 | 0.340 | 74 | 0.349 | 0.075 | 6,247 / 7,661 |
+| 23 | 13,015 | 4,156 | 0.319 | 353 | 0.346 | 0.107 | 6,885 / 9,526 |
+| 24 | 21,228 | 6,259 | 0.295 | 1,163 | 0.350 | 0.047 | 7,611 / 12,757 |
+| 25 | 34,466 | 9,318 | 0.270 | 2,881 | 0.354 | 0.012 | 5,836 / 15,498 |
+| 26 | 55,479 | 12,975 | 0.234 | 6,576 | 0.352 | 0.005 | 6,056 / 21,070 |
+| 27 | 88,613 | 17,797 | 0.201 | 13,024 | 0.348 | 0.002 | 6,349 / 26,527 |
+| 28 | 140,606 | 23,538 | 0.167 | 25,876 | 0.351 | 0.001 | 6,561 / 31,660 |
+
+| | Result | Why |
+|---|---|---|
+| H1 | **miss** | 0.167 at 28, under 0.25 |
+| H2 | **miss** | 0.167 at 28 is below 0.340 at 22 |
+| H3 | **hit** | the blocked median is lower at every order |
+
+**Soundness.** The study is not void. None of the 189,077 α rows at 22–24 and 28 is blocked. Of 48,782 known α trees at 25–27, 47,445 have a degree pair that was run, and none of those is blocked.
+
+**Reading, not scored.**
+- **The cap spoils the trend.** Capped trees grow from 0.9% of the residue at 22 to 18.4% at 28. The true blocked share at 28 lies between 0.167 and 0.351. So the misses stand under the frozen rule, but the fall from 0.340 may be partly or wholly the 60 s cap. The data cannot say. The upper bound staying near 0.35 is not evidence that the capped trees are blocked.
+- **Coverage still rises.** At order 28 the proved rules decide 4,357 non-α trees (3.0%). With the sieve that becomes 27,895 of 144,963 (19.2%). The added blocks are solver verdicts without proof logs.
+- **H3 survives matching.** With equal leaf count, maximum degree and diameter, blocked trees are easier in 222 of 254 groups at order 28. At every order at least two thirds of groups agree. Dropping capped trees does not change H3.
+- **It does not reach the hard tail.** Of the hardest 1% at 28, 0.07% are blocked. Capped trees in that tail are undecided.
+
+**Next, if wanted.** Settle the capped pairs with a stronger encoding or a longer cap. That would be a post-hoc measurement of the true share. It cannot change H1 or H2.
