@@ -108,3 +108,29 @@ Both frozen files ran unchanged (hashes match). All 79,852 degree pairs ran with
 - **It does not reach the hard tail.** Of the hardest 1% at 28, 0.07% are blocked. Capped trees in that tail are undecided.
 
 **Next, if wanted.** Settle the capped pairs with a stronger encoding or a longer cap. That would be a post-hoc measurement of the true share. It cannot change H1 or H2.
+
+## Capped pairs settled (2026-12-31, post hoc, does not change the scores)
+
+The 725 capped degree pairs are all decided, and **all 725 are blocked**. So the decline in the scored table came from the 60 s cap.
+
+| Order | 22 | 23 | 24 | 25 | 26 | 27 | 28 |
+|---|---|---|---|---|---|---|---|
+| blocked | 2,774 | 4,509 | 7,422 | 12,199 | 19,551 | 30,821 | 49,414 |
+| true share | 0.349 | 0.346 | 0.350 | 0.354 | 0.352 | 0.348 | 0.351 |
+| top-1% share | 0.325 | 0.389 | 0.296 | 0.168 | 0.227 | 0.278 | 0.268 |
+
+- **H1 and H2 stay misses.** The frozen rule counted capped pairs as not blocked. With the true shares both bars would have been met, H2 narrowly (0.351 against 0.349).
+- **The share is flat.** It stays between 0.346 and 0.354 over seven orders while the residue grows 18-fold. This was seen after the fact, so it is a candidate pattern and needs its own frozen test.
+- **Coverage.** At order 28 the proved rules decide 3.0% of non-α trees. With the sieve that becomes 53,771 of 144,963 (37.1%).
+- **Correction to the results above.** "It does not reach the hard tail" was an artifact of the cap. Blocked trees are 26.8% of the hardest 1% at 28, against 35.1% overall, so they are only somewhat underrepresented there.
+- **H3 still holds** with everything decided: the blocked median is lower at every order, and in 291 of 351 matched groups at 28.
+
+**How.** [degree_sum.py](../analysis/degree_sum.py) (exact total sum, no solver) blocks 58. [degree_settle.py](../analysis/degree_settle.py) adds the total-sum equation as an automaton and a mirror symmetry break, and settles all but one of the rest. [degree_split.py](../analysis/degree_split.py) settles the last by cases on the hub's position.
+
+**Checks.**
+- degree_settle.py agrees with degree_block.py on all 4,197 pairs at orders 4–18 and on all 79,127 uncapped pairs at 22–28.
+- The case split agrees on 30 of 30 known pairs.
+- No known α tree is blocked (236,522 checked).
+- For 667 of the 725, the block rests on the new encoding alone. No solver block has a proof log.
+
+Final keys and scores are in `~/graceful25/residue/degree/final`.
